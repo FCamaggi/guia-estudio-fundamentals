@@ -1,6 +1,6 @@
 # Guía de estudio · Examen de Competencias Fundamentales (ET1), Ingeniería UC
 
-Guía interactiva para preparar el Fundamentals (fecha esperada: 25-02-2027). Misma base técnica que la guía del examen de FIS1533: una unidad por ramo con teoría corta, tarjeta de fórmulas, banco de preguntas de alternativas con solución y quiz, más simulacros cronometrados por módulo.
+Guía interactiva para preparar el Fundamentals (rendición 2027-1: 25 y 26 de febrero de 2027). Misma base técnica que la guía del examen de FIS1533: una unidad por ramo con teoría corta, tarjeta de fórmulas, banco de preguntas de alternativas con solución y quiz, más simulacros cronometrados por módulo.
 
 **Material (guías, pruebas y apuntes):** repositorio `material-fundamentals`.
 

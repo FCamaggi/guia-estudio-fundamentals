@@ -1,6 +1,6 @@
 # guia-estudio-fundamentals
 
-Examen de Competencias Fundamentales (ET1), Ingeniería UC. Fecha esperada 25-02-2027 (por confirmar en SIDING). 110 preguntas de alternativas en 3 módulos: M1 Matemáticas (30 preguntas, 2 h), M2 Ciencias (48, 2 h 50 min), M3 Ingeniería (32, 1 h 55 min). Fuente del temario: copia sin fecha del temario de SIDING en un repositorio público de apuntes; confirmar contra SIDING.
+Examen de Competencias Fundamentales (ET1), Ingeniería UC. Rendición 2027-1 presencial el 25 y 26 de febrero de 2027 (SIDING). 110 preguntas de alternativas en 3 módulos: M1 Matemáticas (30 preguntas, 2 h), M2 Ciencias (48, 2 h 50 min), M3 Ingeniería (32, 1 h 55 min). Fuente del temario: SIDING > Pregrado > Ciclo 1 > Examen Competencias Fundamentales C2013; la tabla de preguntas por ramo viene de una copia sin fecha y hay que confirmarla. Prioridad de estudio: M2 > M1 > M3 (M2 es el módulo que más se reprueba).
 
 ## Leer primero
 
