@@ -1,0 +1,128 @@
+[
+  {
+    "id": "r01",
+    "num": "R",
+    "title": "Mapa del examen, temario y estrategia",
+    "file": "r01-mapa-examen.html",
+    "block": "0 · Antes de estudiar"
+  },
+  {
+    "id": "u01",
+    "num": "C1-3",
+    "title": "Cálculo I, II y III",
+    "file": "u01-calculo.html",
+    "block": "M1 · Matemáticas"
+  },
+  {
+    "id": "u02",
+    "num": "EDO",
+    "title": "Ecuaciones Diferenciales",
+    "file": "u02-edo.html",
+    "block": "M1 · Matemáticas"
+  },
+  {
+    "id": "u03",
+    "num": "AL",
+    "title": "Álgebra Lineal",
+    "file": "u03-algebra-lineal.html",
+    "block": "M1 · Matemáticas"
+  },
+  {
+    "id": "u04",
+    "num": "PE",
+    "title": "Probabilidades y Estadística",
+    "file": "u04-probabilidades.html",
+    "block": "M1 · Matemáticas"
+  },
+  {
+    "id": "u05",
+    "num": "QUI",
+    "title": "Química",
+    "file": "u05-quimica.html",
+    "block": "M2 · Ciencias"
+  },
+  {
+    "id": "u06",
+    "num": "DIN",
+    "title": "Dinámica",
+    "file": "u06-dinamica.html",
+    "block": "M2 · Ciencias"
+  },
+  {
+    "id": "u07",
+    "num": "TER",
+    "title": "Termodinámica",
+    "file": "u07-termodinamica.html",
+    "block": "M2 · Ciencias"
+  },
+  {
+    "id": "u08",
+    "num": "EYM",
+    "title": "Electricidad y Magnetismo",
+    "file": "u08-electromagnetismo.html",
+    "block": "M2 · Ciencias"
+  },
+  {
+    "id": "u09",
+    "num": "ECO",
+    "title": "Economía",
+    "file": "u09-economia.html",
+    "block": "M3 · Ingeniería"
+  },
+  {
+    "id": "u10",
+    "num": "COM",
+    "title": "Computación",
+    "file": "u10-computacion.html",
+    "block": "M3 · Ingeniería"
+  },
+  {
+    "id": "u11",
+    "num": "ETI",
+    "title": "Ética",
+    "file": "u11-etica.html",
+    "block": "M3 · Ingeniería"
+  },
+  {
+    "id": "s01",
+    "num": "S1",
+    "title": "Simulacro M1 Matemáticas 1",
+    "file": "s01-simulacro-m1-1.html",
+    "block": "E · Simulacros"
+  },
+  {
+    "id": "s02",
+    "num": "S2",
+    "title": "Simulacro M1 Matemáticas 2",
+    "file": "s02-simulacro-m1-2.html",
+    "block": "E · Simulacros"
+  },
+  {
+    "id": "s03",
+    "num": "S3",
+    "title": "Simulacro M2 Ciencias 1",
+    "file": "s03-simulacro-m2-1.html",
+    "block": "E · Simulacros"
+  },
+  {
+    "id": "s04",
+    "num": "S4",
+    "title": "Simulacro M2 Ciencias 2",
+    "file": "s04-simulacro-m2-2.html",
+    "block": "E · Simulacros"
+  },
+  {
+    "id": "s05",
+    "num": "S5",
+    "title": "Simulacro M3 Ingeniería 1",
+    "file": "s05-simulacro-m3-1.html",
+    "block": "E · Simulacros"
+  },
+  {
+    "id": "s06",
+    "num": "S6",
+    "title": "Simulacro M3 Ingeniería 2",
+    "file": "s06-simulacro-m3-2.html",
+    "block": "E · Simulacros"
+  }
+]
