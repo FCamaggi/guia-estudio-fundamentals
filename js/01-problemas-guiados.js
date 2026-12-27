@@ -2,7 +2,7 @@
    Revealed steps persist per problem in localStorage, so a reload keeps your place. */
 (function () {
   "use strict";
-  var KEY = "fis1533-examen-steps";
+  var KEY = "fundamentals-steps";
   var steps = {};
   try { steps = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { steps = {}; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(steps)); } catch (e) { /* storage blocked */ } }

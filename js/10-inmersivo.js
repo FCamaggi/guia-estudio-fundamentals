@@ -2,7 +2,7 @@
    tries fullscreen and shows a reading-progress bar. Toggle with any [data-immersive] button; Esc exits. */
 (function () {
   "use strict";
-  var KEY = "fis1533-immersive";
+  var KEY = "fundamentals-immersive";
   var root = document.documentElement;
   var exitBtn, bar;
 

@@ -213,7 +213,7 @@
 
   /* ---------- Shell: top bar, announcements, TOC position, derivations ---------- */
   var booted = false;
-  var DERIV_KEY = "fis1533-deriv-open";
+  var DERIV_KEY = "fundamentals-deriv-open";
 
   function syncShell(u, root, first) {
     if (!u) return;

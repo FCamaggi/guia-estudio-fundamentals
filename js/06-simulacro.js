@@ -33,7 +33,7 @@
   }
 
   function setup(root) {
-    var key = "fis1533-ex-sim-" + (root.id || "default");
+    var key = "fundamentals-sim-timer-" + (root.id || "default");
     var total = parseFloat(root.getAttribute("data-total")) || 18;
     var full = (parseFloat(root.getAttribute("data-minutes")) || 150) * 60;
     var tEl = root.querySelector(".sim-time");

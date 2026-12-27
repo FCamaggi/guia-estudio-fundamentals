@@ -5804,7 +5804,7 @@ Cuando escriba "TERMINÉ" con mis respuestas y los minutos que usé:
 
   /* ---------- Shell: top bar, announcements, TOC position, derivations ---------- */
   var booted = false;
-  var DERIV_KEY = "fis1533-deriv-open";
+  var DERIV_KEY = "fundamentals-deriv-open";
 
   function syncShell(u, root, first) {
     if (!u) return;
@@ -6006,7 +6006,7 @@ Cuando escriba "TERMINÉ" con mis respuestas y los minutos que usé:
    Revealed steps persist per problem in localStorage, so a reload keeps your place. */
 (function () {
   "use strict";
-  var KEY = "fis1533-examen-steps";
+  var KEY = "fundamentals-steps";
   var steps = {};
   try { steps = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { steps = {}; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(steps)); } catch (e) { /* storage blocked */ } }
@@ -6065,7 +6065,7 @@ Cuando escriba "TERMINÉ" con mis respuestas y los minutos que usé:
    (Guide.data.units[].sections), not from the buttons currently in the DOM. */
 (function () {
   "use strict";
-  var KEY = "fis1533-examen-2026-2";
+  var KEY = "fundamentals-progress";
   var store = {
     get: function () { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } },
     set: function (v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
@@ -6352,7 +6352,7 @@ Cuando escriba "TERMINÉ" con mis respuestas y los minutos que usé:
   }
 
   function setup(root) {
-    var key = "fis1533-ex-sim-" + (root.id || "default");
+    var key = "fundamentals-sim-timer-" + (root.id || "default");
     var total = parseFloat(root.getAttribute("data-total")) || 18;
     var full = (parseFloat(root.getAttribute("data-minutes")) || 150) * 60;
     var tEl = root.querySelector(".sim-time");
@@ -7035,7 +7035,7 @@ Cuando escriba "TERMINÉ" con mis respuestas y los minutos que usé:
    tries fullscreen and shows a reading-progress bar. Toggle with any [data-immersive] button; Esc exits. */
 (function () {
   "use strict";
-  var KEY = "fis1533-immersive";
+  var KEY = "fundamentals-immersive";
   var root = document.documentElement;
   var exitBtn, bar;
 

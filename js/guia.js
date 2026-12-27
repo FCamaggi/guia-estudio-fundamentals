@@ -4,7 +4,7 @@
    (Guide.data.units[].sections), not from the buttons currently in the DOM. */
 (function () {
   "use strict";
-  var KEY = "fis1533-examen-2026-2";
+  var KEY = "fundamentals-progress";
   var store = {
     get: function () { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } },
     set: function (v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
