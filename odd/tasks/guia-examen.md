@@ -19,4 +19,4 @@
 | T3 | Banco de preguntas por ramo desde las guías oficiales (repo privado `fundamentals-privado`) | en curso, 4 preguntas de muestra |
 | T4 | Adaptar `scripts/check_unit.py` al nuevo contrato | pendiente |
 | T5 | Unidades U1 a U11 (M2 antes del 27 dic, M1 y M3 antes del 3 ene) | hecho el 27 dic: M2 (U5 a U8), M1 (U1 a U4) y M3 (U9 a U11) |
-| T6 | Simulacros S1 a S6 (antes del 3 ene) | pendiente |
+| T6 | Simulacros S1 a S6 (antes del 3 ene) | hecho el 27 dic: 220 preguntas propias con solución (scripts/gen_sim.py, js/11-examen.js); simulacro oficial de 110 con las guías 1'2026 y 2'2025 en el repo privado |

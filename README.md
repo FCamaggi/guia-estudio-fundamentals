@@ -15,7 +15,7 @@ python3 scripts/build_figures.py        # figuras SVG desde figuras/src/
 python3 scripts/build.py                # index.html y dist/guia-examen.html
 ```
 
-Estado (27 dic 2026): las 11 unidades están listas: M1 (Cálculo I, II y III, Ecuaciones Diferenciales, Álgebra Lineal, Probabilidades y Estadística), M2 (Química, Dinámica, Termodinámica, Electricidad y Magnetismo) y M3 (Economía, Computación, Ética). Faltan los simulacros.
+Estado (27 dic 2026): las 11 unidades están listas: M1 (Cálculo I, II y III, Ecuaciones Diferenciales, Álgebra Lineal, Probabilidades y Estadística), M2 (Química, Dinámica, Termodinámica, Electricidad y Magnetismo) y M3 (Economía, Computación, Ética). Los 6 simulacros también: S1 y S2 de M1 (30 preguntas, 2 h 30 min), S3 y S4 de M2 (48, 3 h 30 min) y S5 y S6 de M3 (32, 1 h 55 min), con reloj, corrección al final, solución de cada pregunta y total estimado de los tres módulos contra 66 de 110.
 
 ## Escribir o editar una unidad
 
@@ -27,5 +27,16 @@ python3 scripts/gen_unit.py unidades/src/u05.py   # escribe unidades/u05-quimica
 # "formulas_head" (opcional) cambia los títulos de la tarjeta de fórmulas, como en Ética
 python3 scripts/build.py
 ```
+
+## Escribir o editar un simulacro
+
+Cada simulacro es `unidades/src/sNN.py` (ramos con sus preguntas: enunciado, 4 alternativas, letra correcta, solución y sección de la unidad para repasar) y se genera con:
+
+```sh
+python3 scripts/gen_sim.py unidades/src/s03.py   # escribe unidades/s03-simulacro-m2-1.html
+python3 scripts/build.py
+```
+
+`gen_sim.py` revisa que el total y el reparto por ramo sean los del módulo real. `js/11-examen.js` corrige: marcar una alternativa no muestra nada hasta pulsar Corregir, y la primera corrección de cada simulacro queda guardada en el navegador para el total de los tres módulos.
 
 Las preguntas son propias, con el formato y nivel del examen. Las preguntas oficiales para practicar se citan por guía y número (por ejemplo, Guía 1'2027 P28) y están en el repositorio privado.

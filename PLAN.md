@@ -18,6 +18,8 @@ Cada bloque: 30 min de tarjeta de fórmulas, 60 min de preguntas con cronómetro
 | 7 | 15 al 21 feb | Segundo simulacro de M2, simulacro de M3 (1 h 55 min) y refuerzo de ramos débiles |
 | 8 | 22 al 26 feb | Repaso de tarjetas y registro de errores; jue 25 M1 y M3, vie 26 M2 |
 
+Simulacros de la guía: S3 en la semana 5, S1 en la semana 6, S4 y S5 en la semana 7. S2 y S6 quedan de reserva para la semana 8 o para repetir un módulo que haya quedado bajo la meta. En la semana 8 (lunes 22 y martes 23) va el simulacro oficial completo del repositorio privado (`simulacros/oficial-completo.md`): las guías 1'2026 y 2'2025 juntas, con el calendario de dos días del examen real.
+
 M2 recibe unas 3 semanas y dos simulacros, M1 unas 2 y M3 una, porque en rendiciones anteriores M2 y M1 son los módulos que más se reprueban. Las semanas 2 a 6 se reordenan según el diagnóstico de la semana 1.
 
 Aprobación: 66 de 110. Meta de referencia: 18 de 30 en M1, 24 de 48 en M2 y 26 de 32 en M3 (68 en total).
