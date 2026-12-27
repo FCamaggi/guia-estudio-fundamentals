@@ -1,0 +1,191 @@
+<!-- Generado por scripts/gen_sim.py desde unidades/src/s02.py. Editar el .py, no este archivo. -->
+<section class="unit" id="s02" data-num="S2" data-title="Simulacro M1 Matemáticas 2">
+  <header class="unit-head"><span class="unit-num">S2</span><h1>Simulacro M1 Matemáticas 2</h1><span class="unit-weight">30 preguntas · 2 h 30 min</span></header>
+  <div class="simulacro" id="s02-crono" data-minutes="150" data-total="30">
+    <div class="sim-bar"><div><span class="eb-lbl">Tiempo</span> <span class="sim-time"></span></div><div class="eb-btns"><button type="button" class="sim-start primary">Iniciar</button><button type="button" class="sim-reset">Reiniciar</button></div><div class="eb-score"><span class="ex-count"></span></div></div>
+  <div class="examen" id="s02-ex" data-sim="s02" data-module="1" data-n="30" data-meta="18">
+
+  <section class="sec" id="s02-instr" data-title="Instrucciones">
+  <h2>Instrucciones</h2>
+  <div class="key"><b>Cómo rendirlo.</b> 30 preguntas en 2 h 30 min, igual que el M1 Matemáticas real (jueves 25 de febrero, 09:10). Ten a mano solo la Casio fx-82MS, el FE Handbook 10.1, lápiz y hojas en blanco. Pulsa Iniciar, responde en orden y no abras nada más. Las incorrectas no descuentan, así que no dejes ninguna en blanco: antes de que se acabe el tiempo, marca algo en todas.</div>
+  <p>Segundo simulacro de M1, con preguntas distintas de las del S1. El plan no le asigna semana: úsalo en la semana 7 si en el S1 quedaste bajo 18, o en la semana 8 como repaso final del jueves 25.</p>
+  <div class="formulas"><table><thead><tr><th>Ramo</th><th>Preguntas</th><th>Temas</th></tr></thead><tbody><tr><td>Cálculo I, II y III</td><td>10</td><td>Límites, optimización, integración por partes, volúmenes por cascarones, series y Taylor, puntos críticos, integrales en polares, rectas y planos tangentes</td></tr><tr><td>Ecuaciones Diferenciales</td><td>4</td><td>Lineales de primer orden, crecimiento exponencial, oscilador, sistemas lineales</td></tr><tr><td>Álgebra Lineal</td><td>4</td><td>Inversa, independencia lineal, transformaciones, valores propios</td></tr><tr><td>Probabilidades y Estadística</td><td>12</td><td>Conteo, independencia, Bayes, varianza, binomial, normal y suma de normales, densidades, covarianza, intervalo para una proporción, chi cuadrado, regresión</td></tr></tbody></table></div>
+  <p>Al terminar, pulsa <b>Corregir</b> al final de la página. Verás tu puntaje, el desglose por ramo, la solución de cada pregunta con el enlace a la sección de la guía que conviene repasar y tu total estimado de los tres módulos contra los 66 de 110 que se necesitan para aprobar. Las preguntas son propias, escritas con el mismo formato y temario que las guías oficiales.</p>
+  </section>
+
+  <section class="sec" id="s02-r1" data-title="Cálculo I, II y III (1 a 10)">
+  <h2>Cálculo I, II y III · preguntas 1 a 10</h2>
+    <div class="q exq" id="s02-q1" data-correct="b" data-ramo="Cálculo I, II y III" data-sec="u01-t2">
+      <p class="qt">1. ¿Cuánto vale $\displaystyle\lim_{x \to 0} \frac{1 - \cos x}{x^2}$?</p>
+      <div class="opts"><button type="button" data-o="a">0</button><button type="button" data-o="b">$1/2$</button><button type="button" data-o="c">1</button><button type="button" data-o="d">No existe</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>Forma 0/0. L'Hôpital dos veces: $\dfrac{\sin x}{2x} \to \dfrac{\cos x}{2} \to \dfrac12$. También sale de Taylor: $1 - \cos x \approx x^2/2$.</p><p>a) se detiene en $\sin x/(2x)$ y evalúa el numerador; c) olvida el 2 de la derivada de $x^2$; d) confunde la forma 0/0 con un límite que no existe.</p><p class="ex-rev">Repasar: <a href="#u01-t2">U01, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s02-q2" data-correct="c" data-ramo="Cálculo I, II y III" data-sec="u01-t2">
+      <p class="qt">2. Con 120 m de cerca se quiere encerrar un terreno rectangular junto a un río. El lado del río no lleva cerca. ¿Cuál es el área máxima?</p>
+      <div class="opts"><button type="button" data-o="a">900 m²</button><button type="button" data-o="b">1600 m²</button><button type="button" data-o="c">1800 m²</button><button type="button" data-o="d">3600 m²</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>Si $y$ son los dos lados perpendiculares al río y $x$ el paralelo: $x + 2y = 120$, $A = y(120 - 2y)$. $A'(y) = 120 - 4y = 0 \Rightarrow y = 30$, $x = 60$, $A = 1800$ m².</p><p>a) cerca los cuatro lados (cuadrado de 30 m); d) usa $x = 2y = 60$ en ambos lados; b) reparte la cerca en tres lados iguales de 40 m.</p><p class="ex-rev">Repasar: <a href="#u01-t2">U01, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s02-q3" data-correct="d" data-ramo="Cálculo I, II y III" data-sec="u01-t3">
+      <p class="qt">3. ¿Cuánto vale $\displaystyle\int_0^1 x\,e^{x}\,dx$?</p>
+      <div class="opts"><button type="button" data-o="a">$1/2$</button><button type="button" data-o="b">$e$</button><button type="button" data-o="c">$e - 1$</button><button type="button" data-o="d">$1$</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>Por partes con $u = x$, $dv = e^x dx$: $\left[xe^x\right]_0^1 - \int_0^1 e^x\,dx = e - (e - 1) = 1$.</p><p>b) olvida restar la segunda integral; c) integra solo $e^x$; a) integra solo $x$.</p><p class="ex-rev">Repasar: <a href="#u01-t3">U01, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s02-q4" data-correct="c" data-ramo="Cálculo I, II y III" data-sec="u01-t3">
+      <p class="qt">4. La región bajo $y = x(2 - x)$, entre $x = 0$ y $x = 2$, gira en torno al eje $y$. ¿Cuál es el volumen del sólido?</p>
+      <div class="opts"><button type="button" data-o="a">$16\pi/15$</button><button type="button" data-o="b">$4\pi/3$</button><button type="button" data-o="c">$8\pi/3$</button><button type="button" data-o="d">$16\pi/3$</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>Cascarones: $V = 2\pi\int_0^2 x \cdot x(2 - x)\,dx = 2\pi\left[\tfrac{2x^3}{3} - \tfrac{x^4}{4}\right]_0^2 = 2\pi\left(\tfrac{16}{3} - 4\right) = \tfrac{8\pi}{3}$.</p><p>a) gira en torno al eje $x$ con discos; b) olvida el 2 de $2\pi$; d) olvida restar el término $x^4/4$ y usa solo $2\pi \cdot 8/3$.</p><p class="ex-rev">Repasar: <a href="#u01-t3">U01, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s02-q5" data-correct="d" data-ramo="Cálculo I, II y III" data-sec="u01-t4">
+      <p class="qt">5. ¿Cuál de estas series converge?</p>
+      <div class="opts"><button type="button" data-o="a">$\displaystyle\sum_{n=1}^\infty \frac{1}{n}$</button><button type="button" data-o="b">$\displaystyle\sum_{n=1}^\infty \frac{1}{\sqrt n}$</button><button type="button" data-o="c">$\displaystyle\sum_{n=1}^\infty \frac{n}{n + 1}$</button><button type="button" data-o="d">$\displaystyle\sum_{n=1}^\infty \frac{1}{n^2}$</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>Serie $p$: $\sum 1/n^p$ converge si y solo si $p &gt; 1$. Solo d) tiene $p = 2$.</p><p>a) es la armónica ($p = 1$) y b) tiene $p = 1/2$: divergen. c) diverge porque su término tiende a 1, no a 0.</p><p class="ex-rev">Repasar: <a href="#u01-t4">U01, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s02-q6" data-correct="d" data-ramo="Cálculo I, II y III" data-sec="u01-t4">
+      <p class="qt">6. En la serie de Maclaurin de $\sin(2x)$, ¿cuál es el coeficiente de $x^3$?</p>
+      <div class="opts"><button type="button" data-o="a">$-8$</button><button type="button" data-o="b">$4/3$</button><button type="button" data-o="c">$-1/6$</button><button type="button" data-o="d">$-4/3$</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>$\sin u = u - u^3/6 + \dots$ con $u = 2x$: el término cúbico es $-(2x)^3/6 = -8x^3/6 = -\tfrac43 x^3$.</p><p>a) olvida dividir por $3!$; c) olvida el 2 dentro del seno; b) olvida el signo.</p><p class="ex-rev">Repasar: <a href="#u01-t4">U01, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s02-q7" data-correct="a" data-ramo="Cálculo I, II y III" data-sec="u01-t7">
+      <p class="qt">7. Para $f(x, y) = x^3 - 3x + y^2$, ¿cuál afirmación es correcta sobre sus puntos críticos?</p>
+      <div class="opts"><button type="button" data-o="a">$(1, 0)$ es mínimo local y $(-1, 0)$ es punto silla.</button><button type="button" data-o="b">$(1, 0)$ es máximo local y $(-1, 0)$ es mínimo local.</button><button type="button" data-o="c">Ambos son mínimos locales.</button><button type="button" data-o="d">$(1, 0)$ es punto silla y $(-1, 0)$ es máximo local.</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p>$f_x = 3x^2 - 3 = 0$ y $f_y = 2y = 0$: puntos $(\pm1, 0)$. Hessiano: $f_{xx} = 6x$, $f_{yy} = 2$, $f_{xy} = 0$, $D = 12x$. En $(1, 0)$: $D = 12 &gt; 0$ y $f_{xx} = 6 &gt; 0$, mínimo. En $(-1, 0)$: $D = -12 &lt; 0$, silla.</p><p>Las otras se equivocan en el signo de $D$ o de $f_{xx}$: con $D &lt; 0$ nunca hay extremo.</p><p class="ex-rev">Repasar: <a href="#u01-t7">U01, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s02-q8" data-correct="c" data-ramo="Cálculo I, II y III" data-sec="u01-t6">
+      <p class="qt">8. ¿Cuánto vale $\displaystyle\iint_D (x^2 + y^2)\,dA$, con $D$ el disco de radio 2 centrado en el origen?</p>
+      <div class="opts"><button type="button" data-o="a">$4\pi$</button><button type="button" data-o="b">$16\pi/3$</button><button type="button" data-o="c">$8\pi$</button><button type="button" data-o="d">$32\pi$</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>En polares, $x^2 + y^2 = r^2$ y $dA = r\,dr\,d\theta$: $\int_0^{2\pi}\!\int_0^2 r^3\,dr\,d\theta = 2\pi \cdot \tfrac{16}{4} = 8\pi$.</p><p>b) olvida el factor $r$ del jacobiano; d) olvida dividir por 4 al integrar $r^3$; a) es el área del disco.</p><p class="ex-rev">Repasar: <a href="#u01-t6">U01, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s02-q9" data-correct="d" data-ramo="Cálculo I, II y III" data-sec="u01-t5">
+      <p class="qt">9. Los planos $x + y + z = 1$ y $x - y = 0$ se cortan en una recta. ¿Cuál es un vector director de esa recta?</p>
+      <div class="opts"><button type="button" data-o="a">$(1, 1, 1)$</button><button type="button" data-o="b">$(1, -1, 0)$</button><button type="button" data-o="c">$(2, 0, 1)$</button><button type="button" data-o="d">$(1, 1, -2)$</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>La recta es perpendicular a ambas normales: $(1, 1, 1) \times (1, -1, 0) = (1, 1, -2)$. Comprobación: su producto punto con cada normal es 0.</p><p>a) y b) son las normales de los planos, que son perpendiculares a la recta; c) no es perpendicular a $(1, 1, 1)$.</p><p class="ex-rev">Repasar: <a href="#u01-t5">U01, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s02-q10" data-correct="a" data-ramo="Cálculo I, II y III" data-sec="u01-t7">
+      <p class="qt">10. ¿Cuál es la ecuación del plano tangente a la superficie $z = x^2 + y^2$ en el punto $(1, 2, 5)$?</p>
+      <div class="opts"><button type="button" data-o="a">$z = 2x + 4y - 5$</button><button type="button" data-o="b">$z = 2x + 4y + 5$</button><button type="button" data-o="c">$z = x + 2y + 5$</button><button type="button" data-o="d">$z = 2x + 4y$</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p>$z_x = 2x = 2$ y $z_y = 2y = 4$ en el punto. Plano: $z = 5 + 2(x - 1) + 4(y - 2) = 2x + 4y - 5$. Comprobación: en $(1, 2)$ da 5.</p><p>b) suma el 5 sin restar $2 + 8$; d) pasa por el origen; c) usa el punto en lugar del gradiente.</p><p class="ex-rev">Repasar: <a href="#u01-t7">U01, sección de la guía</a></p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="s02-r2" data-title="Ecuaciones Diferenciales (11 a 14)">
+  <h2>Ecuaciones Diferenciales · preguntas 11 a 14</h2>
+    <div class="q exq" id="s02-q11" data-correct="b" data-ramo="Ecuaciones Diferenciales" data-sec="u02-t3">
+      <p class="qt">11. La solución de $y' + y = 2$ con $y(0) = 0$ cumple que $y(\ln 2)$ vale:</p>
+      <div class="opts"><button type="button" data-o="a">$1/2$</button><button type="button" data-o="b">$1$</button><button type="button" data-o="c">$3/2$</button><button type="button" data-o="d">$2$</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>Lineal con factor integrante $e^t$ (o separable): $y = 2 + Ce^{-t}$ y con $y(0) = 0$, $C = -2$: $y = 2(1 - e^{-t})$. En $t = \ln 2$: $2(1 - \tfrac12) = 1$.</p><p>d) es el valor de equilibrio, al que se llega solo cuando $t \to \infty$; a) usa $y = 1 - e^{-t}$; c) usa $2 - e^{-t}$.</p><p class="ex-rev">Repasar: <a href="#u02-t3">U02, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s02-q12" data-correct="c" data-ramo="Ecuaciones Diferenciales" data-sec="u02-t1">
+      <p class="qt">12. Una población crece con rapidez proporcional a su tamaño y se duplica cada 5 años. ¿Por qué factor se multiplica en 15 años?</p>
+      <div class="opts"><button type="button" data-o="a">3</button><button type="button" data-o="b">4</button><button type="button" data-o="c">8</button><button type="button" data-o="d">9</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>$P = P_0e^{kt}$ con $e^{5k} = 2$. En 15 años: $e^{15k} = (e^{5k})^3 = 2^3 = 8$.</p><p>b) supone crecimiento lineal (suma $P_0$ cada 5 años); a) cuenta los periodos; d) eleva 3 al cuadrado.</p><p class="ex-rev">Repasar: <a href="#u02-t1">U02, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s02-q13" data-correct="d" data-ramo="Ecuaciones Diferenciales" data-sec="u02-t4">
+      <p class="qt">13. La posición de una masa cumple $y'' + 9y = 0$ con $y(0) = 2$ e $y'(0) = 0$. ¿Cuál es el período del movimiento?</p>
+      <div class="opts"><button type="button" data-o="a">$2\pi/9$</button><button type="button" data-o="b">$6\pi$</button><button type="button" data-o="c">$3$</button><button type="button" data-o="d">$2\pi/3$</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>Raíces $r = \pm 3i$: $y = 2\cos 3t$, con frecuencia angular $\omega = 3$. Período $T = 2\pi/\omega = 2\pi/3$.</p><p>a) usa $\omega = 9$ (olvida la raíz); b) multiplica en vez de dividir; c) entrega la frecuencia angular.</p><p class="ex-rev">Repasar: <a href="#u02-t4">U02, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s02-q14" data-correct="c" data-ramo="Ecuaciones Diferenciales" data-sec="u02-t5">
+      <p class="qt">14. El sistema $\mathbf{x}' = A\mathbf{x}$ tiene $A = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -2 \end{pmatrix}$. ¿Cómo es el punto de equilibrio en el origen?</p>
+      <div class="opts"><button type="button" data-o="a">Nodo estable</button><button type="button" data-o="b">Nodo inestable</button><button type="button" data-o="c">Punto silla (inestable)</button><button type="button" data-o="d">Centro</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>Los valores propios son 1 y −2: reales y de signos opuestos. Una dirección se aleja ($e^{t}$) y otra se acerca ($e^{-2t}$): punto silla, inestable.</p><p>a) exigiría ambos negativos; b) ambos positivos; d) valores propios imaginarios puros.</p><p class="ex-rev">Repasar: <a href="#u02-t5">U02, sección de la guía</a></p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="s02-r3" data-title="Álgebra Lineal (15 a 18)">
+  <h2>Álgebra Lineal · preguntas 15 a 18</h2>
+    <div class="q exq" id="s02-q15" data-correct="a" data-ramo="Álgebra Lineal" data-sec="u03-t1">
+      <p class="qt">15. ¿Cuál es la inversa de $A = \begin{pmatrix} 2 &amp; 1 \\ 5 &amp; 3 \end{pmatrix}$?</p>
+      <div class="opts"><button type="button" data-o="a">$\begin{pmatrix} 3 &amp; -1 \\ -5 &amp; 2 \end{pmatrix}$</button><button type="button" data-o="b">$\begin{pmatrix} -3 &amp; 1 \\ 5 &amp; -2 \end{pmatrix}$</button><button type="button" data-o="c">$\begin{pmatrix} 3 &amp; 5 \\ 1 &amp; 2 \end{pmatrix}$</button><button type="button" data-o="d">$\begin{pmatrix} 1/2 &amp; 1 \\ 1/5 &amp; 1/3 \end{pmatrix}$</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p>$\det A = 6 - 5 = 1$. Para $2\times2$: se intercambia la diagonal, se cambia el signo de la otra y se divide por el determinante, que aquí es 1.</p><p>b) cambia todos los signos (dividió por −1); c) intercambia sin cambiar signos y además traspone; d) invierte cada elemento, lo que no es la inversa.</p><p class="ex-rev">Repasar: <a href="#u03-t1">U03, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s02-q16" data-correct="b" data-ramo="Álgebra Lineal" data-sec="u03-t3">
+      <p class="qt">16. ¿Para qué valor de $k$ los vectores $(1, 2, 3)$, $(0, 1, k)$ y $(1, 3, 4)$ son linealmente dependientes?</p>
+      <div class="opts"><button type="button" data-o="a">$k = 0$</button><button type="button" data-o="b">$k = 1$</button><button type="button" data-o="c">$k = 2$</button><button type="button" data-o="d">Para ningún valor de $k$</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>Son dependientes si el determinante de la matriz que forman es 0: $\det\begin{pmatrix} 1 &amp; 0 &amp; 1 \\ 2 &amp; 1 &amp; 3 \\ 3 &amp; k &amp; 4 \end{pmatrix} = (4 - 3k) + (2k - 3) = 1 - k$. Se anula en $k = 1$. Comprobación: con $k = 1$, $(1, 3, 4) = (1, 2, 3) + (0, 1, 1)$.</p><p>a) y c) dan determinante distinto de cero; d) no revisa el determinante.</p><p class="ex-rev">Repasar: <a href="#u03-t3">U03, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s02-q17" data-correct="c" data-ramo="Álgebra Lineal" data-sec="u03-t4">
+      <p class="qt">17. La transformación lineal $T$ rota cada vector del plano en 90° en sentido antihorario. ¿Cuál es $T(3, 1)$?</p>
+      <div class="opts"><button type="button" data-o="a">$(1, -3)$</button><button type="button" data-o="b">$(-3, 1)$</button><button type="button" data-o="c">$(-1, 3)$</button><button type="button" data-o="d">$(1, 3)$</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>Matriz de rotación en 90°: $\begin{pmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{pmatrix}$. $T(3, 1) = (0 \cdot 3 - 1,\ 3 + 0) = (-1, 3)$. Comprobación: el producto punto con $(3, 1)$ es 0 y la norma se mantiene.</p><p>a) rota en sentido horario; b) refleja en el eje $y$; d) solo intercambia las coordenadas (reflexión en $y = x$).</p><p class="ex-rev">Repasar: <a href="#u03-t4">U03, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s02-q18" data-correct="b" data-ramo="Álgebra Lineal" data-sec="u03-t5">
+      <p class="qt">18. Una matriz $A$ de $2\times2$ tiene valores propios 2 y 5. ¿Cuánto valen su determinante y su traza?</p>
+      <div class="opts"><button type="button" data-o="a">$\det A = 7$, $\mathrm{tr}\,A = 10$</button><button type="button" data-o="b">$\det A = 10$, $\mathrm{tr}\,A = 7$</button><button type="button" data-o="c">$\det A = 10$, $\mathrm{tr}\,A = 10$</button><button type="button" data-o="d">$\det A = 3$, $\mathrm{tr}\,A = 7$</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>El determinante es el producto de los valores propios ($2 \times 5 = 10$) y la traza es la suma ($2 + 5 = 7$).</p><p>a) los intercambia; d) usa la diferencia; c) usa el producto en ambos.</p><p class="ex-rev">Repasar: <a href="#u03-t5">U03, sección de la guía</a></p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="s02-r4" data-title="Probabilidades y Estadística (19 a 30)">
+  <h2>Probabilidades y Estadística · preguntas 19 a 30</h2>
+    <div class="q exq" id="s02-q19" data-correct="d" data-ramo="Probabilidades y Estadística" data-sec="u04-t1">
+      <p class="qt">19. De un grupo de 6 hombres y 4 mujeres se elige al azar un comité de 3 personas. ¿Cuál es la probabilidad de que tenga exactamente 2 mujeres?</p>
+      <div class="opts"><button type="button" data-o="a">0,05</button><button type="button" data-o="b">0,29</button><button type="button" data-o="c">0,40</button><button type="button" data-o="d">0,30</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>$\dfrac{\binom42\binom61}{\binom{10}3} = \dfrac{6 \times 6}{120} = 0{,}30$ (hipergeométrica).</p><p>a) olvida elegir al hombre, $\binom42/\binom{10}3$; b) usa la binomial, como si se eligiera con reposición; c) usa la proporción de mujeres.</p><p class="ex-rev">Repasar: <a href="#u04-t1">U04, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s02-q20" data-correct="c" data-ramo="Probabilidades y Estadística" data-sec="u04-t1">
+      <p class="qt">20. $A$ y $B$ son eventos independientes con $P(A) = 0{,}5$ y $P(B) = 0{,}4$. ¿Cuánto vale $P(A \cup B)$?</p>
+      <div class="opts"><button type="button" data-o="a">0,20</button><button type="button" data-o="b">0,50</button><button type="button" data-o="c">0,70</button><button type="button" data-o="d">0,90</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>$P(A \cup B) = P(A) + P(B) - P(A)P(B) = 0{,}5 + 0{,}4 - 0{,}20 = 0{,}70$.</p><p>d) suma sin restar la intersección (eso valdría para eventos excluyentes); a) es la intersección; b) toma la mayor de las dos probabilidades.</p><p class="ex-rev">Repasar: <a href="#u04-t1">U04, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s02-q21" data-correct="b" data-ramo="Probabilidades y Estadística" data-sec="u04-t1">
+      <p class="qt">21. Una enfermedad afecta al 1 % de la población. Un test la detecta en el 95 % de los enfermos y da positivo falso en el 5 % de los sanos. Si una persona da positivo, ¿cuál es la probabilidad de que esté enferma?</p>
+      <div class="opts"><button type="button" data-o="a">0,010</button><button type="button" data-o="b">0,16</button><button type="button" data-o="c">0,50</button><button type="button" data-o="d">0,95</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>$P(E \mid +) = \dfrac{0{,}01 \times 0{,}95}{0{,}01 \times 0{,}95 + 0{,}99 \times 0{,}05} = \dfrac{0{,}0095}{0{,}059} = 0{,}16$.</p><p>d) confunde $P(+ \mid E)$ con $P(E \mid +)$; a) es la prevalencia, sin usar el test; c) supone que positivos verdaderos y falsos son igual de frecuentes.</p><p class="ex-rev">Repasar: <a href="#u04-t1">U04, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s02-q22" data-correct="a" data-ramo="Probabilidades y Estadística" data-sec="u04-t2">
+      <p class="qt">22. Una variable aleatoria toma los valores 0, 1 y 2 con probabilidades 0,2; 0,5 y 0,3. ¿Cuál es su varianza?</p>
+      <div class="opts"><button type="button" data-o="a">0,49</button><button type="button" data-o="b">1,1</button><button type="button" data-o="c">1,7</button><button type="button" data-o="d">1,21</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p>$E[X] = 0{,}5 + 0{,}6 = 1{,}1$ y $E[X^2] = 0{,}5 + 4(0{,}3) = 1{,}7$. $\mathrm{Var} = 1{,}7 - 1{,}1^2 = 0{,}49$.</p><p>b) es la media; c) es $E[X^2]$; d) es $E[X]^2$.</p><p class="ex-rev">Repasar: <a href="#u04-t2">U04, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s02-q23" data-correct="c" data-ramo="Probabilidades y Estadística" data-sec="u04-t2">
+      <p class="qt">23. Cada pieza tiene probabilidad 0,10 de ser defectuosa, de forma independiente. Si se revisan 5 piezas, ¿cuál es la probabilidad de encontrar al menos una defectuosa?</p>
+      <div class="opts"><button type="button" data-o="a">0,10</button><button type="button" data-o="b">0,33</button><button type="button" data-o="c">0,41</button><button type="button" data-o="d">0,50</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>Complemento: $1 - P(\text{ninguna}) = 1 - 0{,}9^5 = 1 - 0{,}590 = 0{,}41$.</p><p>d) suma 0,10 cinco veces; b) es $P(X = 1) = 5(0{,}1)(0{,}9)^4$; a) es la probabilidad de una pieza.</p><p class="ex-rev">Repasar: <a href="#u04-t2">U04, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s02-q24" data-correct="d" data-ramo="Probabilidades y Estadística" data-sec="u04-t3">
+      <p class="qt">24. Los puntajes de una prueba son normales con media 100 y desviación estándar 15. ¿Qué puntaje supera solo el 5 % de los evaluados?</p>
+      <div class="opts"><button type="button" data-o="a">115</button><button type="button" data-o="b">122</button><button type="button" data-o="c">129</button><button type="button" data-o="d">125</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>Percentil 95: $z = 1{,}645$ (FE Handbook, tabla normal). $x = 100 + 1{,}645 \times 15 = 124{,}7 \approx 125$.</p><p>c) usa $z = 1{,}96$, que deja 2,5 % en cada cola; a) usa $z = 1$; b) usa $z = 1{,}5$.</p><p class="ex-rev">Repasar: <a href="#u04-t3">U04, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s02-q25" data-correct="a" data-ramo="Probabilidades y Estadística" data-sec="u04-t3">
+      <p class="qt">25. $X \sim N(10, 3^2)$ e $Y \sim N(20, 4^2)$ son independientes. ¿Cuánto vale $P(X + Y &gt; 40)$?</p>
+      <div class="opts"><button type="button" data-o="a">0,023</button><button type="button" data-o="b">0,077</button><button type="button" data-o="c">0,34</button><button type="button" data-o="d">0,50</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p>$X + Y \sim N(30, 3^2 + 4^2) = N(30, 5^2)$: se suman las varianzas, no las desviaciones. $z = (40 - 30)/5 = 2$, $P = 1 - 0{,}9772 = 0{,}023$.</p><p>b) suma las desviaciones ($\sigma = 7$, $z = 1{,}43$); c) usa la varianza, 25, como si fuera la desviación; d) olvida estandarizar.</p><p class="ex-rev">Repasar: <a href="#u04-t3">U04, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s02-q26" data-correct="a" data-ramo="Probabilidades y Estadística" data-sec="u04-t2">
+      <p class="qt">26. La densidad de $X$ es $f(x) = cx^2$ para $0 \le x \le 3$ y cero fuera. ¿Cuánto vale $P(X \le 1)$?</p>
+      <div class="opts"><button type="button" data-o="a">$1/27$</button><button type="button" data-o="b">$1/9$</button><button type="button" data-o="c">$1/3$</button><button type="button" data-o="d">$1/2$</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p>Normalización: $c\int_0^3 x^2\,dx = 9c = 1 \Rightarrow c = 1/9$. $P(X \le 1) = \tfrac19\int_0^1 x^2\,dx = \tfrac1{27}$.</p><p>b) es la constante $c$; c) supone distribución uniforme; d) toma la mitad.</p><p class="ex-rev">Repasar: <a href="#u04-t2">U04, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s02-q27" data-correct="d" data-ramo="Probabilidades y Estadística" data-sec="u04-t4">
+      <p class="qt">27. Para dos variables, $E[X] = 2$, $E[Y] = 3$, $E[XY] = 7$, $\mathrm{Var}(X) = 4$ y $\mathrm{Var}(Y) = 9$. ¿Cuánto vale $\mathrm{Var}(X + Y)$?</p>
+      <div class="opts"><button type="button" data-o="a">11</button><button type="button" data-o="b">13</button><button type="button" data-o="c">20</button><button type="button" data-o="d">15</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>$\mathrm{Cov}(X, Y) = E[XY] - E[X]E[Y] = 7 - 6 = 1$. $\mathrm{Var}(X + Y) = 4 + 9 + 2(1) = 15$.</p><p>b) supone independencia (covarianza 0); a) resta la covarianza dos veces; c) usa $E[XY]$ como covarianza ($4 + 9 + 7$).</p><p class="ex-rev">Repasar: <a href="#u04-t4">U04, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s02-q28" data-correct="a" data-ramo="Probabilidades y Estadística" data-sec="u04-t5">
+      <p class="qt">28. En una encuesta a 400 personas, 120 apoyan un proyecto. ¿Cuál es el intervalo de confianza aproximado del 95 % para la proporción que lo apoya?</p>
+      <div class="opts"><button type="button" data-o="a">(0,255; 0,345)</button><button type="button" data-o="b">(0,262; 0,338)</button><button type="button" data-o="c">(0,277; 0,323)</button><button type="button" data-o="d">(0,210; 0,390)</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p>$\hat p = 0{,}30$ y $\sqrt{\hat p(1 - \hat p)/n} = \sqrt{0{,}21/400} = 0{,}0229$. Margen: $1{,}96 \times 0{,}0229 = 0{,}045$: (0,255; 0,345).</p><p>b) usa $z = 1{,}645$ (90 %); c) usa un solo error estándar; d) usa $n = 100$ en vez de 400.</p><p class="ex-rev">Repasar: <a href="#u04-t5">U04, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s02-q29" data-correct="b" data-ramo="Probabilidades y Estadística" data-sec="u04-t6">
+      <p class="qt">29. Se hace un test chi cuadrado de bondad de ajuste a una distribución de Poisson cuyo parámetro $\lambda$ se estimó con los mismos datos. Los datos se agrupan en 5 categorías. ¿Cuántos grados de libertad tiene el estadístico?</p>
+      <div class="opts"><button type="button" data-o="a">2</button><button type="button" data-o="b">3</button><button type="button" data-o="c">4</button><button type="button" data-o="d">5</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>Grados de libertad = categorías − 1 − parámetros estimados = $5 - 1 - 1 = 3$.</p><p>c) olvida restar el parámetro estimado; d) no resta nada; a) resta dos parámetros, como si fuera una normal.</p><p class="ex-rev">Repasar: <a href="#u04-t6">U04, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s02-q30" data-correct="b" data-ramo="Probabilidades y Estadística" data-sec="u04-t7">
+      <p class="qt">30. En una regresión lineal de $y$ sobre $x$, la correlación es $r = 0{,}80$, $s_x = 2$ y $s_y = 10$. ¿Cuál es la pendiente de la recta y qué porcentaje de la variabilidad de $y$ explica?</p>
+      <div class="opts"><button type="button" data-o="a">Pendiente 0,16; explica 80 %</button><button type="button" data-o="b">Pendiente 4,0; explica 64 %</button><button type="button" data-o="c">Pendiente 4,0; explica 80 %</button><button type="button" data-o="d">Pendiente 5,0; explica 64 %</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>$b = r\,s_y/s_x = 0{,}80 \times 10/2 = 4{,}0$. La fracción explicada es $R^2 = r^2 = 0{,}64$, es decir 64 %.</p><p>c) usa $r$ en vez de $r^2$; d) olvida multiplicar por $r$; a) invierte el cociente de desviaciones.</p><p class="ex-rev">Repasar: <a href="#u04-t7">U04, sección de la guía</a></p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="s02-correccion" data-title="Corrección">
+  <h2>Corrección</h2>
+  <p>Corrige cuando se acabe el tiempo o cuando termines. Después de corregir ya no puedes cambiar respuestas; con <b>Borrar respuestas</b> lo puedes volver a rendir, pero el resultado guardado es el de la primera corrección.</p>
+  <div class="ex-bar"><button type="button" class="ex-grade primary">Corregir</button><button type="button" class="ex-clear">Borrar respuestas</button></div>
+  <div class="ex-result" aria-live="polite"></div>
+  <details class="ex-key"><summary>Pauta rápida (solo letras)</summary><p class="ex-keys">1 b · 2 c · 3 d · 4 c · 5 d · 6 d · 7 a · 8 c · 9 d · 10 a · 11 b · 12 c · 13 d · 14 c · 15 a · 16 b · 17 c · 18 b · 19 d · 20 c · 21 b · 22 a · 23 c · 24 d · 25 a · 26 a · 27 d · 28 a · 29 b · 30 b</p><p class="muted">Distribución de respuestas: a) 7, b) 7, c) 8, d) 8.</p></details>
+  </section>
+  </div>
+  </div>
+</section>
