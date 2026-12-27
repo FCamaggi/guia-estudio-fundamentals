@@ -265,3 +265,25 @@ body:has(.sim-bar.running) .ai-panel { display: none; }
 /* Bloques de código (unidad de Computación) */
 code { font-family: var(--font-mono); font-size: 0.9em; }
 code.cb { display: block; white-space: pre; overflow-x: auto; margin: 8px 0; padding: 8px 10px; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; font-size: 0.8125rem; line-height: 1.45; text-align: left; }
+
+/* Mock exams S1 to S6 (js/11-examen.js): no feedback until Corregir */
+.exq .opts button.picked::before { background: var(--accent); }
+.exq .opts button.picked { background: var(--accent-soft); }
+.exq .ex-sol { display: none; grid-row: 10; margin-top: 8px; padding: 8px 0 0 12px; border-left: 2px solid var(--line); font-size: 0.9375rem; }
+.examen.done .exq .ex-sol { display: block; }
+.examen.done .exq.correct .ex-sol { border-left-color: var(--ok); }
+.examen.done .exq:not(.correct) .ex-sol { border-left-color: var(--bad); }
+.examen.done .exq .opts button.picked { background: transparent; }
+.ex-sol .ex-ans { font-weight: 700; margin: 0 0 4px; }
+.ex-sol .ex-rev { font-size: 0.875rem; color: var(--muted); }
+.ex-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+.ex-bar button { min-height: 44px; padding: 6px 16px; font: 600 0.9375rem var(--font-body); border: 1px solid var(--ink); background: var(--surface); color: var(--ink); cursor: pointer; }
+.ex-bar button.primary { background: var(--ink); color: var(--surface); }
+.ex-bar button.confirming { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.ex-verdict { font: 700 1.0625rem var(--font-body); }
+.ex-verdict.ok { color: var(--ok); }
+.ex-verdict.bad { color: var(--bad); }
+.ex-count { font: 600 0.8125rem var(--font-mono); color: var(--muted); }
+.ex-keys { font: 0.875rem var(--font-mono); line-height: 1.7; }
+@media print { .exq .ex-sol { display: block !important; } .ex-bar { display: none; } }
+.examen .muted { color: var(--muted); }

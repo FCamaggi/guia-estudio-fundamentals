@@ -663,6 +663,28 @@ body:has(.sim-bar.running) .ai-panel { display: none; }
 code { font-family: var(--font-mono); font-size: 0.9em; }
 code.cb { display: block; white-space: pre; overflow-x: auto; margin: 8px 0; padding: 8px 10px; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; font-size: 0.8125rem; line-height: 1.45; text-align: left; }
 
+/* Mock exams S1 to S6 (js/11-examen.js): no feedback until Corregir */
+.exq .opts button.picked::before { background: var(--accent); }
+.exq .opts button.picked { background: var(--accent-soft); }
+.exq .ex-sol { display: none; grid-row: 10; margin-top: 8px; padding: 8px 0 0 12px; border-left: 2px solid var(--line); font-size: 0.9375rem; }
+.examen.done .exq .ex-sol { display: block; }
+.examen.done .exq.correct .ex-sol { border-left-color: var(--ok); }
+.examen.done .exq:not(.correct) .ex-sol { border-left-color: var(--bad); }
+.examen.done .exq .opts button.picked { background: transparent; }
+.ex-sol .ex-ans { font-weight: 700; margin: 0 0 4px; }
+.ex-sol .ex-rev { font-size: 0.875rem; color: var(--muted); }
+.ex-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+.ex-bar button { min-height: 44px; padding: 6px 16px; font: 600 0.9375rem var(--font-body); border: 1px solid var(--ink); background: var(--surface); color: var(--ink); cursor: pointer; }
+.ex-bar button.primary { background: var(--ink); color: var(--surface); }
+.ex-bar button.confirming { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.ex-verdict { font: 700 1.0625rem var(--font-body); }
+.ex-verdict.ok { color: var(--ok); }
+.ex-verdict.bad { color: var(--bad); }
+.ex-count { font: 600 0.8125rem var(--font-mono); color: var(--muted); }
+.ex-keys { font: 0.875rem var(--font-mono); line-height: 1.7; }
+@media print { .exq .ex-sol { display: block !important; } .ex-bar { display: none; } }
+.examen .muted { color: var(--muted); }
+
 /* Express guide (unit x00): phone-first reading cards + immersive mode. */
 [data-unit="x00"], #x00 { --line-c: var(--copper); --line-ink: #ffffff; }
 
@@ -935,7 +957,15 @@ window.MathJax = {
 <div class="toc-block">E · Simulacros</div>
 <span class="pending"><span class="n">S1</span>Simulacro M1 Matemáticas 1 · pendiente</span>
 <span class="pending"><span class="n">S2</span>Simulacro M1 Matemáticas 2 · pendiente</span>
-<span class="pending"><span class="n">S3</span>Simulacro M2 Ciencias 1 · pendiente</span>
+<div class="toc-unit" data-unit="s03">
+<a class="toc-u" href="#s03" data-unit="s03"><span class="n">S3</span>Simulacro M2 Ciencias 1 <span class="up" data-unit-progress="s03"></span></a>
+<a class="sub" href="#s03-instr">Instrucciones</a>
+<a class="sub" href="#s03-r1">Química (1 a 12)</a>
+<a class="sub" href="#s03-r2">Dinámica (13 a 24)</a>
+<a class="sub" href="#s03-r3">Termodinámica (25 a 36)</a>
+<a class="sub" href="#s03-r4">Electricidad y Magnetismo (37 a 48)</a>
+<a class="sub" href="#s03-correccion">Corrección</a>
+</div>
 <span class="pending"><span class="n">S4</span>Simulacro M2 Ciencias 2 · pendiente</span>
 <span class="pending"><span class="n">S5</span>Simulacro M3 Ingeniería 1 · pendiente</span>
 <span class="pending"><span class="n">S6</span>Simulacro M3 Ingeniería 2 · pendiente</span>
@@ -3915,7 +3945,291 @@ print(d[&quot;b&quot;])</code></p>
 </section>
 
 </template>
-<script type="application/json" id="guide-data">{"units":[{"id":"u01","num":"C1-3","title":"Cálculo I, II y III","sections":["u01-mapa","u01-t1","u01-t2","u01-t3","u01-t4","u01-t5","u01-t6","u01-t7","u01-ejemplos","u01-errores","u01-practica","u01-registro","u01-formulas"],"study":["u01-t1","u01-t2","u01-t3","u01-t4","u01-t5","u01-t6","u01-t7","u01-ejemplos","u01-errores","u01-practica","u01-registro","u01-formulas"]},{"id":"u02","num":"EDO","title":"Ecuaciones Diferenciales","sections":["u02-mapa","u02-t1","u02-t2","u02-t3","u02-t4","u02-t5","u02-ejemplos","u02-errores","u02-practica","u02-registro","u02-formulas"],"study":["u02-t1","u02-t2","u02-t3","u02-t4","u02-t5","u02-ejemplos","u02-errores","u02-practica","u02-registro","u02-formulas"]},{"id":"u03","num":"AL","title":"Álgebra Lineal","sections":["u03-mapa","u03-t1","u03-t2","u03-t3","u03-t4","u03-t5","u03-ejemplos","u03-errores","u03-practica","u03-registro","u03-formulas"],"study":["u03-t1","u03-t2","u03-t3","u03-t4","u03-t5","u03-ejemplos","u03-errores","u03-practica","u03-registro","u03-formulas"]},{"id":"u04","num":"PE","title":"Probabilidades y Estadística","sections":["u04-mapa","u04-t1","u04-t2","u04-t3","u04-t4","u04-t5","u04-t6","u04-t7","u04-ejemplos","u04-errores","u04-practica","u04-registro","u04-formulas"],"study":["u04-t1","u04-t2","u04-t3","u04-t4","u04-t5","u04-t6","u04-t7","u04-ejemplos","u04-errores","u04-practica","u04-registro","u04-formulas"]},{"id":"u05","num":"QUI","title":"Química","sections":["u05-mapa","u05-t1","u05-t2","u05-t3","u05-t4","u05-t5","u05-ejemplos","u05-errores","u05-practica","u05-registro","u05-formulas"],"study":["u05-t1","u05-t2","u05-t3","u05-t4","u05-t5","u05-ejemplos","u05-errores","u05-practica","u05-registro","u05-formulas"]},{"id":"u06","num":"DIN","title":"Dinámica","sections":["u06-mapa","u06-t1","u06-t2","u06-t3","u06-t4","u06-t5","u06-t6","u06-ejemplos","u06-errores","u06-practica","u06-registro","u06-formulas"],"study":["u06-t1","u06-t2","u06-t3","u06-t4","u06-t5","u06-t6","u06-ejemplos","u06-errores","u06-practica","u06-registro","u06-formulas"]},{"id":"u07","num":"TER","title":"Termodinámica","sections":["u07-mapa","u07-t1","u07-t2","u07-t3","u07-t4","u07-t5","u07-t6","u07-ejemplos","u07-errores","u07-practica","u07-registro","u07-formulas"],"study":["u07-t1","u07-t2","u07-t3","u07-t4","u07-t5","u07-t6","u07-ejemplos","u07-errores","u07-practica","u07-registro","u07-formulas"]},{"id":"u08","num":"EYM","title":"Electricidad y Magnetismo","sections":["u08-mapa","u08-t1","u08-t2","u08-t3","u08-t4","u08-t5","u08-t6","u08-ejemplos","u08-errores","u08-practica","u08-registro","u08-formulas"],"study":["u08-t1","u08-t2","u08-t3","u08-t4","u08-t5","u08-t6","u08-ejemplos","u08-errores","u08-practica","u08-registro","u08-formulas"]},{"id":"u09","num":"ECO","title":"Economía","sections":["u09-mapa","u09-t1","u09-t2","u09-t3","u09-t4","u09-t5","u09-t6","u09-ejemplos","u09-errores","u09-practica","u09-registro","u09-formulas"],"study":["u09-t1","u09-t2","u09-t3","u09-t4","u09-t5","u09-t6","u09-ejemplos","u09-errores","u09-practica","u09-registro","u09-formulas"]},{"id":"u10","num":"COM","title":"Computación","sections":["u10-mapa","u10-t1","u10-t2","u10-t3","u10-t4","u10-t5","u10-ejemplos","u10-errores","u10-practica","u10-registro","u10-formulas"],"study":["u10-t1","u10-t2","u10-t3","u10-t4","u10-t5","u10-ejemplos","u10-errores","u10-practica","u10-registro","u10-formulas"]},{"id":"u11","num":"ETI","title":"Ética","sections":["u11-mapa","u11-t1","u11-t2","u11-t3","u11-t4","u11-t5","u11-ejemplos","u11-errores","u11-practica","u11-registro","u11-formulas"],"study":["u11-t1","u11-t2","u11-t3","u11-t4","u11-t5","u11-ejemplos","u11-errores","u11-practica","u11-registro","u11-formulas"]}],"ids":{"u01":"u01","u01-mapa":"u01","u01-t1":"u01","u01-t2":"u01","u01-t3":"u01","u01-t4":"u01","u01-t5":"u01","u01-t6":"u01","u01-t7":"u01","u01-ejemplos":"u01","u01-e1":"u01","u01-e2":"u01","u01-e3":"u01","u01-e4":"u01","u01-e5":"u01","u01-e6":"u01","u01-e7":"u01","u01-e8":"u01","u01-errores":"u01","u01-practica":"u01","u01-crono":"u01","u01-quiz-1":"u01","u01-registro":"u01","u01-formulas":"u01","u02":"u02","u02-mapa":"u02","u02-t1":"u02","u02-t2":"u02","u02-t3":"u02","u02-t4":"u02","u02-t5":"u02","u02-ejemplos":"u02","u02-e1":"u02","u02-e2":"u02","u02-e3":"u02","u02-e4":"u02","u02-e5":"u02","u02-e6":"u02","u02-e7":"u02","u02-e8":"u02","u02-errores":"u02","u02-practica":"u02","u02-crono":"u02","u02-quiz-1":"u02","u02-registro":"u02","u02-formulas":"u02","u03":"u03","u03-mapa":"u03","u03-t1":"u03","u03-t2":"u03","u03-t3":"u03","u03-t4":"u03","u03-t5":"u03","u03-ejemplos":"u03","u03-e1":"u03","u03-e2":"u03","u03-e3":"u03","u03-e4":"u03","u03-e5":"u03","u03-e6":"u03","u03-e7":"u03","u03-e8":"u03","u03-errores":"u03","u03-practica":"u03","u03-crono":"u03","u03-quiz-1":"u03","u03-registro":"u03","u03-formulas":"u03","u04":"u04","u04-mapa":"u04","u04-t1":"u04","u04-t2":"u04","u04-t3":"u04","u04-t4":"u04","u04-t5":"u04","u04-t6":"u04","u04-t7":"u04","u04-ejemplos":"u04","u04-e1":"u04","u04-e2":"u04","u04-e3":"u04","u04-e4":"u04","u04-e5":"u04","u04-e6":"u04","u04-e7":"u04","u04-e8":"u04","u04-errores":"u04","u04-practica":"u04","u04-crono":"u04","u04-quiz-1":"u04","u04-registro":"u04","u04-formulas":"u04","u05":"u05","u05-mapa":"u05","u05-t1":"u05","u05-t2":"u05","u05-t3":"u05","u05-t4":"u05","u05-t5":"u05","u05-ejemplos":"u05","u05-e1":"u05","u05-e2":"u05","u05-e3":"u05","u05-e4":"u05","u05-e5":"u05","u05-e6":"u05","u05-e7":"u05","u05-e8":"u05","u05-errores":"u05","u05-practica":"u05","u05-crono":"u05","u05-quiz-1":"u05","u05-registro":"u05","u05-formulas":"u05","u06":"u06","u06-mapa":"u06","u06-t1":"u06","u06-t2":"u06","u06-t3":"u06","u06-t4":"u06","u06-t5":"u06","u06-t6":"u06","u06-ejemplos":"u06","u06-e1":"u06","u06-e2":"u06","u06-e3":"u06","u06-e4":"u06","u06-e5":"u06","u06-e6":"u06","u06-e7":"u06","u06-e8":"u06","u06-errores":"u06","u06-practica":"u06","u06-crono":"u06","u06-quiz-1":"u06","u06-registro":"u06","u06-formulas":"u06","u07":"u07","u07-mapa":"u07","u07-t1":"u07","u07-t2":"u07","u07-t3":"u07","u07-t4":"u07","u07-t5":"u07","u07-t6":"u07","u07-ejemplos":"u07","u07-e1":"u07","u07-e2":"u07","u07-e3":"u07","u07-e4":"u07","u07-e5":"u07","u07-e6":"u07","u07-e7":"u07","u07-e8":"u07","u07-errores":"u07","u07-practica":"u07","u07-crono":"u07","u07-quiz-1":"u07","u07-registro":"u07","u07-formulas":"u07","u08":"u08","u08-mapa":"u08","u08-t1":"u08","u08-t2":"u08","u08-t3":"u08","u08-t4":"u08","u08-t5":"u08","u08-t6":"u08","u08-ejemplos":"u08","u08-e1":"u08","u08-e2":"u08","u08-e3":"u08","u08-e4":"u08","u08-e5":"u08","u08-e6":"u08","u08-e7":"u08","u08-e8":"u08","u08-errores":"u08","u08-practica":"u08","u08-crono":"u08","u08-quiz-1":"u08","u08-registro":"u08","u08-formulas":"u08","u09":"u09","u09-mapa":"u09","u09-t1":"u09","u09-t2":"u09","u09-t3":"u09","u09-t4":"u09","u09-t5":"u09","u09-t6":"u09","u09-ejemplos":"u09","u09-e1":"u09","u09-e2":"u09","u09-e3":"u09","u09-e4":"u09","u09-e5":"u09","u09-e6":"u09","u09-e7":"u09","u09-e8":"u09","u09-errores":"u09","u09-practica":"u09","u09-crono":"u09","u09-quiz-1":"u09","u09-registro":"u09","u09-formulas":"u09","u10":"u10","u10-mapa":"u10","u10-t1":"u10","u10-t2":"u10","u10-t3":"u10","u10-t4":"u10","u10-t5":"u10","u10-ejemplos":"u10","u10-e1":"u10","u10-e2":"u10","u10-e3":"u10","u10-e4":"u10","u10-e5":"u10","u10-e6":"u10","u10-e7":"u10","u10-e8":"u10","u10-errores":"u10","u10-practica":"u10","u10-crono":"u10","u10-quiz-1":"u10","u10-registro":"u10","u10-formulas":"u10","u11":"u11","u11-mapa":"u11","u11-t1":"u11","u11-t2":"u11","u11-t3":"u11","u11-t4":"u11","u11-t5":"u11","u11-ejemplos":"u11","u11-e1":"u11","u11-e2":"u11","u11-e3":"u11","u11-e4":"u11","u11-e5":"u11","u11-e6":"u11","u11-e7":"u11","u11-e8":"u11","u11-errores":"u11","u11-practica":"u11","u11-crono":"u11","u11-quiz-1":"u11","u11-registro":"u11","u11-formulas":"u11"}}</script>
+<template id="tpl-s03" data-unit="s03">
+<!-- Generado por scripts/gen_sim.py desde unidades/src/s03.py. Editar el .py, no este archivo. -->
+<section class="unit" id="s03" data-num="S3" data-title="Simulacro M2 Ciencias 1">
+  <header class="unit-head"><span class="unit-num">S3</span><h1>Simulacro M2 Ciencias 1</h1><span class="unit-weight">48 preguntas · 3 h 30 min</span></header>
+  <div class="simulacro" id="s03-crono" data-minutes="210" data-total="48">
+    <div class="sim-bar"><div><span class="eb-lbl">Tiempo</span> <span class="sim-time"></span></div><div class="eb-btns"><button type="button" class="sim-start primary">Iniciar</button><button type="button" class="sim-reset">Reiniciar</button></div><div class="eb-score"><span class="ex-count"></span></div></div>
+  <div class="examen" id="s03-ex" data-sim="s03" data-module="2" data-n="48" data-meta="24">
+
+  <section class="sec" id="s03-instr" data-title="Instrucciones">
+  <h2>Instrucciones</h2>
+  <div class="key"><b>Cómo rendirlo.</b> 48 preguntas en 3 h 30 min, igual que el M2 Ciencias real (viernes 26 de febrero, 09:10). Ten a mano solo la Casio fx-82MS, el FE Handbook 10.1, lápiz y hojas en blanco. Pulsa Iniciar, responde en orden y no abras nada más. Las incorrectas no descuentan, así que no dejes ninguna en blanco: antes de que se acabe el tiempo, marca algo en todas.</div>
+  <p>Según el plan de estudio, este simulacro va en la <b>semana 5</b> (1 al 7 de febrero), cuando ya pasaste por las cuatro unidades de M2. El S4 queda para la semana 7. Ritmo: unos 4 minutos y 20 segundos por pregunta; si una te toma más de 6 minutos, márcala con una alternativa y sigue.</p>
+  <div class="formulas"><div class="tbl-scroll"><table><thead><tr><th>Ramo</th><th>Preguntas</th><th>Temas</th></tr></thead><tbody><tr><td>Química</td><td>12</td><td>Conversión de unidades, enlaces y fuerzas intermoleculares, redox, equilibrio, pH y buffers, celdas</td></tr><tr><td>Dinámica</td><td>12</td><td>Cinemática y vínculos, Newton y roce, energía, momentum, cuerpo rígido, dimensiones</td></tr><tr><td>Termodinámica</td><td>12</td><td>Escalas y dilatación, calorimetría, primera ley, entropía, máquinas térmicas, tablas de vapor</td></tr><tr><td>Electricidad y Magnetismo</td><td>12</td><td>Coulomb y Gauss, potencial, capacitores, circuitos DC y RC, fuerza magnética, inducción</td></tr></tbody></table></div></div>
+  <p>Al terminar, pulsa <b>Corregir</b> al final de la página. Verás tu puntaje, el desglose por ramo, la solución de cada pregunta con el enlace a la sección de la guía que conviene repasar y tu total estimado de los tres módulos contra los 66 de 110 que se necesitan para aprobar. Las preguntas son propias, escritas con el mismo formato y temario que las guías oficiales.</p>
+  </section>
+
+  <section class="sec" id="s03-r1" data-title="Química (1 a 12)">
+  <h2>Química · preguntas 1 a 12</h2>
+    <div class="q exq" id="s03-q1" data-correct="c" data-ramo="Química" data-sec="u05-t1">
+      <p class="qt">1. Una solución acuosa de ácido sulfúrico tiene 98,0 % en masa de H$_2$SO$_4$ y densidad 1,84 g/mL. La masa molar del H$_2$SO$_4$ es 98,1 g/mol. ¿Cuál es su molaridad?</p>
+      <div class="opts"><button type="button" data-o="a">1,84 M</button><button type="button" data-o="b">9,2 M</button><button type="button" data-o="c">18,4 M</button><button type="button" data-o="d">36,8 M</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>En 1 L hay $1000 \times 1{,}84 = 1840$ g de solución, de los cuales $0{,}980 \times 1840 = 1803$ g son H$_2$SO$_4$, es decir $1803/98{,}1 = 18{,}4$ mol. Molaridad: 18,4 M.</p><p>a) es la densidad, sin pasar a moles; b) divide por 2, como si se contaran equivalentes; d) multiplica por 2 (eso sería la normalidad).</p><p class="ex-rev">Repasar: <a href="#u05-t1">U05, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q2" data-correct="a" data-ramo="Química" data-sec="u05-t1">
+      <p class="qt">2. Se disuelven 0,25 g de NaCl en agua hasta completar 500 mL de solución (densidad 1,00 g/mL). ¿Cuál es la concentración en ppm (mg de soluto por kg de solución)?</p>
+      <div class="opts"><button type="button" data-o="a">500 ppm</button><button type="button" data-o="b">50 ppm</button><button type="button" data-o="c">5000 ppm</button><button type="button" data-o="d">0,5 ppm</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p>0,25 g = 250 mg, y 500 mL de solución pesan 0,500 kg. Concentración: $250/0{,}500 = 500$ mg/kg = 500 ppm.</p><p>b) y c) corren la coma; d) usa gramos por litro.</p><p class="ex-rev">Repasar: <a href="#u05-t1">U05, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q3" data-correct="d" data-ramo="Química" data-sec="u05-t2">
+      <p class="qt">3. ¿Cuál de estas sustancias tiene el punto de ebullición más alto a 1 atm?</p>
+      <div class="opts"><button type="button" data-o="a">CH$_4$</button><button type="button" data-o="b">H$_2$S</button><button type="button" data-o="c">Ne</button><button type="button" data-o="d">H$_2$O</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>El agua forma puentes de hidrógeno (H unido a O, muy electronegativo), la fuerza intermolecular más intensa de las cuatro. H$_2$S solo tiene dipolo-dipolo y London; CH$_4$ y Ne solo London, y son pequeñas.</p><p>La trampa es b): el H$_2$S es más pesado que el H$_2$O, pero la masa no compensa la falta de puentes de hidrógeno.</p><p class="ex-rev">Repasar: <a href="#u05-t2">U05, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q4" data-correct="d" data-ramo="Química" data-sec="u05-t2">
+      <p class="qt">4. Según el modelo de repulsión de pares de electrones (RPECV), la geometría molecular del NH$_3$ es:</p>
+      <div class="opts"><button type="button" data-o="a">Trigonal plana</button><button type="button" data-o="b">Tetraédrica</button><button type="button" data-o="c">Angular</button><button type="button" data-o="d">Piramidal trigonal</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>El N tiene 3 enlaces y 1 par libre: 4 dominios, disposición electrónica tetraédrica. La geometría molecular solo mira los átomos, así que queda piramidal trigonal (ángulo cercano a 107°).</p><p>b) es la disposición de los dominios, no la forma de la molécula; a) sería sin par libre (como BF$_3$); c) corresponde a 2 enlaces y 2 pares libres (H$_2$O).</p><p class="ex-rev">Repasar: <a href="#u05-t2">U05, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q5" data-correct="c" data-ramo="Química" data-sec="u05-t5">
+      <p class="qt">5. En la reacción $\mathrm{MnO_4^- + 5\,Fe^{2+} + 8\,H^+ \rightarrow Mn^{2+} + 5\,Fe^{3+} + 4\,H_2O}$, el agente oxidante es:</p>
+      <div class="opts"><button type="button" data-o="a">Fe$^{2+}$</button><button type="button" data-o="b">H$^+$</button><button type="button" data-o="c">MnO$_4^-$</button><button type="button" data-o="d">H$_2$O</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>El Mn pasa de +7 (en MnO$_4^-$: $x + 4(-2) = -1$) a +2: se reduce. La especie que se reduce es el agente oxidante: MnO$_4^-$.</p><p>a) Fe$^{2+}$ se oxida a Fe$^{3+}$: es el reductor. H$^+$ y H$_2$O no cambian de estado de oxidación.</p><p class="ex-rev">Repasar: <a href="#u05-t5">U05, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q6" data-correct="d" data-ramo="Química" data-sec="u05-t3">
+      <p class="qt">6. Para $\mathrm{N_2O_4(g) \rightleftharpoons 2\,NO_2(g)}$, $K_c = 4{,}6 \times 10^{-3}$ a 25 °C. En un instante, $[\mathrm{N_2O_4}] = 0{,}10$ M y $[\mathrm{NO_2}] = 0{,}020$ M. ¿Qué ocurre?</p>
+      <div class="opts"><button type="button" data-o="a">El sistema está en equilibrio.</button><button type="button" data-o="b">La reacción avanza hacia la formación de N$_2$O$_4$.</button><button type="button" data-o="c">No se puede saber sin la temperatura de cada gas.</button><button type="button" data-o="d">La reacción avanza hacia la formación de NO$_2$.</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>$Q = [\mathrm{NO_2}]^2/[\mathrm{N_2O_4}] = 0{,}020^2/0{,}10 = 4{,}0 \times 10^{-3}$. Como $Q &lt; K_c$, faltan productos: la reacción avanza hacia la derecha y se forma NO$_2$.</p><p>La trampa es b), que invierte el criterio. Si se olvida el cuadrado, $Q = 0{,}20$ y parece que sobran productos.</p><p class="ex-rev">Repasar: <a href="#u05-t3">U05, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q7" data-correct="d" data-ramo="Química" data-sec="u05-t3">
+      <p class="qt">7. La reacción $\mathrm{2\,SO_2(g) + O_2(g) \rightleftharpoons 2\,SO_3(g)}$ es exotérmica. Si se aumenta la temperatura del sistema en equilibrio:</p>
+      <div class="opts"><button type="button" data-o="a">$K$ aumenta y se forma más SO$_3$.</button><button type="button" data-o="b">$K$ no cambia y se forma más SO$_3$.</button><button type="button" data-o="c">$K$ no cambia y el equilibrio no se desplaza.</button><button type="button" data-o="d">$K$ disminuye y se forma más SO$_2$.</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>En una reacción exotérmica el calor es un producto. Subir la temperatura desplaza el equilibrio hacia los reactivos y, a diferencia de un cambio de concentración o de presión, <b>cambia el valor de $K$</b>: lo disminuye.</p><p>b) y c) olvidan que la temperatura cambia $K$; a) trata el calor como reactivo.</p><p class="ex-rev">Repasar: <a href="#u05-t3">U05, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q8" data-correct="b" data-ramo="Química" data-sec="u05-t3">
+      <p class="qt">8. En un recipiente cerrado se introduce A con concentración inicial 1,0 M y ocurre $\mathrm{A \rightleftharpoons B + C}$. En el equilibrio $[\mathrm{B}] = 0{,}20$ M. ¿Cuánto vale $K_c$?</p>
+      <div class="opts"><button type="button" data-o="a">0,040</button><button type="button" data-o="b">0,050</button><button type="button" data-o="c">0,20</button><button type="button" data-o="d">0,25</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>Tabla de avance: se forman 0,20 M de B y de C, y se consumen 0,20 M de A, que queda en 0,80 M. $K_c = (0{,}20)(0{,}20)/0{,}80 = 0{,}050$.</p><p>a) divide por 1,0, la concentración inicial, en vez de la de equilibrio; c) entrega [B]; d) calcula [B]/[A] sin [C].</p><p class="ex-rev">Repasar: <a href="#u05-t3">U05, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q9" data-correct="d" data-ramo="Química" data-sec="u05-t4">
+      <p class="qt">9. ¿Cuál es el pH de una solución 0,0050 M de Ba(OH)$_2$ a 25 °C? Considere disociación completa.</p>
+      <div class="opts"><button type="button" data-o="a">2,0</button><button type="button" data-o="b">2,3</button><button type="button" data-o="c">11,7</button><button type="button" data-o="d">12,0</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>Cada Ba(OH)$_2$ libera 2 OH$^-$: $[\mathrm{OH^-}] = 0{,}010$ M, pOH = 2,0 y pH = 14 − 2,0 = 12,0.</p><p>a) entrega el pOH; b) entrega el pOH sin el 2 de la fórmula; c) olvida el 2 de la fórmula ([OH$^-$] = 0,0050 M, pOH = 2,3).</p><p class="ex-rev">Repasar: <a href="#u05-t4">U05, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q10" data-correct="b" data-ramo="Química" data-sec="u05-t4">
+      <p class="qt">10. El ácido acético tiene $K_a = 1{,}8 \times 10^{-5}$. ¿Cuál es el pH aproximado de una solución 0,10 M?</p>
+      <div class="opts"><button type="button" data-o="a">1,0</button><button type="button" data-o="b">2,9</button><button type="button" data-o="c">4,7</button><button type="button" data-o="d">5,7</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>Ácido débil: $[\mathrm{H^+}] \approx \sqrt{K_a C} = \sqrt{1{,}8 \times 10^{-6}} = 1{,}34 \times 10^{-3}$ M, pH = 2,87. La aproximación vale porque 1,34 × 10$^{-3}$ es menos del 5 % de 0,10.</p><p>a) trata el ácido como fuerte; c) es el p$K_a$ (pH de un buffer equimolar); d) olvida la raíz.</p><p class="ex-rev">Repasar: <a href="#u05-t4">U05, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q11" data-correct="d" data-ramo="Química" data-sec="u05-t4">
+      <p class="qt">11. Un buffer contiene NH$_3$ 0,20 M y NH$_4$Cl 0,10 M. Para el NH$_3$, $K_b = 1{,}8 \times 10^{-5}$. ¿Cuál es su pH a 25 °C?</p>
+      <div class="opts"><button type="button" data-o="a">4,4</button><button type="button" data-o="b">9,0</button><button type="button" data-o="c">9,3</button><button type="button" data-o="d">9,6</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>Henderson-Hasselbalch en versión básica: pOH = p$K_b$ + log([NH$_4^+$]/[NH$_3$]) = 4,74 + log(0,5) = 4,74 − 0,30 = 4,44. pH = 14 − 4,44 = 9,56.</p><p>a) entrega el pOH; c) es 14 − p$K_b$, que valdría si las concentraciones fueran iguales; b) invierte el cociente.</p><p class="ex-rev">Repasar: <a href="#u05-t4">U05, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q12" data-correct="a" data-ramo="Química" data-sec="u05-t5">
+      <p class="qt">12. Se arma una celda con un electrodo de Zn en Zn$^{2+}$ 1 M y uno de Cu en Cu$^{2+}$ 1 M. Potenciales estándar de reducción: Cu$^{2+}$/Cu = +0,34 V y Zn$^{2+}$/Zn = −0,76 V. ¿Cuál afirmación es correcta?</p>
+      <div class="opts"><button type="button" data-o="a">El potencial de la celda es 1,10 V y el Zn es el ánodo.</button><button type="button" data-o="b">El potencial de la celda es 0,42 V y el Cu es el ánodo.</button><button type="button" data-o="c">El potencial de la celda es 1,10 V y el Cu es el ánodo.</button><button type="button" data-o="d">El potencial de la celda es −1,10 V y la celda no funciona espontáneamente.</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p>Se reduce la especie con mayor potencial de reducción (Cu$^{2+}$, en el cátodo) y se oxida el Zn (ánodo). $E^\circ_{celda} = E^\circ_{cátodo} - E^\circ_{ánodo} = 0{,}34 - (-0{,}76) = 1{,}10$ V, positivo, así que es espontánea.</p><p>b) resta mal los signos; c) confunde ánodo y cátodo; d) resta en el orden inverso.</p><p class="ex-rev">Repasar: <a href="#u05-t5">U05, sección de la guía</a></p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="s03-r2" data-title="Dinámica (13 a 24)">
+  <h2>Dinámica · preguntas 13 a 24</h2>
+    <div class="q exq" id="s03-q13" data-correct="c" data-ramo="Dinámica" data-sec="u06-t5">
+      <p class="qt">13. Una barra uniforme de largo 1,5 m y masa $m$ puede girar sin roce en torno a un pivote en uno de sus extremos. Se suelta desde el reposo en posición horizontal. Con g = 9,8 m/s², ¿cuál es su aceleración angular en el instante en que se suelta?</p>
+      <div class="opts"><button type="button" data-o="a">3,3 rad/s²</button><button type="button" data-o="b">6,5 rad/s²</button><button type="button" data-o="c">9,8 rad/s²</button><button type="button" data-o="d">19,6 rad/s²</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>Torque del peso respecto del pivote: $mg\,L/2$. Inercia de la barra por su extremo: $mL^2/3$. $\alpha = \dfrac{mgL/2}{mL^2/3} = \dfrac{3g}{2L} = \dfrac{29{,}4}{3} = 9{,}8$ rad/s².</p><p>b) trata la barra como una masa puntual en el extremo, $g/L$; d) usa como brazo el largo completo $L$; a) usa la inercia $mL^2$ con el brazo $L/2$.</p><p class="ex-rev">Repasar: <a href="#u06-t5">U06, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q14" data-correct="b" data-ramo="Dinámica" data-sec="u06-t1">
+      <p class="qt">14. Desde una altura de 45 m se lanza horizontalmente una piedra a 10 m/s. Con g = 10 m/s² y sin roce del aire, ¿a qué distancia horizontal del punto de lanzamiento cae al suelo?</p>
+      <div class="opts"><button type="button" data-o="a">15 m</button><button type="button" data-o="b">30 m</button><button type="button" data-o="c">45 m</button><button type="button" data-o="d">90 m</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>La caída vertical no depende de la velocidad horizontal: $45 = \tfrac12 (10) t^2 \Rightarrow t = 3$ s. En horizontal la velocidad es constante: $x = 10 \times 3 = 30$ m.</p><p>c) iguala la distancia con la altura; d) usa $t = 2h/g = 9$ s, sin la raíz; a) usa la mitad del tiempo de caída.</p><p class="ex-rev">Repasar: <a href="#u06-t1">U06, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q15" data-correct="a" data-ramo="Dinámica" data-sec="u06-t1">
+      <p class="qt">15. Una escalera de 5,0 m está apoyada en una pared vertical lisa. Su base se aleja de la pared a 0,60 m/s. ¿Con qué rapidez baja el extremo superior cuando la base está a 3,0 m de la pared?</p>
+      <div class="opts"><button type="button" data-o="a">0,45 m/s</button><button type="button" data-o="b">0,60 m/s</button><button type="button" data-o="c">0,80 m/s</button><button type="button" data-o="d">1,0 m/s</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p>Vínculo: $x^2 + y^2 = 25$. Derivando: $x\dot x + y\dot y = 0$. Con $x = 3$, $y = 4$: $\dot y = -\dfrac{3 \times 0{,}60}{4} = -0{,}45$ m/s. Baja a 0,45 m/s.</p><p>c) invierte el cociente ($4 \times 0{,}6/3$); b) supone que ambos extremos se mueven igual.</p><p class="ex-rev">Repasar: <a href="#u06-t1">U06, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q16" data-correct="b" data-ramo="Dinámica" data-sec="u06-t2">
+      <p class="qt">16. Un bloque de 2,0 kg sobre una mesa horizontal sin roce está unido por una cuerda, que pasa por una polea ideal en el borde, a un bloque de 3,0 kg que cuelga. Con g = 10 m/s², ¿cuál es la tensión de la cuerda?</p>
+      <div class="opts"><button type="button" data-o="a">6,0 N</button><button type="button" data-o="b">12 N</button><button type="button" data-o="c">20 N</button><button type="button" data-o="d">30 N</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>Sistema: $a = \dfrac{m_2 g}{m_1 + m_2} = \dfrac{30}{5} = 6$ m/s². Para el bloque de la mesa, la única fuerza horizontal es la tensión: $T = m_1 a = 2 \times 6 = 12$ N. Comprobación con el que cuelga: $30 - T = 3 \times 6 \Rightarrow T = 12$ N.</p><p>d) es el peso del bloque colgante, que solo sería la tensión si no acelerara; a) es la aceleración en m/s².</p><p class="ex-rev">Repasar: <a href="#u06-t2">U06, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q17" data-correct="c" data-ramo="Dinámica" data-sec="u06-t2">
+      <p class="qt">17. Una caja descansa sobre la plataforma horizontal de un camión. El coeficiente de roce estático entre caja y plataforma es 0,40. Con g = 9,8 m/s², ¿cuál es la mayor aceleración que puede tener el camión sin que la caja deslice?</p>
+      <div class="opts"><button type="button" data-o="a">0,40 m/s²</button><button type="button" data-o="b">2,5 m/s²</button><button type="button" data-o="c">3,9 m/s²</button><button type="button" data-o="d">9,8 m/s²</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>Lo único que acelera la caja es el roce estático: $ma \le \mu_s mg \Rightarrow a_{max} = \mu_s g = 0{,}40 \times 9{,}8 = 3{,}9$ m/s². La masa se cancela.</p><p>a) entrega el coeficiente como si fuera la aceleración; b) divide g por 4; d) ignora el coeficiente.</p><p class="ex-rev">Repasar: <a href="#u06-t2">U06, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q18" data-correct="d" data-ramo="Dinámica" data-sec="u06-t1">
+      <p class="qt">18. Un bote se mueve a 2,0 m/s respecto del agua, apuntando perpendicular a la orilla, en un río de 60 m de ancho cuya corriente es de 1,5 m/s. ¿Cuánto tarda en cruzar y cuánto lo arrastra la corriente río abajo?</p>
+      <div class="opts"><button type="button" data-o="a">24 s y 36 m</button><button type="button" data-o="b">30 s y 0 m</button><button type="button" data-o="c">40 s y 60 m</button><button type="button" data-o="d">30 s y 45 m</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>La componente que cruza es solo la del bote: $t = 60/2{,}0 = 30$ s. Durante ese tiempo la corriente lo arrastra $1{,}5 \times 30 = 45$ m.</p><p>a) usa la rapidez total, $\sqrt{2^2 + 1{,}5^2} = 2{,}5$ m/s, para cruzar; b) ignora la corriente; c) intercambia las velocidades y usa la corriente para cruzar.</p><p class="ex-rev">Repasar: <a href="#u06-t1">U06, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q19" data-correct="b" data-ramo="Dinámica" data-sec="u06-t3">
+      <p class="qt">19. Un auto pasa por la cima de una loma cuya sección es un arco de circunferencia de radio 40 m. Con g = 9,8 m/s², ¿cuál es la mayor rapidez con que puede pasar por la cima sin perder contacto con el camino?</p>
+      <div class="opts"><button type="button" data-o="a">14 m/s</button><button type="button" data-o="b">20 m/s</button><button type="button" data-o="c">28 m/s</button><button type="button" data-o="d">392 m/s</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>En la cima: $mg - N = mv^2/R$. Pierde contacto cuando $N = 0$: $v = \sqrt{gR} = \sqrt{392} = 19{,}8 \approx 20$ m/s.</p><p>d) olvida la raíz; c) usa $\sqrt{2gR}$; a) usa $\sqrt{gR/2}$.</p><p class="ex-rev">Repasar: <a href="#u06-t3">U06, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q20" data-correct="b" data-ramo="Dinámica" data-sec="u06-t3">
+      <p class="qt">20. Un resorte de constante 200 N/m está comprimido 0,10 m contra un bloque de 0,50 kg sobre una superficie horizontal sin roce. Al soltarlo, ¿con qué rapidez sale el bloque?</p>
+      <div class="opts"><button type="button" data-o="a">1,4 m/s</button><button type="button" data-o="b">2,0 m/s</button><button type="button" data-o="c">2,8 m/s</button><button type="button" data-o="d">4,0 m/s</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>Energía: $\tfrac12 k x^2 = \tfrac12 m v^2 \Rightarrow v = x\sqrt{k/m} = 0{,}10\sqrt{400} = 2{,}0$ m/s.</p><p>d) olvida sacar la raíz ($v^2 = 4$); c) pone el ½ solo en la energía cinética, $kx^2 = \tfrac12 mv^2$; a) pone el ½ solo en el resorte, $\tfrac12 kx^2 = mv^2$.</p><p class="ex-rev">Repasar: <a href="#u06-t3">U06, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q21" data-correct="b" data-ramo="Dinámica" data-sec="u06-t3">
+      <p class="qt">21. Un bloque de 2,0 kg desliza a 4,0 m/s sobre un piso horizontal con coeficiente de roce cinético 0,20. Con g = 10 m/s², ¿qué distancia recorre hasta detenerse?</p>
+      <div class="opts"><button type="button" data-o="a">2,0 m</button><button type="button" data-o="b">4,0 m</button><button type="button" data-o="c">8,0 m</button><button type="button" data-o="d">40 m</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>Trabajo del roce igual a la pérdida de energía cinética: $\mu_k mg\,d = \tfrac12 m v^2 \Rightarrow d = \dfrac{v^2}{2\mu_k g} = \dfrac{16}{4} = 4{,}0$ m. La masa no influye.</p><p>c) olvida el 2 del denominador; a) usa $v$ en vez de $v^2$; d) olvida la g.</p><p class="ex-rev">Repasar: <a href="#u06-t3">U06, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q22" data-correct="b" data-ramo="Dinámica" data-sec="u06-t4">
+      <p class="qt">22. Un carro de 2,0 kg que se mueve a 3,0 m/s choca con otro de 1,0 kg en reposo y quedan unidos. ¿Cuánta energía cinética se pierde en el choque?</p>
+      <div class="opts"><button type="button" data-o="a">0 J</button><button type="button" data-o="b">3,0 J</button><button type="button" data-o="c">6,0 J</button><button type="button" data-o="d">9,0 J</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>Momentum: $2 \times 3 = 3\,v \Rightarrow v = 2{,}0$ m/s. Energía antes: $\tfrac12 (2)(9) = 9{,}0$ J. Después: $\tfrac12 (3)(4) = 6{,}0$ J. Se pierden 3,0 J.</p><p>a) supone choque elástico; c) es la energía final; d) la inicial.</p><p class="ex-rev">Repasar: <a href="#u06-t4">U06, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q23" data-correct="c" data-ramo="Dinámica" data-sec="u06-t5">
+      <p class="qt">23. Un disco macizo parte del reposo y rueda sin deslizar por una rampa, bajando una altura de 1,2 m. Con g = 10 m/s², ¿con qué rapidez llega abajo su centro?</p>
+      <div class="opts"><button type="button" data-o="a">2,8 m/s</button><button type="button" data-o="b">3,5 m/s</button><button type="button" data-o="c">4,0 m/s</button><button type="button" data-o="d">4,9 m/s</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>Energía: $mgh = \tfrac12 m v^2 + \tfrac12 I\omega^2$ con $I = \tfrac12 mR^2$ y $\omega = v/R$: $mgh = \tfrac34 m v^2 \Rightarrow v = \sqrt{4gh/3} = \sqrt{16} = 4{,}0$ m/s.</p><p>d) es $\sqrt{2gh}$, sin la energía de rotación (bloque que desliza sin roce); b) usa $\sqrt{gh}$; a) usa $\sqrt{2gh/3}$.</p><p class="ex-rev">Repasar: <a href="#u06-t5">U06, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q24" data-correct="a" data-ramo="Dinámica" data-sec="u06-t6">
+      <p class="qt">24. La fuerza de un resorte es $F = -kx$. ¿Cuáles son las dimensiones de $k$ en unidades básicas del SI?</p>
+      <div class="opts"><button type="button" data-o="a">kg/s²</button><button type="button" data-o="b">kg·m/s²</button><button type="button" data-o="c">kg·m²/s²</button><button type="button" data-o="d">kg/(m·s²)</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p>$[k] = [F]/[x] = (\mathrm{kg \cdot m/s^2})/\mathrm{m} = \mathrm{kg/s^2}$. Es lo mismo que N/m.</p><p>b) son las unidades de fuerza; c) las de energía; d) las de presión.</p><p class="ex-rev">Repasar: <a href="#u06-t6">U06, sección de la guía</a></p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="s03-r3" data-title="Termodinámica (25 a 36)">
+  <h2>Termodinámica · preguntas 25 a 36</h2>
+    <div class="q exq" id="s03-q25" data-correct="c" data-ramo="Termodinámica" data-sec="u07-t1">
+      <p class="qt">25. Se define una escala X en la que el agua se congela a 20 °X y hierve a 220 °X, a 1 atm. ¿A cuántos °X equivalen 30 °C?</p>
+      <div class="opts"><button type="button" data-o="a">50 °X</button><button type="button" data-o="b">60 °X</button><button type="button" data-o="c">80 °X</button><button type="button" data-o="d">86 °X</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>100 °C corresponden a 200 °X, así que cada grado Celsius vale 2 °X: $T_X = 20 + 2 \times 30 = 80$ °X.</p><p>a) suma 20 sin escalar; b) escala sin sumar el cero; d) convierte a Fahrenheit.</p><p class="ex-rev">Repasar: <a href="#u07-t1">U07, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q26" data-correct="c" data-ramo="Termodinámica" data-sec="u07-t1">
+      <p class="qt">26. Una barra de acero ($\alpha = 12 \times 10^{-6}$ 1/°C) mide 2,0 m a 20 °C. ¿Cuánto se alarga si se calienta hasta 70 °C?</p>
+      <div class="opts"><button type="button" data-o="a">0,12 mm</button><button type="button" data-o="b">0,60 mm</button><button type="button" data-o="c">1,2 mm</button><button type="button" data-o="d">1,7 mm</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>$\Delta L = \alpha L_0 \Delta T = 12 \times 10^{-6} \times 2{,}0 \times 50 = 1{,}2 \times 10^{-3}$ m = 1,2 mm.</p><p>b) usa la mitad del largo (1 m); d) usa $\Delta T = 70$ °C, la temperatura final; a) corre la coma al pasar a mm.</p><p class="ex-rev">Repasar: <a href="#u07-t1">U07, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q27" data-correct="a" data-ramo="Termodinámica" data-sec="u07-t2">
+      <p class="qt">27. Se mezclan 200 g de agua a 80 °C con 300 g de agua a 20 °C en un recipiente aislado de capacidad calorífica despreciable. ¿Cuál es la temperatura final?</p>
+      <div class="opts"><button type="button" data-o="a">44 °C</button><button type="button" data-o="b">50 °C</button><button type="button" data-o="c">56 °C</button><button type="button" data-o="d">60 °C</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p>Mismo calor específico, así que la temperatura final es el promedio ponderado por masa: $T_f = \dfrac{200(80) + 300(20)}{500} = \dfrac{22\,000}{500} = 44$ °C.</p><p>b) es el promedio simple; c) pondera al revés; d) resta las temperaturas.</p><p class="ex-rev">Repasar: <a href="#u07-t2">U07, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q28" data-correct="d" data-ramo="Termodinámica" data-sec="u07-t2">
+      <p class="qt">28. ¿Cuánto calor se necesita para convertir 100 g de hielo a 0 °C en agua líquida a 20 °C? Calor latente de fusión 334 J/g y calor específico del agua 4,19 J/(g·°C).</p>
+      <div class="opts"><button type="button" data-o="a">8,4 kJ</button><button type="button" data-o="b">25,0 kJ</button><button type="button" data-o="c">33,4 kJ</button><button type="button" data-o="d">41,8 kJ</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>Dos etapas: fundir, $100 \times 334 = 33{,}4$ kJ, y calentar el agua, $100 \times 4{,}19 \times 20 = 8{,}4$ kJ. Total: 41,8 kJ.</p><p>c) olvida el calentamiento; a) olvida la fusión; b) resta las etapas.</p><p class="ex-rev">Repasar: <a href="#u07-t2">U07, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q29" data-correct="c" data-ramo="Termodinámica" data-sec="u07-t3">
+      <p class="qt">29. Un gas recibe 500 J de calor y al mismo tiempo realiza 200 J de trabajo sobre el entorno. ¿Cuánto cambia su energía interna?</p>
+      <div class="opts"><button type="button" data-o="a">−300 J</button><button type="button" data-o="b">+200 J</button><button type="button" data-o="c">+300 J</button><button type="button" data-o="d">+700 J</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>Primera ley con la convención de trabajo hecho por el sistema: $\Delta U = Q - W = 500 - 200 = +300$ J.</p><p>d) suma el trabajo (convención equivocada); a) invierte el signo.</p><p class="ex-rev">Repasar: <a href="#u07-t3">U07, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q30" data-correct="b" data-ramo="Termodinámica" data-sec="u07-t3">
+      <p class="qt">30. Un gas se expande a presión constante de $2{,}0 \times 10^5$ Pa, desde 1,0 L hasta 4,0 L. ¿Cuánto trabajo realiza?</p>
+      <div class="opts"><button type="button" data-o="a">200 J</button><button type="button" data-o="b">600 J</button><button type="button" data-o="c">800 J</button><button type="button" data-o="d">$6{,}0 \times 10^5$ J</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>$W = P\,\Delta V = 2{,}0 \times 10^5 \times 3{,}0 \times 10^{-3} = 600$ J. Un litro es $10^{-3}$ m³.</p><p>d) no pasa los litros a m³; c) usa el volumen final en vez del cambio; a) usa 1 L.</p><p class="ex-rev">Repasar: <a href="#u07-t3">U07, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q31" data-correct="c" data-ramo="Termodinámica" data-sec="u07-t3">
+      <p class="qt">31. Un mol de gas ideal se expande de forma isotérmica a 300 K hasta duplicar su volumen. Con R = 8,314 J/(mol·K), ¿cuánto calor absorbe?</p>
+      <div class="opts"><button type="button" data-o="a">0 J</button><button type="button" data-o="b">1,25 kJ</button><button type="button" data-o="c">1,73 kJ</button><button type="button" data-o="d">2,49 kJ</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>Isotérmico en gas ideal: $\Delta U = 0$, así que $Q = W = nRT\ln(V_2/V_1) = 8{,}314 \times 300 \times \ln 2 = 1729$ J ≈ 1,73 kJ.</p><p>a) confunde $\Delta U = 0$ con $Q = 0$; d) usa $nRT$ sin el logaritmo; b) usa $\tfrac12 nRT$.</p><p class="ex-rev">Repasar: <a href="#u07-t3">U07, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q32" data-correct="a" data-ramo="Termodinámica" data-sec="u07-t4">
+      <p class="qt">32. Un gas ideal se expande adiabática y reversiblemente. ¿Qué ocurre con su temperatura y su entropía?</p>
+      <div class="opts"><button type="button" data-o="a">La temperatura baja y la entropía no cambia.</button><button type="button" data-o="b">La temperatura no cambia y la entropía aumenta.</button><button type="button" data-o="c">La temperatura sube y la entropía no cambia.</button><button type="button" data-o="d">La temperatura baja y la entropía aumenta.</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p>Adiabático: $Q = 0$, y el gas hace trabajo al expandirse, así que $\Delta U = -W &lt; 0$ y la temperatura baja. Reversible y sin calor: $\Delta S = \int dQ_{rev}/T = 0$.</p><p>b) describe una expansión isotérmica; d) sería una expansión libre o irreversible.</p><p class="ex-rev">Repasar: <a href="#u07-t4">U07, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q33" data-correct="b" data-ramo="Termodinámica" data-sec="u07-t4">
+      <p class="qt">33. ¿Cuál es el cambio de entropía de 1,0 kg de hielo que se funde por completo a 0 °C? Calor latente de fusión 334 kJ/kg.</p>
+      <div class="opts"><button type="button" data-o="a">0 J/K</button><button type="button" data-o="b">1,22 kJ/K</button><button type="button" data-o="c">12,2 kJ/K</button><button type="button" data-o="d">334 kJ/K</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>A temperatura constante: $\Delta S = Q/T = 334\,000/273{,}15 = 1223$ J/K ≈ 1,22 kJ/K. La temperatura va en kelvin.</p><p>c) corre la coma; d) olvida dividir por T; a) supone que sin cambio de temperatura no cambia la entropía.</p><p class="ex-rev">Repasar: <a href="#u07-t4">U07, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q34" data-correct="a" data-ramo="Termodinámica" data-sec="u07-t5">
+      <p class="qt">34. Una máquina térmica opera entre 500 K y 300 K y absorbe 1200 J del foco caliente en cada ciclo. ¿Cuál es el mayor trabajo que podría entregar por ciclo?</p>
+      <div class="opts"><button type="button" data-o="a">480 J</button><button type="button" data-o="b">720 J</button><button type="button" data-o="c">1200 J</button><button type="button" data-o="d">2000 J</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p>El máximo es el de Carnot: $\eta = 1 - T_F/T_C = 1 - 300/500 = 0{,}40$. $W_{max} = 0{,}40 \times 1200 = 480$ J.</p><p>b) es el calor que se entrega al foco frío; c) supone eficiencia 100 %, imposible por la segunda ley; d) divide por $1 - \eta$ en vez de multiplicar por $\eta$.</p><p class="ex-rev">Repasar: <a href="#u07-t5">U07, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q35" data-correct="d" data-ramo="Termodinámica" data-sec="u07-t6">
+      <p class="qt">35. Un recipiente contiene agua a 200 kPa y 150 °C. A 200 kPa, la temperatura de saturación del agua es 120,2 °C. ¿En qué estado está el agua?</p>
+      <div class="opts"><button type="button" data-o="a">Líquido comprimido</button><button type="button" data-o="b">Mezcla saturada de líquido y vapor</button><button type="button" data-o="c">Vapor saturado</button><button type="button" data-o="d">Vapor sobrecalentado</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>Si a una presión dada la temperatura es mayor que la de saturación, el agua está toda en fase vapor y por sobre el punto de ebullición: vapor sobrecalentado. Para el líquido comprimido haría falta $T &lt; T_{sat}$.</p><p>b) y c) exigirían $T = T_{sat}$ exactamente.</p><p class="ex-rev">Repasar: <a href="#u07-t6">U07, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q36" data-correct="b" data-ramo="Termodinámica" data-sec="u07-t6">
+      <p class="qt">36. Una mezcla de agua líquida y vapor saturados a 100 °C tiene calidad 0,50. A esa temperatura, $v_f = 0{,}001044$ m³/kg y $v_g = 1{,}673$ m³/kg. ¿Cuál es su volumen específico?</p>
+      <div class="opts"><button type="button" data-o="a">0,0010 m³/kg</button><button type="button" data-o="b">0,837 m³/kg</button><button type="button" data-o="c">1,673 m³/kg</button><button type="button" data-o="d">0,418 m³/kg</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>$v = v_f + x(v_g - v_f) = 0{,}001044 + 0{,}50(1{,}673 - 0{,}001044) = 0{,}837$ m³/kg.</p><p>a) es el líquido saturado ($x = 0$); c) el vapor saturado ($x = 1$); d) multiplica dos veces por la calidad.</p><p class="ex-rev">Repasar: <a href="#u07-t6">U07, sección de la guía</a></p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="s03-r4" data-title="Electricidad y Magnetismo (37 a 48)">
+  <h2>Electricidad y Magnetismo · preguntas 37 a 48</h2>
+    <div class="q exq" id="s03-q37" data-correct="b" data-ramo="Electricidad y Magnetismo" data-sec="u08-t1">
+      <p class="qt">37. Dos cargas puntuales de 2,0 μC y 3,0 μC están separadas 0,30 m en el vacío. Con $k = 9{,}0 \times 10^9$ N·m²/C², ¿cuál es la magnitud de la fuerza entre ellas?</p>
+      <div class="opts"><button type="button" data-o="a">0,18 N</button><button type="button" data-o="b">0,60 N</button><button type="button" data-o="c">6,0 N</button><button type="button" data-o="d">60 N</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>$F = k\dfrac{q_1 q_2}{r^2} = 9{,}0 \times 10^9 \times \dfrac{6{,}0 \times 10^{-12}}{0{,}090} = 0{,}60$ N.</p><p>a) divide por $r$ en vez de $r^2$; c) y d) son errores de potencias de diez al pasar de μC a C.</p><p class="ex-rev">Repasar: <a href="#u08-t1">U08, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q38" data-correct="c" data-ramo="Electricidad y Magnetismo" data-sec="u08-t1">
+      <p class="qt">38. Una carga $+q$ y una carga $-q$ están separadas una distancia $d$. ¿Cuál es el campo eléctrico en el punto medio entre ellas?</p>
+      <div class="opts"><button type="button" data-o="a">Cero</button><button type="button" data-o="b">$4kq/d^2$, apuntando hacia $-q$</button><button type="button" data-o="c">$8kq/d^2$, apuntando hacia $-q$</button><button type="button" data-o="d">$8kq/d^2$, apuntando hacia $+q$</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>Cada carga, a distancia $d/2$, aporta $kq/(d/2)^2 = 4kq/d^2$. El campo de $+q$ se aleja de ella y el de $-q$ apunta hacia ella: en el punto medio ambos van hacia $-q$ y se suman, $8kq/d^2$.</p><p>a) sería con dos cargas iguales; b) cuenta solo una carga; d) tiene el sentido invertido.</p><p class="ex-rev">Repasar: <a href="#u08-t1">U08, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q39" data-correct="a" data-ramo="Electricidad y Magnetismo" data-sec="u08-t1">
+      <p class="qt">39. Una esfera conductora hueca y aislada tiene carga total $Q$. ¿Qué se puede afirmar del campo eléctrico en el interior de la cavidad, que está vacía?</p>
+      <div class="opts"><button type="button" data-o="a">Es cero.</button><button type="button" data-o="b">Vale $kQ/r^2$ y apunta hacia afuera.</button><button type="button" data-o="c">Vale $kQ/R^2$ en todo el interior, con $R$ el radio de la esfera.</button><button type="button" data-o="d">Depende de cómo se distribuya la carga en la superficie exterior.</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p>En equilibrio electrostático la carga de un conductor se va a la superficie exterior. Con una superficie gaussiana dentro de la cavidad no hay carga encerrada y, por la simetría (y por ser conductor, para cualquier forma), el campo es cero.</p><p>b) aplica Coulomb como si la carga estuviera en el centro; d) olvida que el conductor apantalla la cavidad.</p><p class="ex-rev">Repasar: <a href="#u08-t1">U08, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q40" data-correct="a" data-ramo="Electricidad y Magnetismo" data-sec="u08-t2">
+      <p class="qt">40. Un electrón parte del reposo y es acelerado por una diferencia de potencial de 100 V. ¿Cuánta energía cinética gana? ($e = 1{,}6 \times 10^{-19}$ C)</p>
+      <div class="opts"><button type="button" data-o="a">$1{,}6 \times 10^{-17}$ J</button><button type="button" data-o="b">$1{,}6 \times 10^{-19}$ J</button><button type="button" data-o="c">$1{,}6 \times 10^{-21}$ J</button><button type="button" data-o="d">100 J</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p>$\Delta K = |q|\,\Delta V = 1{,}6 \times 10^{-19} \times 100 = 1{,}6 \times 10^{-17}$ J, es decir 100 eV.</p><p>b) es 1 eV; d) confunde electronvolt con joule; c) divide por 100.</p><p class="ex-rev">Repasar: <a href="#u08-t2">U08, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q41" data-correct="d" data-ramo="Electricidad y Magnetismo" data-sec="u08-t3">
+      <p class="qt">41. Un capacitor de placas paralelas permanece conectado a una batería. Si se duplica la separación entre las placas, la carga almacenada:</p>
+      <div class="opts"><button type="button" data-o="a">Se duplica.</button><button type="button" data-o="b">No cambia.</button><button type="button" data-o="c">Se reduce a la cuarta parte.</button><button type="button" data-o="d">Se reduce a la mitad.</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>$C = \varepsilon_0 A/d$: duplicar $d$ reduce $C$ a la mitad. Con la batería conectada el voltaje se mantiene, así que $Q = CV$ también se reduce a la mitad.</p><p>b) sería si el capacitor estuviera aislado (ahí lo constante es $Q$ y cambia $V$); a) invierte la dependencia; c) supone que $C$ depende de $d^2$.</p><p class="ex-rev">Repasar: <a href="#u08-t3">U08, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q42" data-correct="a" data-ramo="Electricidad y Magnetismo" data-sec="u08-t3">
+      <p class="qt">42. Un capacitor de 3,0 μF y otro de 6,0 μF se conectan en serie a una batería de 12 V. ¿Cuál es la carga de cada capacitor?</p>
+      <div class="opts"><button type="button" data-o="a">24 μC</button><button type="button" data-o="b">36 μC</button><button type="button" data-o="c">72 μC</button><button type="button" data-o="d">108 μC</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p>En serie: $1/C = 1/3 + 1/6 = 1/2 \Rightarrow C = 2{,}0$ μF. La carga es la misma en ambos: $Q = 2{,}0 \times 12 = 24$ μC.</p><p>d) los suma como en paralelo (9 μF); b) usa solo el de 3 μF; c) solo el de 6 μF.</p><p class="ex-rev">Repasar: <a href="#u08-t3">U08, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q43" data-correct="c" data-ramo="Electricidad y Magnetismo" data-sec="u08-t3">
+      <p class="qt">43. Un capacitor cargado y desconectado de la batería tiene voltaje $V_0$ entre sus placas. Se llena el espacio entre ellas con un dieléctrico de constante $\kappa = 3$. El nuevo voltaje es:</p>
+      <div class="opts"><button type="button" data-o="a">$3V_0$</button><button type="button" data-o="b">$V_0$</button><button type="button" data-o="c">$V_0/3$</button><button type="button" data-o="d">$V_0/9$</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>Aislado, la carga no cambia. El dieléctrico multiplica la capacitancia por $\kappa$: $V = Q/(\kappa C_0) = V_0/3$.</p><p>b) sería con la batería conectada (ahí aumenta la carga); a) invierte la relación; d) divide dos veces por $\kappa$.</p><p class="ex-rev">Repasar: <a href="#u08-t3">U08, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q44" data-correct="b" data-ramo="Electricidad y Magnetismo" data-sec="u08-t4">
+      <p class="qt">44. Un alambre de cobre tiene resistencia $R$. Otro alambre del mismo cobre tiene el doble de largo y el doble de diámetro. Su resistencia es:</p>
+      <div class="opts"><button type="button" data-o="a">$R/4$</button><button type="button" data-o="b">$R/2$</button><button type="button" data-o="c">$R$</button><button type="button" data-o="d">$2R$</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>$R = \rho L/A$. El doble de diámetro cuadruplica el área; el doble de largo duplica $R$. Neto: $2/4 = 1/2$, es decir $R/2$.</p><p>c) trata el diámetro como si fuera el área; a) olvida el largo; d) olvida el área.</p><p class="ex-rev">Repasar: <a href="#u08-t4">U08, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q45" data-correct="a" data-ramo="Electricidad y Magnetismo" data-sec="u08-t4">
+      <p class="qt">45. Una batería ideal de 12 V alimenta una resistencia de 4,0 Ω en serie con un par de resistencias de 6,0 Ω y 3,0 Ω conectadas en paralelo entre sí. ¿Qué corriente pasa por la resistencia de 6,0 Ω?</p>
+      <div class="opts"><button type="button" data-o="a">0,67 A</button><button type="button" data-o="b">1,0 A</button><button type="button" data-o="c">1,3 A</button><button type="button" data-o="d">2,0 A</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p>Paralelo: $6 \times 3/(6 + 3) = 2{,}0$ Ω. Total: 6,0 Ω, corriente total $12/6 = 2{,}0$ A. Voltaje sobre el paralelo: $2{,}0 \times 2{,}0 = 4{,}0$ V. Por la de 6 Ω: $4{,}0/6{,}0 = 0{,}67$ A.</p><p>c) es la corriente por la de 3 Ω; d) la total; b) reparte la corriente en partes iguales.</p><p class="ex-rev">Repasar: <a href="#u08-t4">U08, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q46" data-correct="c" data-ramo="Electricidad y Magnetismo" data-sec="u08-t5">
+      <p class="qt">46. Un capacitor descargado de 100 μF se carga a través de una resistencia de 10 kΩ con una fuente de 10 V. ¿Qué voltaje tiene el capacitor 1,0 s después de conectar la fuente?</p>
+      <div class="opts"><button type="button" data-o="a">3,7 V</button><button type="button" data-o="b">5,0 V</button><button type="button" data-o="c">6,3 V</button><button type="button" data-o="d">10 V</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>$\tau = RC = 10^4 \times 10^{-4} = 1{,}0$ s. Carga: $V_C = V_0(1 - e^{-t/\tau}) = 10(1 - e^{-1}) = 6{,}3$ V.</p><p>a) es $10e^{-1}$, la fórmula de descarga; b) supone carga lineal hasta la mitad; d) supone carga instantánea.</p><p class="ex-rev">Repasar: <a href="#u08-t5">U08, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q47" data-correct="c" data-ramo="Electricidad y Magnetismo" data-sec="u08-t6">
+      <p class="qt">47. Un protón ($m = 1{,}67 \times 10^{-27}$ kg, $q = 1{,}6 \times 10^{-19}$ C) entra con rapidez $2{,}0 \times 10^6$ m/s perpendicular a un campo magnético uniforme de 0,50 T. ¿Cuál es el radio de su trayectoria?</p>
+      <div class="opts"><button type="button" data-o="a">0,42 cm</button><button type="button" data-o="b">2,1 cm</button><button type="button" data-o="c">4,2 cm</button><button type="button" data-o="d">8,4 cm</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>La fuerza magnética es centrípeta: $qvB = mv^2/r \Rightarrow r = \dfrac{mv}{qB} = \dfrac{1{,}67 \times 10^{-27} \times 2{,}0 \times 10^6}{1{,}6 \times 10^{-19} \times 0{,}50} = 0{,}042$ m = 4,2 cm.</p><p>b) y d) se equivocan en un factor 2 (usan B = 1 T o B = 0,25 T); a) corre la coma.</p><p class="ex-rev">Repasar: <a href="#u08-t6">U08, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s03-q48" data-correct="d" data-ramo="Electricidad y Magnetismo" data-sec="u08-t6">
+      <p class="qt">48. Una bobina de 50 vueltas, cada una de área 0,020 m², está perpendicular a un campo magnético uniforme de 0,50 T. El campo baja a cero de manera uniforme en 0,10 s. ¿Cuál es la magnitud de la fem inducida?</p>
+      <div class="opts"><button type="button" data-o="a">0,10 V</button><button type="button" data-o="b">0,50 V</button><button type="button" data-o="c">2,5 V</button><button type="button" data-o="d">5,0 V</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>Ley de Faraday: $|\varepsilon| = N\dfrac{\Delta\Phi}{\Delta t} = 50 \times \dfrac{0{,}020 \times 0{,}50}{0{,}10} = 5{,}0$ V.</p><p>a) olvida el número de vueltas; b) calcula $NBA$ y no divide por el tiempo; c) usa el campo promedio, 0,25 T, en vez del cambio total.</p><p class="ex-rev">Repasar: <a href="#u08-t6">U08, sección de la guía</a></p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="s03-correccion" data-title="Corrección">
+  <h2>Corrección</h2>
+  <p>Corrige cuando se acabe el tiempo o cuando termines. Después de corregir ya no puedes cambiar respuestas; con <b>Borrar respuestas</b> lo puedes volver a rendir, pero el resultado guardado es el de la primera corrección.</p>
+  <div class="ex-bar"><button type="button" class="ex-grade primary">Corregir</button><button type="button" class="ex-clear">Borrar respuestas</button></div>
+  <div class="ex-result" aria-live="polite"></div>
+  <details class="ex-key"><summary>Pauta rápida (solo letras)</summary><p class="ex-keys">1 c · 2 a · 3 d · 4 d · 5 c · 6 d · 7 d · 8 b · 9 d · 10 b · 11 d · 12 a · 13 c · 14 b · 15 a · 16 b · 17 c · 18 d · 19 b · 20 b · 21 b · 22 b · 23 c · 24 a · 25 c · 26 c · 27 a · 28 d · 29 c · 30 b · 31 c · 32 a · 33 b · 34 a · 35 d · 36 b · 37 b · 38 c · 39 a · 40 a · 41 d · 42 a · 43 c · 44 b · 45 a · 46 c · 47 c · 48 d</p><p class="muted">Distribución de respuestas: a) 11, b) 13, c) 13, d) 11.</p></details>
+  </section>
+  </div>
+  </div>
+</section>
+
+</template>
+<script type="application/json" id="guide-data">{"units":[{"id":"u01","num":"C1-3","title":"Cálculo I, II y III","sections":["u01-mapa","u01-t1","u01-t2","u01-t3","u01-t4","u01-t5","u01-t6","u01-t7","u01-ejemplos","u01-errores","u01-practica","u01-registro","u01-formulas"],"study":["u01-t1","u01-t2","u01-t3","u01-t4","u01-t5","u01-t6","u01-t7","u01-ejemplos","u01-errores","u01-practica","u01-registro","u01-formulas"]},{"id":"u02","num":"EDO","title":"Ecuaciones Diferenciales","sections":["u02-mapa","u02-t1","u02-t2","u02-t3","u02-t4","u02-t5","u02-ejemplos","u02-errores","u02-practica","u02-registro","u02-formulas"],"study":["u02-t1","u02-t2","u02-t3","u02-t4","u02-t5","u02-ejemplos","u02-errores","u02-practica","u02-registro","u02-formulas"]},{"id":"u03","num":"AL","title":"Álgebra Lineal","sections":["u03-mapa","u03-t1","u03-t2","u03-t3","u03-t4","u03-t5","u03-ejemplos","u03-errores","u03-practica","u03-registro","u03-formulas"],"study":["u03-t1","u03-t2","u03-t3","u03-t4","u03-t5","u03-ejemplos","u03-errores","u03-practica","u03-registro","u03-formulas"]},{"id":"u04","num":"PE","title":"Probabilidades y Estadística","sections":["u04-mapa","u04-t1","u04-t2","u04-t3","u04-t4","u04-t5","u04-t6","u04-t7","u04-ejemplos","u04-errores","u04-practica","u04-registro","u04-formulas"],"study":["u04-t1","u04-t2","u04-t3","u04-t4","u04-t5","u04-t6","u04-t7","u04-ejemplos","u04-errores","u04-practica","u04-registro","u04-formulas"]},{"id":"u05","num":"QUI","title":"Química","sections":["u05-mapa","u05-t1","u05-t2","u05-t3","u05-t4","u05-t5","u05-ejemplos","u05-errores","u05-practica","u05-registro","u05-formulas"],"study":["u05-t1","u05-t2","u05-t3","u05-t4","u05-t5","u05-ejemplos","u05-errores","u05-practica","u05-registro","u05-formulas"]},{"id":"u06","num":"DIN","title":"Dinámica","sections":["u06-mapa","u06-t1","u06-t2","u06-t3","u06-t4","u06-t5","u06-t6","u06-ejemplos","u06-errores","u06-practica","u06-registro","u06-formulas"],"study":["u06-t1","u06-t2","u06-t3","u06-t4","u06-t5","u06-t6","u06-ejemplos","u06-errores","u06-practica","u06-registro","u06-formulas"]},{"id":"u07","num":"TER","title":"Termodinámica","sections":["u07-mapa","u07-t1","u07-t2","u07-t3","u07-t4","u07-t5","u07-t6","u07-ejemplos","u07-errores","u07-practica","u07-registro","u07-formulas"],"study":["u07-t1","u07-t2","u07-t3","u07-t4","u07-t5","u07-t6","u07-ejemplos","u07-errores","u07-practica","u07-registro","u07-formulas"]},{"id":"u08","num":"EYM","title":"Electricidad y Magnetismo","sections":["u08-mapa","u08-t1","u08-t2","u08-t3","u08-t4","u08-t5","u08-t6","u08-ejemplos","u08-errores","u08-practica","u08-registro","u08-formulas"],"study":["u08-t1","u08-t2","u08-t3","u08-t4","u08-t5","u08-t6","u08-ejemplos","u08-errores","u08-practica","u08-registro","u08-formulas"]},{"id":"u09","num":"ECO","title":"Economía","sections":["u09-mapa","u09-t1","u09-t2","u09-t3","u09-t4","u09-t5","u09-t6","u09-ejemplos","u09-errores","u09-practica","u09-registro","u09-formulas"],"study":["u09-t1","u09-t2","u09-t3","u09-t4","u09-t5","u09-t6","u09-ejemplos","u09-errores","u09-practica","u09-registro","u09-formulas"]},{"id":"u10","num":"COM","title":"Computación","sections":["u10-mapa","u10-t1","u10-t2","u10-t3","u10-t4","u10-t5","u10-ejemplos","u10-errores","u10-practica","u10-registro","u10-formulas"],"study":["u10-t1","u10-t2","u10-t3","u10-t4","u10-t5","u10-ejemplos","u10-errores","u10-practica","u10-registro","u10-formulas"]},{"id":"u11","num":"ETI","title":"Ética","sections":["u11-mapa","u11-t1","u11-t2","u11-t3","u11-t4","u11-t5","u11-ejemplos","u11-errores","u11-practica","u11-registro","u11-formulas"],"study":["u11-t1","u11-t2","u11-t3","u11-t4","u11-t5","u11-ejemplos","u11-errores","u11-practica","u11-registro","u11-formulas"]},{"id":"s03","num":"S3","title":"Simulacro M2 Ciencias 1","sections":["s03-instr","s03-r1","s03-r2","s03-r3","s03-r4","s03-correccion"],"study":[]}],"ids":{"u01":"u01","u01-mapa":"u01","u01-t1":"u01","u01-t2":"u01","u01-t3":"u01","u01-t4":"u01","u01-t5":"u01","u01-t6":"u01","u01-t7":"u01","u01-ejemplos":"u01","u01-e1":"u01","u01-e2":"u01","u01-e3":"u01","u01-e4":"u01","u01-e5":"u01","u01-e6":"u01","u01-e7":"u01","u01-e8":"u01","u01-errores":"u01","u01-practica":"u01","u01-crono":"u01","u01-quiz-1":"u01","u01-registro":"u01","u01-formulas":"u01","u02":"u02","u02-mapa":"u02","u02-t1":"u02","u02-t2":"u02","u02-t3":"u02","u02-t4":"u02","u02-t5":"u02","u02-ejemplos":"u02","u02-e1":"u02","u02-e2":"u02","u02-e3":"u02","u02-e4":"u02","u02-e5":"u02","u02-e6":"u02","u02-e7":"u02","u02-e8":"u02","u02-errores":"u02","u02-practica":"u02","u02-crono":"u02","u02-quiz-1":"u02","u02-registro":"u02","u02-formulas":"u02","u03":"u03","u03-mapa":"u03","u03-t1":"u03","u03-t2":"u03","u03-t3":"u03","u03-t4":"u03","u03-t5":"u03","u03-ejemplos":"u03","u03-e1":"u03","u03-e2":"u03","u03-e3":"u03","u03-e4":"u03","u03-e5":"u03","u03-e6":"u03","u03-e7":"u03","u03-e8":"u03","u03-errores":"u03","u03-practica":"u03","u03-crono":"u03","u03-quiz-1":"u03","u03-registro":"u03","u03-formulas":"u03","u04":"u04","u04-mapa":"u04","u04-t1":"u04","u04-t2":"u04","u04-t3":"u04","u04-t4":"u04","u04-t5":"u04","u04-t6":"u04","u04-t7":"u04","u04-ejemplos":"u04","u04-e1":"u04","u04-e2":"u04","u04-e3":"u04","u04-e4":"u04","u04-e5":"u04","u04-e6":"u04","u04-e7":"u04","u04-e8":"u04","u04-errores":"u04","u04-practica":"u04","u04-crono":"u04","u04-quiz-1":"u04","u04-registro":"u04","u04-formulas":"u04","u05":"u05","u05-mapa":"u05","u05-t1":"u05","u05-t2":"u05","u05-t3":"u05","u05-t4":"u05","u05-t5":"u05","u05-ejemplos":"u05","u05-e1":"u05","u05-e2":"u05","u05-e3":"u05","u05-e4":"u05","u05-e5":"u05","u05-e6":"u05","u05-e7":"u05","u05-e8":"u05","u05-errores":"u05","u05-practica":"u05","u05-crono":"u05","u05-quiz-1":"u05","u05-registro":"u05","u05-formulas":"u05","u06":"u06","u06-mapa":"u06","u06-t1":"u06","u06-t2":"u06","u06-t3":"u06","u06-t4":"u06","u06-t5":"u06","u06-t6":"u06","u06-ejemplos":"u06","u06-e1":"u06","u06-e2":"u06","u06-e3":"u06","u06-e4":"u06","u06-e5":"u06","u06-e6":"u06","u06-e7":"u06","u06-e8":"u06","u06-errores":"u06","u06-practica":"u06","u06-crono":"u06","u06-quiz-1":"u06","u06-registro":"u06","u06-formulas":"u06","u07":"u07","u07-mapa":"u07","u07-t1":"u07","u07-t2":"u07","u07-t3":"u07","u07-t4":"u07","u07-t5":"u07","u07-t6":"u07","u07-ejemplos":"u07","u07-e1":"u07","u07-e2":"u07","u07-e3":"u07","u07-e4":"u07","u07-e5":"u07","u07-e6":"u07","u07-e7":"u07","u07-e8":"u07","u07-errores":"u07","u07-practica":"u07","u07-crono":"u07","u07-quiz-1":"u07","u07-registro":"u07","u07-formulas":"u07","u08":"u08","u08-mapa":"u08","u08-t1":"u08","u08-t2":"u08","u08-t3":"u08","u08-t4":"u08","u08-t5":"u08","u08-t6":"u08","u08-ejemplos":"u08","u08-e1":"u08","u08-e2":"u08","u08-e3":"u08","u08-e4":"u08","u08-e5":"u08","u08-e6":"u08","u08-e7":"u08","u08-e8":"u08","u08-errores":"u08","u08-practica":"u08","u08-crono":"u08","u08-quiz-1":"u08","u08-registro":"u08","u08-formulas":"u08","u09":"u09","u09-mapa":"u09","u09-t1":"u09","u09-t2":"u09","u09-t3":"u09","u09-t4":"u09","u09-t5":"u09","u09-t6":"u09","u09-ejemplos":"u09","u09-e1":"u09","u09-e2":"u09","u09-e3":"u09","u09-e4":"u09","u09-e5":"u09","u09-e6":"u09","u09-e7":"u09","u09-e8":"u09","u09-errores":"u09","u09-practica":"u09","u09-crono":"u09","u09-quiz-1":"u09","u09-registro":"u09","u09-formulas":"u09","u10":"u10","u10-mapa":"u10","u10-t1":"u10","u10-t2":"u10","u10-t3":"u10","u10-t4":"u10","u10-t5":"u10","u10-ejemplos":"u10","u10-e1":"u10","u10-e2":"u10","u10-e3":"u10","u10-e4":"u10","u10-e5":"u10","u10-e6":"u10","u10-e7":"u10","u10-e8":"u10","u10-errores":"u10","u10-practica":"u10","u10-crono":"u10","u10-quiz-1":"u10","u10-registro":"u10","u10-formulas":"u10","u11":"u11","u11-mapa":"u11","u11-t1":"u11","u11-t2":"u11","u11-t3":"u11","u11-t4":"u11","u11-t5":"u11","u11-ejemplos":"u11","u11-e1":"u11","u11-e2":"u11","u11-e3":"u11","u11-e4":"u11","u11-e5":"u11","u11-e6":"u11","u11-e7":"u11","u11-e8":"u11","u11-errores":"u11","u11-practica":"u11","u11-crono":"u11","u11-quiz-1":"u11","u11-registro":"u11","u11-formulas":"u11","s03":"s03","s03-crono":"s03","s03-ex":"s03","s03-instr":"s03","s03-r1":"s03","s03-q1":"s03","s03-q2":"s03","s03-q3":"s03","s03-q4":"s03","s03-q5":"s03","s03-q6":"s03","s03-q7":"s03","s03-q8":"s03","s03-q9":"s03","s03-q10":"s03","s03-q11":"s03","s03-q12":"s03","s03-r2":"s03","s03-q13":"s03","s03-q14":"s03","s03-q15":"s03","s03-q16":"s03","s03-q17":"s03","s03-q18":"s03","s03-q19":"s03","s03-q20":"s03","s03-q21":"s03","s03-q22":"s03","s03-q23":"s03","s03-q24":"s03","s03-r3":"s03","s03-q25":"s03","s03-q26":"s03","s03-q27":"s03","s03-q28":"s03","s03-q29":"s03","s03-q30":"s03","s03-q31":"s03","s03-q32":"s03","s03-q33":"s03","s03-q34":"s03","s03-q35":"s03","s03-q36":"s03","s03-r4":"s03","s03-q37":"s03","s03-q38":"s03","s03-q39":"s03","s03-q40":"s03","s03-q41":"s03","s03-q42":"s03","s03-q43":"s03","s03-q44":"s03","s03-q45":"s03","s03-q46":"s03","s03-q47":"s03","s03-q48":"s03","s03-correccion":"s03"}}</script>
 </main>
 </div>
 <script>
@@ -5421,6 +5735,160 @@ print(d[&quot;b&quot;])</code></p>
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
+})();
+
+/* ---------- Mock exams of the Fundamentals (simulacros S1 to S6) ----------
+   Markup (scripts/gen_sim.py):
+   <div class="examen" data-sim="s03" data-module="2" data-n="48" data-meta="24">
+     … <div class="q exq" data-correct="b" data-ramo="Química" data-sec="u05-t2">
+          <p class="qt">…</p><div class="opts"><button data-o="a">…</button>…</div><div class="ex-sol">…</div></div>
+     … <button class="ex-grade"> <button class="ex-clear"> <div class="ex-result">
+   </div>
+   Unlike the unit quizzes, picking an option gives no feedback: answers are graded together with
+   Corregir. The first graded attempt of each mock exam is kept and feeds the 110-question total. */
+(function () {
+  "use strict";
+  var KEY = "fundamentals-simulacros";
+  var PASS = 66, TOTAL = 110;
+  var MOD = { 1: { name: "M1", n: 30, meta: 18 }, 2: { name: "M2", n: 48, meta: 24 }, 3: { name: "M3", n: 32, meta: 26 } };
+
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } }
+  function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { /* blocked */ } }
+  var state = load();
+  state.ans = state.ans || {}; state.done = state.done || {}; state.first = state.first || {}; state.last = state.last || {};
+
+  function confirmable(btn, text, needed, action) {
+    var label = btn.textContent, t = null;
+    function idle() { btn.classList.remove("confirming"); btn.textContent = label; if (t) { clearTimeout(t); t = null; } }
+    btn.addEventListener("click", function () {
+      if (btn.classList.contains("confirming") || !needed()) { idle(); action(); return; }
+      btn.classList.add("confirming");
+      btn.textContent = typeof text === "function" ? text() : text;
+      t = setTimeout(idle, 4000);
+    });
+  }
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function totalHtml(current) {
+    var mods = [1, 2, 3], sum = 0, est = 0, missing = [];
+    var best = {};
+    Object.keys(state.first).forEach(function (sim) {
+      var r = state.first[sim];
+      if (!best[r.m] || r.at > best[r.m].at) best[r.m] = r;   // latest first attempt per module
+    });
+    var cells = mods.map(function (m) {
+      var r = best[m];
+      if (r) { sum += r.ok; est += r.ok; return "<td>" + r.ok + " / " + MOD[m].n + " <span class=\"muted\">(" + esc(r.sim.toUpperCase()) + ")</span></td>"; }
+      missing.push(MOD[m].name); est += MOD[m].meta;
+      return "<td class=\"muted\">sin rendir</td>";
+    });
+    var h = "<h3>Total de los tres módulos</h3><div class=\"formulas\"><table><thead><tr><th>M1</th><th>M2</th><th>M3</th></tr></thead><tbody><tr>" + cells.join("") + "</tr></tbody></table></div>";
+    if (!missing.length) {
+      h += "<p class=\"ex-verdict " + (sum >= PASS ? "ok" : "bad") + "\">" + sum + " de " + TOTAL + ": " + (sum >= PASS ? "aprobarías (se necesitan " + PASS + ")." : "te faltan " + (PASS - sum) + " para los " + PASS + " que se necesitan.") + "</p>";
+    } else {
+      h += "<p>Falta rendir " + missing.join(" y ") + ". Si en " + (missing.length > 1 ? "esos módulos" : "ese módulo") + " sacas la meta de referencia del plan, sumarías " + est + " de " + TOTAL + " (se necesitan " + PASS + ").</p>";
+    }
+    return h;
+  }
+
+  function setup(ex) {
+    var sim = ex.getAttribute("data-sim");
+    var mod = parseInt(ex.getAttribute("data-module"), 10);
+    var n = parseInt(ex.getAttribute("data-n"), 10);
+    var meta = parseInt(ex.getAttribute("data-meta"), 10);
+    var qs = Array.prototype.slice.call(ex.querySelectorAll(".exq"));
+    var ans = state.ans[sim] = state.ans[sim] || {};
+    var root = ex.closest(".simulacro") || ex;
+    var count = root.querySelector(".ex-count");
+    var out = ex.querySelector(".ex-result");
+    var bGrade = ex.querySelector(".ex-grade"), bClear = ex.querySelector(".ex-clear");
+
+    function answered() { return Object.keys(ans).length; }
+    function paintCount() {
+      if (count) count.textContent = state.done[sim] ? "Corregido" : answered() + "/" + n + " respondidas";
+    }
+    function paintPicks() {
+      qs.forEach(function (q, i) {
+        q.querySelectorAll(".opts button").forEach(function (b) {
+          b.classList.toggle("picked", ans[i] === b.getAttribute("data-o"));
+          b.setAttribute("aria-pressed", ans[i] === b.getAttribute("data-o") ? "true" : "false");
+        });
+      });
+    }
+    function grade(record) {
+      var ok = 0, byRamo = {}, order = [], wrong = [];
+      qs.forEach(function (q, i) {
+        var c = q.getAttribute("data-correct"), p = ans[i], ramo = q.getAttribute("data-ramo");
+        if (!byRamo[ramo]) { byRamo[ramo] = { ok: 0, n: 0, sec: q.getAttribute("data-sec").split("-")[0] }; order.push(ramo); }
+        byRamo[ramo].n++;
+        q.classList.add("answered");
+        q.classList.toggle("correct", p === c);
+        q.querySelectorAll(".opts button").forEach(function (b) {
+          var o = b.getAttribute("data-o");
+          b.disabled = true;
+          b.classList.toggle("right", o === c);
+          b.classList.toggle("wrong", o === p && p !== c);
+        });
+        if (p === c) { ok++; byRamo[ramo].ok++; } else wrong.push(i + 1);
+      });
+      ex.classList.add("done");
+      if (record) {
+        var r = { sim: sim, m: mod, ok: ok, n: n, at: Date.now() };
+        if (!state.first[sim]) state.first[sim] = r;
+        state.last[sim] = r;
+        state.done[sim] = true;
+        save(state);
+      }
+      var first = state.first[sim];
+      var rows = order.map(function (k) {
+        var r = byRamo[k];
+        return "<tr><td>" + esc(k) + "</td><td>" + r.ok + " / " + r.n + "</td><td><a href=\"#" + r.sec + "-mapa\">Unidad " + r.sec.toUpperCase() + "</a></td></tr>";
+      }).join("");
+      var h = "<p class=\"ex-verdict " + (ok >= meta ? "ok" : "bad") + "\">" + ok + " de " + n + " correctas. Meta de referencia del plan para " + MOD[mod].name + ": " + meta + ".</p>";
+      if (first && first.ok !== ok) h += "<p class=\"muted\">Primera corrección de este simulacro: " + first.ok + " de " + n + ". Esa es la que cuenta para el total.</p>";
+      h += "<div class=\"formulas\"><table><thead><tr><th>Ramo</th><th>Correctas</th><th>Repasar</th></tr></thead><tbody>" + rows + "</tbody></table></div>";
+      if (wrong.length) h += "<p>Preguntas incorrectas o en blanco: " + wrong.map(function (k) { return "<a href=\"#" + sim + "-q" + k + "\">" + k + "</a>"; }).join(", ") + ". Cada una muestra su solución; anota la causa en el registro de errores de su unidad.</p>";
+      h += totalHtml();
+      if (out) out.innerHTML = h;
+      paintCount();
+    }
+    function clearAll() {
+      Object.keys(ans).forEach(function (k) { delete ans[k]; });
+      delete state.done[sim];
+      save(state);
+      ex.classList.remove("done");
+      qs.forEach(function (q) {
+        q.classList.remove("answered", "correct");
+        q.querySelectorAll(".opts button").forEach(function (b) { b.disabled = false; b.classList.remove("right", "wrong"); });
+      });
+      if (out) out.innerHTML = "";
+      paintPicks(); paintCount();
+    }
+
+    qs.forEach(function (q, i) {
+      q.querySelectorAll(".opts button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (state.done[sim]) return;
+          var o = b.getAttribute("data-o");
+          if (ans[i] === o) delete ans[i]; else ans[i] = o;
+          save(state); paintPicks(); paintCount();
+        });
+      });
+    });
+    if (bGrade) confirmable(bGrade, function () { return "Faltan " + (n - answered()) + ": confirmar"; },
+      function () { return !state.done[sim] && answered() < n; },
+      function () { if (!state.done[sim]) grade(true); });
+    if (bClear) confirmable(bClear, "Confirmar: borrar", function () { return answered() > 0 || !!state.done[sim]; }, clearAll);
+
+    paintPicks();
+    if (state.done[sim]) grade(false);
+    paintCount();
+  }
+
+  window.Guide.onMount(function (root, first) {
+    if (first) root.querySelectorAll(".examen").forEach(setup);
+  });
 })();
 
 </script>
