@@ -1,0 +1,267 @@
+<!-- Generado por scripts/gen_unit.py desde unidades/src/u07.py. Editar el .py, no este archivo. -->
+<section class="unit" id="u07" data-num="TER" data-title="Termodinámica">
+  <header class="unit-head"><span class="unit-num">TER</span><h1>Termodinámica</h1><span class="unit-weight">12 preguntas de 48 en el módulo 2 · unos 52 minutos</span></header>
+
+<section class="sec" id="u07-mapa" data-block="mapa" data-title="Mapa de la unidad">
+  <h2>Mapa de la unidad</h2>
+  <div class="key"><b>Idea central.</b> Termodinámica en el Fundamentals es más conceptual que numérica: escalas de temperatura, qué se conserva en cada proceso de un gas ideal, el signo del cambio de entropía y la eficiencia de Carnot. Los cálculos son de una línea si usas kelvin y la tabla de vapor del Handbook.</div>
+  <div class="goals"><div class="goals-t">Al terminar deberías poder</div><ul><li>Convertir y comparar temperaturas entre °C, K, °F y °R.</li><li>Resolver mezclas con calor sensible y latente, y decidir si todo el hielo se funde.</li><li>Aplicar la primera ley a procesos isocóricos, isobáricos, isotérmicos y adiabáticos de un gas ideal.</li><li>Calcular cambios de entropía de reservorios, cambios de fase y del universo, y decir si un proceso es posible.</li><li>Calcular eficiencias y coeficientes de desempeño de Carnot y compararlos con máquinas reales.</li><li>Determinar el estado del agua (líquido comprimido, mezcla, vapor saturado o sobrecalentado) con la tabla de vapor.</li></ul></div>
+  <div class="exam-map"><h3>Qué pregunta el examen</h3><ul><li>Temperatura (indicador 1): comparar cuerpos en escalas distintas o pasar el cero absoluto a otra escala. Pregunta casi segura.</li><li>Calorimetría: temperatura final de una mezcla o cuánto hielo se funde.</li><li>Primera ley con gas ideal (indicador 4): qué pasa con U o h en un proceso isotérmico, trabajo en procesos simples.</li><li>Entropía (indicador 5): afirmaciones verdaderas o falsas, entropía del universo en un proceso irreversible, cambio de fase.</li><li>Ciclos (indicador 6): eficiencia máxima de Carnot entre dos temperaturas, comparar con una máquina real, qué proceso da la máxima eficiencia en turbinas y compresores.</li><li>Propiedades del agua (indicador 7): estado de una corriente dados T y P, T y v, o T y s, usando las tablas de vapor.</li><li>Para practicar con preguntas oficiales: Guía 1'2027 P34 a P39, Guía 2'2026 P34 a P39 y Guía 2'2025 P34 a P39.</li></ul></div>
+  <details class="prereq"><summary>Datos del agua que conviene saber</summary><p>$c_{\text{agua}} = 1$ cal/(g·°C) $= 4{,}18$ kJ/(kg·K), $L_{\text{fusión}} = 80$ cal/g $= 334$ kJ/kg, $L_{\text{vaporización}} \approx 2257$ kJ/kg a 100 °C, 1 cal = 4,184 J. A 1 atm el agua satura a 100 °C; a 50 °C la presión de saturación es unos 12,3 kPa y a 200 °C unos 1,55 MPa (tabla de vapor del Handbook, p. 157).</p></details>
+</section>
+
+<section class="sec" id="u07-t1" data-block="teoria" data-title="Temperatura y escalas">
+  <h2>Temperatura y escalas</h2>
+  <div class="eq key"><div class="lbl">Conversiones</div>$$T[\mathrm{K}] = T[°\mathrm{C}] + 273{,}15,\qquad T[°\mathrm{F}] = 1{,}8\,T[°\mathrm{C}] + 32,\qquad T[°\mathrm{R}] = T[°\mathrm{F}] + 459{,}67$$<div class="note">Kelvin y Rankine son escalas absolutas: empiezan en el cero absoluto. El cero absoluto es 0 K = −273,15 °C = −459,67 °F = 0 °R.</div></div><p>Puntos útiles: el agua congela a 0 °C = 32 °F = 273,15 K y hierve (a 1 atm) a 100 °C = 212 °F. A −40 las escalas Celsius y Fahrenheit coinciden.</p>
+<p><b>Para comparar temperaturas</b> en escalas distintas, pásalas todas a una sola (kelvin es lo más seguro). Una <b>diferencia</b> de 1 K es igual a una diferencia de 1 °C, y una diferencia de 1 °F es igual a 1 °R = 5/9 K.</p>
+<p><b>Ley cero:</b> dos cuerpos en equilibrio térmico con un tercero están en equilibrio entre sí. El calor fluye espontáneamente del cuerpo de mayor temperatura al de menor; por eso para calentar algo a 350 °C se necesita una fuente a más de 350 °C.</p>
+  <p class="hb"><b>FE Handbook 10.1:</b> Units and Conversion Factors (p. 1 y 2) para las equivalencias de temperatura.</p>
+</section>
+<section class="sec" id="u07-t2" data-block="teoria" data-title="Calor, calorimetría y cambios de fase">
+  <h2>Calor, calorimetría y cambios de fase</h2>
+  <div class="eq key"><div class="lbl">Calor sensible y latente</div>$$Q = mc\,\Delta T,\qquad Q = mL$$<div class="note">$c$ calor específico, $L$ calor latente. Durante un cambio de fase a presión constante la temperatura no cambia.</div></div><div class="eq key"><div class="lbl">Mezcla aislada</div>$$\sum Q_i = 0 \quad\Rightarrow\quad T_f = \frac{\sum m_i c_i T_i}{\sum m_i c_i} \ \text{(si no hay cambio de fase)}$$</div><p><b>Mezcla con hielo:</b> antes de plantear la ecuación, compara dos números: el calor que el agua tibia puede entregar al enfriarse hasta 0 °C, $m_{a}c\,(T_a - 0)$, y el calor que necesita todo el hielo para fundirse, $m_h L_f$.</p>
+<ul><li>Si el agua puede entregar menos que lo necesario: se funde solo una parte, $m = m_a c T_a / L_f$, y la mezcla queda a 0 °C.</li>
+<li>Si puede entregar más: se funde todo y la temperatura final se calcula con el calor que sobra.</li></ul>
+<p>El agua tiene un calor específico muy alto comparado con los metales (el cobre tiene 0,093 cal/(g·°C)), así que un metal caliente sube poco la temperatura de una masa similar de agua.</p>
+  <p class="hb"><b>FE Handbook 10.1:</b> Thermodynamics, Properties of Single-Component Systems (p. 143) y tablas de calores específicos (p. 162 a 167).</p>
+</section>
+<section class="sec" id="u07-t3" data-block="teoria" data-title="Primera ley y gas ideal">
+  <h2>Primera ley y gas ideal</h2>
+  <div class="eq key"><div class="lbl">Primera ley para un sistema cerrado</div>$$\Delta U = Q - W$$<div class="note">Convención del Handbook: $Q$ positivo si entra calor, $W$ positivo si el sistema hace trabajo (se expande).</div></div><div class="eq key"><div class="lbl">Gas ideal</div>$$PV = nRT,\qquad \Delta U = n c_v \Delta T,\qquad \Delta H = n c_p \Delta T,\qquad c_p - c_v = R$$<div class="note">U y H de un gas ideal dependen <b>solo de la temperatura</b>. Si T no cambia, U y H no cambian, aunque cambien P y V.</div></div><div class="formulas"><table><thead><tr><th>Proceso</th><th>Trabajo W</th><th>Consecuencia</th></tr></thead>
+<tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Procesos de un gas ideal</th></tr>
+<tr><td>Isocórico (V cte)</td><td>$W = 0$</td><td>$Q = \Delta U$</td></tr>
+<tr><td>Isobárico (P cte)</td><td>$W = P\Delta V$</td><td>$Q = \Delta H = nc_p\Delta T$</td></tr>
+<tr><td>Isotérmico (T cte)</td><td>$W = nRT\ln(V_2/V_1)$</td><td>$\Delta U = \Delta H = 0$, $Q = W$</td></tr>
+<tr><td>Adiabático (Q = 0)</td><td>$W = -\Delta U$</td><td>reversible: $PV^{k} = $ cte, $k = c_p/c_v$</td></tr></tbody></table></div>
+<p>Una compresión adiabática calienta el gas (se le hace trabajo y no puede perder calor). Una expansión libre de gas ideal hacia el vacío no hace trabajo ni intercambia calor, así que T no cambia.</p>
+  <p class="hb"><b>FE Handbook 10.1:</b> Thermodynamics, Ideal Gas (p. 144) y First Law of Thermodynamics (p. 147).</p>
+</section>
+<section class="sec" id="u07-t4" data-block="teoria" data-title="Segunda ley y entropía">
+  <h2>Segunda ley y entropía</h2>
+  <div class="eq key"><div class="lbl">Entropía</div>$$\Delta S = \int \frac{\delta Q_{\text{rev}}}{T},\qquad \Delta S_{\text{universo}} = \Delta S_{\text{sistema}} + \Delta S_{\text{entorno}} \ge 0$$<div class="note">El signo igual vale solo para procesos reversibles. Un proceso con $\Delta S_{\text{universo}} &lt; 0$ es imposible.</div></div><ul><li>La entropía es <b>función de estado</b>: su cambio entre dos estados no depende del camino (lo que depende del camino son Q y W). Para calcularla en un proceso irreversible se usa cualquier camino reversible entre los mismos estados.</li>
+<li><b>Reservorio</b> a temperatura $T$ que recibe un calor $Q$: $\Delta S = Q/T$ (negativo si entrega calor).</li>
+<li><b>Cambio de fase</b> a $T$ constante: $\Delta S = mL/T$. Fundir o evaporar aumenta la entropía.</li>
+<li><b>Sólido o líquido</b>: $\Delta S = mc\ln(T_2/T_1)$.</li>
+<li><b>Gas ideal</b>: $\Delta s = c_p\ln(T_2/T_1) - R\ln(P_2/P_1)$.</li>
+<li>Un proceso <b>adiabático reversible es isentrópico</b> ($\Delta S = 0$). Un adiabático irreversible aumenta la entropía.</li></ul>
+<div class="why"><b>Atajo:</b> si el calor pasa de un cuerpo caliente a uno frío, el caliente pierde $Q/T_c$ y el frío gana $Q/T_f$ con $T_f &lt; T_c$, así que la entropía total siempre sube. La entropía puede disminuir en un sistema (por ejemplo, al enfriarlo) siempre que el entorno gane más.</div>
+  <p class="hb"><b>FE Handbook 10.1:</b> Thermodynamics, Entropy, Inequality of Clausius, Increase of Entropy Principle (p. 151).</p>
+</section>
+<section class="sec" id="u07-t5" data-block="teoria" data-title="Máquinas térmicas y ciclos">
+  <h2>Máquinas térmicas y ciclos</h2>
+  <div class="eq key"><div class="lbl">Eficiencia de una máquina térmica</div>$$\eta = \frac{W_{\text{neto}}}{Q_H} = 1 - \frac{Q_L}{Q_H},\qquad \eta_{\text{Carnot}} = 1 - \frac{T_L}{T_H}$$<div class="note">Temperaturas en kelvin. Ninguna máquina que opere entre $T_H$ y $T_L$ puede superar la eficiencia de Carnot.</div></div><div class="eq key"><div class="lbl">Refrigerador y bomba de calor</div>$$\mathrm{COP}_{R} = \frac{Q_L}{W},\qquad \mathrm{COP}_{R,\text{Carnot}} = \frac{T_L}{T_H - T_L},\qquad \mathrm{COP}_{BC} = \frac{Q_H}{W} = \mathrm{COP}_R + 1$$</div><p><b>Cómo decidir si una máquina es posible:</b> calcula su eficiencia y compárala con la de Carnot. Si $\eta &gt; \eta_{\text{Carnot}}$, es imposible; si es igual, sería reversible (ideal); si es menor, es real. Equivalente: calcula $\Delta S_{\text{universo}} = -Q_H/T_H + Q_L/T_L$ y revisa su signo.</p>
+<p><b>Equipos reales.</b> En turbinas, compresores y bombas la máxima eficiencia se logra con un proceso <b>isentrópico</b> (adiabático reversible). La eficiencia isentrópica de una turbina es $\eta_T = (h_1 - h_2)/(h_1 - h_{2s})$: trabajo real sobre trabajo ideal. Una válvula de estrangulamiento es isoentálpica.</p>
+  <p class="hb"><b>FE Handbook 10.1:</b> Thermodynamics, Basic Cycles (p. 149) y Second Law of Thermodynamics (p. 150).</p>
+</section>
+<section class="sec" id="u07-t6" data-block="teoria" data-title="Propiedades del agua y tablas de vapor">
+  <h2>Propiedades del agua y tablas de vapor</h2>
+  <p>El agua puede estar como <b>líquido comprimido</b> (también llamado subenfriado), <b>líquido saturado</b>, <b>mezcla líquido-vapor</b>, <b>vapor saturado</b> o <b>vapor sobrecalentado</b>. Para saber cuál, ubica la temperatura en la tabla de saturación (Handbook p. 157) y compara el dato que te dan:</p>
+<div class="formulas"><table><thead><tr><th>Dato a la temperatura T</th><th>Estado</th><th>Ejemplo a 150 °C</th></tr></thead>
+<tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Regla de decisión</th></tr>
+<tr><td>$P &gt; P_{sat}(T)$, o $v &lt; v_f$, o $s &lt; s_f$</td><td>líquido comprimido</td><td>$P = 1$ MPa (mayor que 0,476 MPa)</td></tr>
+<tr><td>$v_f &lt; v &lt; v_g$ o $s_f &lt; s &lt; s_g$</td><td>mezcla</td><td>$v = 0{,}20$ m³/kg</td></tr>
+<tr><td>$v = v_g$ o $s = s_g$</td><td>vapor saturado</td><td>$s = 6{,}838$ kJ/(kg·K)</td></tr>
+<tr><td>$P &lt; P_{sat}(T)$, o $v &gt; v_g$, o $s &gt; s_g$</td><td>vapor sobrecalentado</td><td>$P = 100$ kPa</td></tr></tbody></table></div><div class="eq key"><div class="lbl">Calidad de una mezcla</div>$$x = \frac{v - v_f}{v_g - v_f},\qquad h = h_f + x\,h_{fg},\qquad s = s_f + x\,s_{fg}$$<div class="note">$x$ es la fracción en masa de vapor: 0 líquido saturado, 1 vapor saturado.</div></div><p>Si te dan densidad en vez de volumen específico, usa $v = 1/\rho$. Un líquido comprimido se aproxima por el líquido saturado a la misma temperatura.</p>
+  <p class="hb"><b>FE Handbook 10.1:</b> Thermodynamics, Properties for Two-Phase Systems (p. 144) y Steam Tables (p. 157 y 158).</p>
+</section>
+
+<section class="sec" id="u07-ejemplos" data-block="ejemplos" data-title="Preguntas resueltas">
+  <h2>Preguntas resueltas</h2>
+  <p>Preguntas propias con el mismo formato y nivel que las del examen. Intenta cada una con cronómetro antes de abrir los pasos.</p>
+
+  <div class="prob" id="u07-e1" data-kind="ejemplo" data-diff="1">
+    <div class="prob-head"><span class="tag">Pregunta 1</span><span class="ptitle">Comparar temperaturas en tres escalas</span><span class="diff">dificultad 1/3</span></div>
+    <p class="stmt">Tres cuerpos están a $T_A = 40$ °C, $T_B = 300$ K y $T_C = 110$ °F. ¿Cuál relación es CORRECTA?</p>
+    <ol class="alts"><li><b>a)</b> $T_B &lt; T_A &lt; T_C$</li><li><b>b)</b> $T_A &lt; T_B &lt; T_C$</li><li><b>c)</b> $T_C &lt; T_A &lt; T_B$</li><li><b>d)</b> $T_B &lt; T_C &lt; T_A$</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> 300 K es cerca de 27 °C, más frío que 40 °C.</div>
+    <ol class="reveal">
+      <li class="hint">Pasa todo a kelvin.</li>
+      <li><span class="rl">Paso 1 · A kelvin</span><p class="do"><b>Qué hago:</b> $T_A = 313{,}15$ K, $T_C = (110 - 32)/1{,}8 + 273{,}15 = 316{,}5$ K.</p><p><b>Por qué:</b> Fórmulas de conversión.</p></li><li><span class="rl">Paso 2 · Ordenar</span><p class="do"><b>Qué hago:</b> $300 &lt; 313{,}15 &lt; 316{,}5$.</p></li>
+      <li class="final">Respuesta: <b>a)</b> $T_B &lt; T_A &lt; T_C$.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) compara los números sin convertir. c) cree que 110 °F es frío. d) confunde 110 °F con unos 40 °C exactos y se equivoca al ordenar.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u07-e2" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 2</span><span class="ptitle">Cuánto hielo se funde</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">Se mezclan 60 g de hielo a 0 °C con 200 g de agua a 20 °C en un recipiente aislado. Con $L_f = 80$ cal/g y $c_{\text{agua}} = 1$ cal/(g·°C), ¿cuál afirmación es VERDADERA?</p>
+    <ol class="alts"><li><b>a)</b> Se funde todo el hielo y la mezcla queda a unos 2 °C.</li><li><b>b)</b> Se funden 50 g de hielo y la mezcla queda a 0 °C.</li><li><b>c)</b> Se funden 40 g de hielo y la mezcla queda a 0 °C.</li><li><b>d)</b> No se funde nada porque el hielo ya está a 0 °C.</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Compara el calor disponible con el necesario antes de escribir ecuaciones.</div>
+    <ol class="reveal">
+      <li class="hint">¿Cuánto calor entrega el agua al bajar a 0 °C? ¿Cuánto pide todo el hielo para fundirse?</li>
+      <li><span class="rl">Paso 1 · Calor disponible</span><p class="do"><b>Qué hago:</b> $200 \times 1 \times 20 = 4000$ cal.</p><p><b>Por qué:</b> Es lo máximo que el agua puede entregar sin bajar de 0 °C.</p></li><li><span class="rl">Paso 2 · Calor necesario</span><p class="do"><b>Qué hago:</b> $60 \times 80 = 4800$ cal para fundir todo.</p><p><b>Por qué:</b> Calor latente.</p></li><li><span class="rl">Paso 3 · Comparar</span><p class="do"><b>Qué hago:</b> Alcanza para $4000/80 = 50$ g; la mezcla queda a 0 °C con 10 g de hielo.</p><p><b>Por qué:</b> No hay calor suficiente para fundir todo.</p></li>
+      <li class="final">Respuesta: <b>b)</b> Se funden 50 g y la mezcla queda a 0 °C.</li>
+      <li class="check"><b>Las otras alternativas:</b> a) supone que todo se funde sin comparar. c) usa mal los datos (por ejemplo, 3200 cal). d) el hielo a 0 °C sí se funde si recibe calor.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u07-e3" data-kind="ejemplo" data-diff="1">
+    <div class="prob-head"><span class="tag">Pregunta 3</span><span class="ptitle">Expansión a presión constante</span><span class="diff">dificultad 1/3</span></div>
+    <p class="stmt">Un gas se expande a presión constante de 200 kPa desde 0,010 m³ hasta 0,030 m³ mientras absorbe 10 kJ de calor. ¿Cuánto cambia su energía interna?</p>
+    <ol class="alts"><li><b>a)</b> +14 kJ</li><li><b>b)</b> +10 kJ</li><li><b>c)</b> +6 kJ</li><li><b>d)</b> −6 kJ</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> El gas usa parte del calor para empujar el pistón.</div>
+    <ol class="reveal">
+      <li class="hint">$\Delta U = Q - W$ con $W = P\Delta V$.</li>
+      <li><span class="rl">Paso 1 · Trabajo</span><p class="do"><b>Qué hago:</b> $W = 200 \times (0{,}030 - 0{,}010) = 4$ kJ.</p><p><b>Por qué:</b> kPa por m³ da kJ.</p></li><li><span class="rl">Paso 2 · Primera ley</span><p class="do"><b>Qué hago:</b> $\Delta U = 10 - 4 = 6$ kJ.</p><p><b>Por qué:</b> El trabajo hecho por el gas se resta.</p></li>
+      <li class="final">Respuesta: <b>c)</b> ΔU = +6 kJ.</li>
+      <li class="check"><b>Las otras alternativas:</b> a) suma el trabajo en vez de restarlo. b) olvida el trabajo. d) invierte el signo.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u07-e4" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 4</span><span class="ptitle">Expansión isotérmica de un gas ideal</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">Un mol de gas ideal se expande isotérmica y reversiblemente a 300 K hasta duplicar su volumen. Con R = 8,314 J/(mol·K), ¿cuánto calor absorbe?</p>
+    <ol class="alts"><li><b>a)</b> 0 J</li><li><b>b)</b> 1,73 kJ</li><li><b>c)</b> 2,49 kJ</li><li><b>d)</b> 3,46 kJ</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> A temperatura constante U no cambia, así que todo el trabajo hecho viene del calor.</div>
+    <ol class="reveal">
+      <li class="hint">Calcula el trabajo isotérmico.</li>
+      <li><span class="rl">Paso 1 · ΔU</span><p class="do"><b>Qué hago:</b> $\Delta U = 0$.</p><p><b>Por qué:</b> U del gas ideal depende solo de T.</p></li><li><span class="rl">Paso 2 · Trabajo</span><p class="do"><b>Qué hago:</b> $W = nRT\ln 2 = 8{,}314 \times 300 \times 0{,}693 = 1729$ J.</p><p><b>Por qué:</b> Proceso isotérmico reversible.</p></li><li><span class="rl">Paso 3 · Calor</span><p class="do"><b>Qué hago:</b> $Q = W = 1{,}73$ kJ.</p><p><b>Por qué:</b> Primera ley con ΔU = 0.</p></li>
+      <li class="final">Respuesta: <b>b)</b> Q ≈ 1,73 kJ.</li>
+      <li class="check"><b>Las otras alternativas:</b> a) confunde isotérmico con adiabático. c) usa $nRT$ sin el logaritmo. d) usa $nRT\ln 4$ o $2nRT\ln2$.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u07-e5" data-kind="ejemplo" data-diff="1">
+    <div class="prob-head"><span class="tag">Pregunta 5</span><span class="ptitle">Entropía al fundir hielo</span><span class="diff">dificultad 1/3</span></div>
+    <p class="stmt">Se funde 1,0 kg de hielo a 0 °C y 1 atm. Con $L_f = 334$ kJ/kg, ¿cuál es el cambio de entropía del agua?</p>
+    <ol class="alts"><li><b>a)</b> 0, porque la temperatura no cambia</li><li><b>b)</b> +1,22 kJ/K</li><li><b>c)</b> −1,22 kJ/K</li><li><b>d)</b> +334 kJ/K</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Pasar de sólido a líquido aumenta el desorden.</div>
+    <ol class="reveal">
+      <li class="hint">Cambio de fase reversible a temperatura constante, en kelvin.</li>
+      <li><span class="rl">Paso 1 · Fórmula</span><p class="do"><b>Qué hago:</b> $\Delta S = Q/T = mL_f/T$.</p><p><b>Por qué:</b> La temperatura es constante durante la fusión.</p></li><li><span class="rl">Paso 2 · Valor</span><p class="do"><b>Qué hago:</b> $334/273{,}15 = 1{,}22$ kJ/K.</p><p><b>Por qué:</b> T en kelvin.</p></li>
+      <li class="final">Respuesta: <b>b)</b> ΔS ≈ +1,22 kJ/K.</li>
+      <li class="check"><b>Las otras alternativas:</b> a) que T sea constante no significa que S lo sea. c) el agua recibe calor, su entropía sube. d) divide por 1 en vez de por T.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u07-e6" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 6</span><span class="ptitle">Entropía del universo al transferir calor</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">Pasan 1000 J de calor directamente de un reservorio a 500 K a otro a 250 K. ¿Cuál es el cambio de entropía del universo?</p>
+    <ol class="alts"><li><b>a)</b> 0</li><li><b>b)</b> +2 J/K</li><li><b>c)</b> −2 J/K</li><li><b>d)</b> +6 J/K</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Es un proceso espontáneo e irreversible.</div>
+    <ol class="reveal">
+      <li class="hint">Suma los cambios de entropía de cada reservorio, con su signo.</li>
+      <li><span class="rl">Paso 1 · Reservorio caliente</span><p class="do"><b>Qué hago:</b> $\Delta S_1 = -1000/500 = -2$ J/K.</p><p><b>Por qué:</b> Entrega calor.</p></li><li><span class="rl">Paso 2 · Reservorio frío</span><p class="do"><b>Qué hago:</b> $\Delta S_2 = +1000/250 = +4$ J/K.</p><p><b>Por qué:</b> Recibe calor.</p></li><li><span class="rl">Paso 3 · Total</span><p class="do"><b>Qué hago:</b> $-2 + 4 = +2$ J/K.</p><p><b>Por qué:</b> Mayor que cero, como exige la segunda ley.</p></li>
+      <li class="final">Respuesta: <b>b)</b> +2 J/K.</li>
+      <li class="check"><b>Las otras alternativas:</b> a) sería un proceso reversible. c) invierte los signos. d) suma valores absolutos.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u07-e7" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 7</span><span class="ptitle">¿Es posible esta máquina?</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">Un inventor dice que su máquina recibe 1000 J por ciclo de una fuente a 500 K, entrega calor a un ambiente a 300 K y produce 450 J de trabajo por ciclo. ¿Cuál afirmación es CORRECTA?</p>
+    <ol class="alts"><li><b>a)</b> Es posible, porque su eficiencia (45 %) es menor que 100 %.</li><li><b>b)</b> Es imposible, porque supera la eficiencia de Carnot de 40 %.</li><li><b>c)</b> Es posible y además es reversible.</li><li><b>d)</b> No se puede saber sin conocer el fluido de trabajo.</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> El límite no es 100 %, es el de Carnot.</div>
+    <ol class="reveal">
+      <li class="hint">Compara su eficiencia con $1 - T_L/T_H$.</li>
+      <li><span class="rl">Paso 1 · Eficiencia declarada</span><p class="do"><b>Qué hago:</b> $450/1000 = 0{,}45$.</p><p><b>Por qué:</b> Definición.</p></li><li><span class="rl">Paso 2 · Carnot</span><p class="do"><b>Qué hago:</b> $1 - 300/500 = 0{,}40$.</p><p><b>Por qué:</b> Máxima posible entre esas temperaturas.</p></li><li><span class="rl">Paso 3 · Comparar</span><p class="do"><b>Qué hago:</b> $0{,}45 &gt; 0{,}40$: imposible.</p><p><b>Por qué:</b> Equivale a una entropía del universo negativa: $-1000/500 + 550/300 = -0{,}17$ J/K.</p></li>
+      <li class="final">Respuesta: <b>b)</b> Es imposible.</li>
+      <li class="check"><b>Las otras alternativas:</b> a) el límite real es Carnot, no 100 %. c) reversible sería exactamente 40 %. d) la eficiencia de Carnot no depende del fluido.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u07-e8" data-kind="ejemplo" data-diff="3">
+    <div class="prob-head"><span class="tag">Pregunta 8</span><span class="ptitle">Estado del agua con la tabla de vapor</span><span class="diff">dificultad 3/3</span></div>
+    <p class="stmt">Una corriente de agua está a 150 °C con un volumen específico de 0,20 m³/kg. Usando la tabla de saturación ($v_f = 0{,}001091$ y $v_g = 0{,}3928$ m³/kg a 150 °C), ¿en qué estado está?</p>
+    <ol class="alts"><li><b>a)</b> Líquido comprimido</li><li><b>b)</b> Mezcla líquido-vapor con calidad cercana a 0,51</li><li><b>c)</b> Vapor saturado</li><li><b>d)</b> Vapor sobrecalentado</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> 0,20 está entre $v_f$ y $v_g$.</div>
+    <ol class="reveal">
+      <li class="hint">Compara v con $v_f$ y $v_g$; si cae entre ambos, calcula la calidad.</li>
+      <li><span class="rl">Paso 1 · Comparar</span><p class="do"><b>Qué hago:</b> $0{,}001091 &lt; 0{,}20 &lt; 0{,}3928$.</p><p><b>Por qué:</b> Entre líquido saturado y vapor saturado hay mezcla.</p></li><li><span class="rl">Paso 2 · Calidad</span><p class="do"><b>Qué hago:</b> $x = (0{,}20 - 0{,}001091)/(0{,}3928 - 0{,}001091) = 0{,}51$.</p><p><b>Por qué:</b> Fracción en masa de vapor.</p></li>
+      <li class="final">Respuesta: <b>b)</b> Mezcla con calidad de unos 0,51.</li>
+      <li class="check"><b>Las otras alternativas:</b> a) requeriría $v &lt; v_f$. c) requeriría $v = v_g$. d) requeriría $v &gt; v_g$.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+</section>
+
+<section class="sec" id="u07-errores" data-block="errores" data-title="Trampas típicas">
+  <h2>Trampas típicas</h2>
+  <div class="trap"><b>Usar grados Celsius en Carnot o en entropía.</b> $1 - 27/227 = 0{,}88$ es la trampa; con kelvin da $1 - 300/500 = 0{,}40$. Toda razón de temperaturas o división por T va en kelvin.</div><div class="trap"><b>Creer que isotérmico significa sin calor.</b> En una expansión isotérmica el gas absorbe calor igual al trabajo que hace. Sin calor es adiabático.</div><div class="trap"><b>Pensar que la entropía depende del camino.</b> Es función de estado. Lo que depende del camino son Q y W. Las alternativas que dicen 'la entropía depende del proceso' son falsas.</div><div class="trap"><b>Comparar eficiencia con 100 % en vez de Carnot.</b> Una máquina con 60 % de eficiencia puede ser imposible si Carnot entre esas temperaturas da 50 %.</div><div class="trap"><b>Asumir que todo el hielo se funde.</b> Compara siempre el calor disponible con $m_h L_f$ antes de calcular una temperatura final; si te da bajo 0 °C, el supuesto era falso.</div><div class="trap"><b>Confundir líquido comprimido con sobrecalentado.</b> A una temperatura dada, presión mayor que la de saturación es líquido; menor es vapor. Si mantienes T y subes P, te alejas del vapor.</div>
+</section>
+
+<section class="sec" id="u07-practica" data-block="practica" data-title="Práctica cronometrada">
+  <h2>Práctica cronometrada</h2>
+  <p>10 preguntas en 43 minutos, el ritmo del módulo 2 (4,3 minutos por pregunta). Usa solo la Casio fx-82MS y el FE Handbook. Inicia el reloj, responde todo y recién después mira la corrección de cada una.</p>
+  <div class="simulacro" id="u07-crono" data-minutes="43" data-total="10">
+    <div class="sim-bar"><div><span class="eb-lbl">Tiempo</span> <span class="sim-time"></span></div>
+      <div class="eb-btns"><button type="button" class="sim-start primary">Iniciar</button><button type="button" class="sim-reset">Reiniciar</button></div></div>
+  </div>
+  <div class="quiz" id="u07-quiz-1">
+    <div class="q" data-correct="b">
+      <p class="qt">1. ¿A cuántos kelvin equivalen 68 °F?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 341 K</button><button type="button" data-o="b"><b>b)</b> 293 K</button><button type="button" data-o="c"><b>c)</b> 68 K</button><button type="button" data-o="d"><b>d)</b> 20 K</button></div>
+      <p class="fb" data-o="a">Suma 273 a los grados Fahrenheit.</p><p class="fb" data-o="b">Correcta: 68 °F = 20 °C = 293,15 K.</p><p class="fb" data-o="c">No convierte.</p><p class="fb" data-o="d">Es el valor en °C.</p>
+    </div>
+    <div class="q" data-correct="b">
+      <p class="qt">2. ¿A qué temperatura coinciden las escalas Celsius y Fahrenheit?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 0</button><button type="button" data-o="b"><b>b)</b> −40</button><button type="button" data-o="c"><b>c)</b> −273,15</button><button type="button" data-o="d"><b>d)</b> No coinciden nunca</button></div>
+      <p class="fb" data-o="a">0 °C son 32 °F.</p><p class="fb" data-o="b">Correcta: $T = 1{,}8T + 32 \Rightarrow T = -40$.</p><p class="fb" data-o="c">Es el cero absoluto en °C, que son −459,67 °F.</p><p class="fb" data-o="d">Dos rectas con pendientes distintas se cortan en un punto.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">3. Se ponen 200 g de aluminio a 100 °C en 300 g de agua a 20 °C, en un recipiente aislado. Con $c_{Al} = 0{,}215$ y $c_{\text{agua}} = 1$ cal/(g·°C), la temperatura final es aproximadamente:</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 30 °C</button><button type="button" data-o="b"><b>b)</b> 52 °C</button><button type="button" data-o="c"><b>c)</b> 60 °C</button><button type="button" data-o="d"><b>d)</b> 20 °C</button></div>
+      <p class="fb" data-o="a">Correcta: $T_f = (300\cdot20 + 43\cdot100)/(300 + 43) = 30$ °C.</p><p class="fb" data-o="b">Promedio ponderado solo por masas, sin calores específicos.</p><p class="fb" data-o="c">Promedio simple de 20 y 100.</p><p class="fb" data-o="d">El agua sí se calienta un poco.</p>
+    </div>
+    <div class="q" data-correct="b">
+      <p class="qt">4. Un gas en un recipiente rígido recibe 500 J de calor. ¿Cuánto cambia su energía interna?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 0</button><button type="button" data-o="b"><b>b)</b> +500 J</button><button type="button" data-o="c"><b>c)</b> −500 J</button><button type="button" data-o="d"><b>d)</b> Depende de cuánto se expanda</button></div>
+      <p class="fb" data-o="a">Con volumen constante no hay trabajo, todo el calor queda en el gas.</p><p class="fb" data-o="b">Correcta: W = 0, así que ΔU = Q = 500 J.</p><p class="fb" data-o="c">El gas recibe calor, U sube.</p><p class="fb" data-o="d">Un recipiente rígido no se expande.</p>
+    </div>
+    <div class="q" data-correct="c">
+      <p class="qt">5. Un gas se comprime adiabáticamente y sobre él se hacen 300 J de trabajo. ¿Qué pasa?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> ΔU = 0 y la temperatura no cambia.</button><button type="button" data-o="b"><b>b)</b> ΔU = −300 J y el gas se enfría.</button><button type="button" data-o="c"><b>c)</b> ΔU = +300 J y el gas se calienta.</button><button type="button" data-o="d"><b>d)</b> El gas cede 300 J de calor.</button></div>
+      <p class="fb" data-o="a">Eso sería isotérmico.</p><p class="fb" data-o="b">Signo invertido.</p><p class="fb" data-o="c">Correcta: Q = 0 y W = −300 J (hecho sobre el gas), así que ΔU = +300 J.</p><p class="fb" data-o="d">Adiabático significa Q = 0.</p>
+    </div>
+    <div class="q" data-correct="c">
+      <p class="qt">6. En una compresión isotérmica de un gas ideal, ¿cuál de estas cantidades es cero?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> El calor intercambiado</button><button type="button" data-o="b"><b>b)</b> El trabajo</button><button type="button" data-o="c"><b>c)</b> El cambio de energía interna</button><button type="button" data-o="d"><b>d)</b> El cambio de entropía del gas</button></div>
+      <p class="fb" data-o="a">El gas cede calor igual al trabajo recibido.</p><p class="fb" data-o="b">Se le hace trabajo para comprimirlo.</p><p class="fb" data-o="c">Correcta: U (y también H) del gas ideal depende solo de T.</p><p class="fb" data-o="d">El gas cede calor a T constante: su entropía baja.</p>
+    </div>
+    <div class="q" data-correct="b">
+      <p class="qt">7. Un gas ideal pasa del estado 1 al estado 2 por un camino reversible y, en otra ocasión, por uno irreversible. El cambio de entropía del gas:</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> Es mayor en el camino irreversible.</button><button type="button" data-o="b"><b>b)</b> Es el mismo en ambos caminos.</button><button type="button" data-o="c"><b>c)</b> Es cero en el camino reversible.</button><button type="button" data-o="d"><b>d)</b> No se puede calcular en el camino irreversible.</button></div>
+      <p class="fb" data-o="a">Lo que es mayor en el irreversible es la entropía del universo, no la del gas.</p><p class="fb" data-o="b">Correcta: la entropía es función de estado.</p><p class="fb" data-o="c">Reversible no implica ΔS = 0; eso es adiabático reversible.</p><p class="fb" data-o="d">Se calcula con cualquier camino reversible entre los mismos estados.</p>
+    </div>
+    <div class="q" data-correct="c">
+      <p class="qt">8. ¿Cuál es la eficiencia máxima de una máquina térmica que opera entre 227 °C y 27 °C?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 88 %</button><button type="button" data-o="b"><b>b)</b> 60 %</button><button type="button" data-o="c"><b>c)</b> 40 %</button><button type="button" data-o="d"><b>d)</b> 12 %</button></div>
+      <p class="fb" data-o="a">Usa grados Celsius: 1 − 27/227.</p><p class="fb" data-o="b">Es el cociente 300/500, no la eficiencia.</p><p class="fb" data-o="c">Correcta: 1 − 300/500 = 0,40.</p><p class="fb" data-o="d">No corresponde a ningún cálculo con kelvin.</p>
+    </div>
+    <div class="q" data-correct="c">
+      <p class="qt">9. ¿Cuál es el coeficiente de desempeño máximo de un refrigerador que mantiene un espacio a −3 °C en un ambiente a 27 °C?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 0,10</button><button type="button" data-o="b"><b>b)</b> 0,90</button><button type="button" data-o="c"><b>c)</b> 9,0</button><button type="button" data-o="d"><b>d)</b> 10</button></div>
+      <p class="fb" data-o="a">Es la eficiencia de Carnot de una máquina, no un COP.</p><p class="fb" data-o="b">Usa grados Celsius: 27/30.</p><p class="fb" data-o="c">Correcta: $T_L/(T_H - T_L) = 270/30 = 9$.</p><p class="fb" data-o="d">Es el COP de una bomba de calor, $T_H/(T_H - T_L)$.</p>
+    </div>
+    <div class="q" data-correct="d">
+      <p class="qt">10. Agua a 120 °C y 100 kPa. Sabiendo que a 120 °C la presión de saturación es 198,5 kPa, ¿en qué estado está?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> Líquido comprimido</button><button type="button" data-o="b"><b>b)</b> Mezcla líquido-vapor</button><button type="button" data-o="c"><b>c)</b> Vapor saturado</button><button type="button" data-o="d"><b>d)</b> Vapor sobrecalentado</button></div>
+      <p class="fb" data-o="a">Sería con presión mayor que 198,5 kPa.</p><p class="fb" data-o="b">La mezcla solo existe a la presión de saturación.</p><p class="fb" data-o="c">Requeriría estar justo en la curva de saturación con x = 1.</p><p class="fb" data-o="d">Correcta: la presión es menor que la de saturación a esa temperatura.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="u07-registro" data-block="registro" data-title="Registro de errores">
+  <h2>Registro de errores</h2>
+  <p>Cada pregunta que falles (aquí, en la guía oficial o en un simulacro) va a una tabla en tu cuaderno con estas columnas. Repásala el día antes del módulo 2.</p>
+  <div class="formulas"><table><thead><tr><th>Columna</th><th>Qué anotar</th><th>Ejemplo</th></tr></thead>
+  <tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Tabla de errores</th></tr>
+   <tr><td>Fuente</td><td>Dónde estaba la pregunta</td><td>Guía 2'2026 P38</td></tr>
+   <tr><td>Tema</td><td>Sección de esta unidad</td><td>Máquinas térmicas y Carnot</td></tr>
+   <tr><td>Causa</td><td>Concepto, cálculo, lectura del enunciado o tiempo</td><td>Cálculo: usé grados Celsius en la eficiencia de Carnot</td></tr>
+   <tr><td>Regla</td><td>La frase que te evita repetirlo</td><td>En Carnot y en entropía, siempre kelvin</td></tr></tbody></table></div>
+</section>
+
+<section class="sec" id="u07-formulas" data-block="formulas" data-title="Tarjeta de fórmulas">
+  <h2>Tarjeta de fórmulas</h2>
+  <div class="formulas"><table><thead><tr><th>Fórmula</th><th>Significado</th><th>Válida si</th></tr></thead>
+  <tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Temperatura y calor</th></tr><tr><td>$T[\mathrm{K}] = T[°\mathrm{C}] + 273{,}15$</td><td>escala absoluta</td><td>siempre</td></tr><tr><td>$T[°\mathrm{F}] = 1{,}8T[°\mathrm{C}] + 32$</td><td>Fahrenheit</td><td>siempre</td></tr><tr><td>$Q = mc\Delta T$</td><td>calor sensible</td><td>sin cambio de fase</td></tr><tr><td>$Q = mL$</td><td>calor latente</td><td>cambio de fase a T cte</td></tr></tbody><tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Primera ley</th></tr><tr><td>$\Delta U = Q - W$</td><td>sistema cerrado</td><td>W positivo si el sistema se expande</td></tr><tr><td>$PV = nRT$</td><td>gas ideal</td><td>T en kelvin</td></tr><tr><td>$W = P\Delta V$</td><td>trabajo isobárico</td><td>P constante</td></tr><tr><td>$W = nRT\ln(V_2/V_1)$</td><td>trabajo isotérmico</td><td>gas ideal, reversible</td></tr><tr><td>$\Delta U = nc_v\Delta T$</td><td>energía interna</td><td>gas ideal, cualquier proceso</td></tr></tbody><tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Segunda ley</th></tr><tr><td>$\Delta S = Q/T$</td><td>reservorio o cambio de fase</td><td>T constante</td></tr><tr><td>$\Delta S = mc\ln(T_2/T_1)$</td><td>sólido o líquido</td><td>c constante</td></tr><tr><td>$\Delta S_{univ} \ge 0$</td><td>principio de aumento de entropía</td><td>= 0 solo si es reversible</td></tr><tr><td>$\eta_C = 1 - T_L/T_H$</td><td>Carnot</td><td>kelvin</td></tr><tr><td>$\mathrm{COP}_{R} = T_L/(T_H - T_L)$</td><td>refrigerador de Carnot</td><td>kelvin</td></tr></tbody><tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Tablas de vapor</th></tr><tr><td>$x = (v - v_f)/(v_g - v_f)$</td><td>calidad</td><td>mezcla</td></tr><tr><td>$h = h_f + xh_{fg}$</td><td>entalpía de mezcla</td><td>mezcla</td></tr><tr><td>$P &gt; P_{sat}(T)$</td><td>líquido comprimido</td><td>a la T dada</td></tr><tr><td>$P &lt; P_{sat}(T)$</td><td>vapor sobrecalentado</td><td>a la T dada</td></tr></tbody></table></div>
+</section>
+</section>
