@@ -1,0 +1,2575 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de estudio · Examen Fundamentals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700;800&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: rail-network line diagram on the left + fixed-measure reading column ("Andén"). */
+:root, :root[data-theme="light"] {
+  --paper: #ffffff;
+  --surface: #ffffff;
+  --ink: #121417;
+  --muted: #555b63;
+  --line: #d9dcdf;
+  --accent: #1f4fd1;
+  --accent-soft: #eef2fc;
+  --copper: #9e5416;
+  --copper-soft: #f8efe6;
+  --ok: #17784c;
+  --ok-soft: #e6f4ec;
+  --bad: #b23b2a;
+  --bad-soft: #fbeae7;
+  --band: #121417;
+  --band-ink: #ffffff;
+  --l0: #121417;
+  --lA: #d99a00;
+  --lB: #28803a;
+  --lC: #c2255c;
+  --lD: #6741d9;
+  --lE: #6b7178;
+  --line-c: var(--l0);
+  --line-ink: #ffffff;
+  --font-display: "Atkinson Hyperlegible Next", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Atkinson Hyperlegible Next", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f1113; --surface: #0f1113; --ink: #eceef0; --muted: #a2a8b0; --line: #2c3035;
+    --accent: #8aa8ff; --accent-soft: #18203a; --copper: #e2a26b; --copper-soft: #2a2119;
+    --ok: #5fcf98; --ok-soft: #12271d; --bad: #f08a7a; --bad-soft: #321a17;
+    --band: #000000; --band-ink: #ffffff;
+    --l0: #eceef0; --lA: #f2b81d; --lB: #51cf66; --lC: #f06595; --lD: #9775fa; --lE: #a2a8b0;
+    --line-ink: #0f1113;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f1113; --surface: #0f1113; --ink: #eceef0; --muted: #a2a8b0; --line: #2c3035;
+  --accent: #8aa8ff; --accent-soft: #18203a; --copper: #e2a26b; --copper-soft: #2a2119;
+  --ok: #5fcf98; --ok-soft: #12271d; --bad: #f08a7a; --bad-soft: #321a17;
+  --band: #000000; --band-ink: #ffffff;
+  --l0: #eceef0; --lA: #f2b81d; --lB: #51cf66; --lC: #f06595; --lD: #9775fa; --lE: #a2a8b0;
+  --line-ink: #0f1113;
+  color-scheme: dark;
+}
+
+/* Line colour per block: lives only in the frame (TOC line diagram, unit opener badge/rule, problem tag). */
+[data-unit="r01"], #r01 { --line-c: var(--l0); }
+[data-unit="u01"], [data-unit="u02"], [data-unit="u03"], [data-unit="u04"],
+#u01, #u02, #u03, #u04 { --line-c: var(--lA); --line-ink: #121417; }
+[data-unit="u05"], [data-unit="u06"],
+#u05, #u06 { --line-c: var(--lB); }
+[data-unit="u07"], [data-unit="u08"],
+#u07, #u08 { --line-c: var(--lC); }
+[data-unit="u09"], [data-unit="u10"], [data-unit="u11"],
+#u09, #u10, #u11 { --line-c: var(--lD); }
+[data-unit="s01"], [data-unit="s02"], [data-unit="s03"], [data-unit="s04"],
+[data-unit="s05"], [data-unit="s06"], [data-unit="s07"], [data-unit="s08"],
+[data-unit="s09"], [data-unit="s10"], [data-unit="s11"], [data-unit="s12"],
+#s01, #s02, #s03, #s04, #s05, #s06, #s07, #s08, #s09, #s10, #s11, #s12 { --line-c: var(--lE); }
+
+* { box-sizing: border-box; }
+/* Fluid scale: 16px up to 1440px wide, growing to 20px at ~2440px, so large monitors get
+   proportionally larger text and columns instead of a fixed notebook-sized page. */
+/* --measure caps only free-standing prose; components (callouts, derivations, problems) use the full width. */
+:root { --gutter: clamp(16px, 5vw, 64px); --measure: 80ch; --toc-w: 17.5rem; }
+html { font-size: clamp(100%, calc(100% + (100vw - 1440px) * 0.004), 125%); }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+html:has(.simulacro) { scroll-padding-top: 100px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .bar-fill, .toc { transition: none !important; } }
+
+/* Browser surfaces carry the palette too */
+::selection { background: color-mix(in srgb, var(--accent) 24%, transparent); }
+html { scrollbar-color: color-mix(in srgb, var(--muted) 50%, transparent) transparent; }
+input, textarea { caret-color: var(--accent); }
+::placeholder { color: var(--muted); opacity: 1; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.62;
+}
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 0; }
+
+.layout { display: grid; grid-template-columns: var(--toc-w) minmax(0, 1fr); min-height: 100vh; }
+
+/* ---------- Index as a vertical line diagram ---------- */
+.toc {
+  position: sticky; top: 0; height: 100vh; overflow-y: auto; scrollbar-width: thin;
+  border-right: 2px solid var(--ink); background: var(--surface);
+  padding: 0 0 32px;
+}
+.toc-head {
+  position: sticky; top: 0; z-index: 2;
+  background: var(--band); color: var(--band-ink);
+  padding: 18px 20px 16px; margin: 0 0 6px; border: 0;
+}
+.toc-course { font-family: var(--font-display); font-weight: 800; font-size: 1.125rem; letter-spacing: 0; }
+.toc-progress {
+  font-family: var(--font-mono); font-size: 0.8125rem;
+  color: color-mix(in srgb, var(--band-ink) 74%, transparent);
+  margin-top: 6px; font-variant-numeric: tabular-nums;
+}
+.bar { height: 4px; background: color-mix(in srgb, var(--band-ink) 25%, transparent); border-radius: 0; margin-top: 6px; overflow: hidden; }
+.bar-fill { height: 100%; width: 0; background: var(--band-ink); transition: width .3s; }
+
+.toc nav { display: flex; flex-direction: column; gap: 0; padding: 0 12px 0 16px; }
+.toc-block {
+  font-family: var(--font-display); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: .02em; text-transform: none; color: var(--ink);
+  padding: 18px 0 6px; border-bottom: 2px solid var(--ink); margin-bottom: 4px;
+}
+.toc-unit { position: relative; padding-left: 26px; }
+.toc-unit::before {
+  content: ""; position: absolute; left: 8px; top: 0; bottom: 0; width: 4px; background: var(--line-c);
+}
+.toc-unit::after {
+  content: ""; position: absolute; left: 3px; top: 13px; width: 10px; height: 10px;
+  border-radius: 50%; background: var(--surface); border: 2px solid var(--line-c);
+}
+.toc-unit.open::after, .toc-unit:has(a.active)::after {
+  width: 16px; height: 16px; left: 0; top: 10px; border-width: 4px;
+}
+.toc-unit:has(a.done)::after { background: var(--line-c); }
+
+.toc a {
+  display: flex; gap: 10px; align-items: baseline; padding: 7px 6px; border-radius: 0;
+  color: var(--ink); text-decoration: none; font-size: 0.9062rem; line-height: 1.35;
+}
+.toc a:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+.toc a.active {
+  background: transparent; color: var(--ink); font-weight: 700;
+  background-image: linear-gradient(var(--line-c), var(--line-c));
+  background-size: 100% 2px; background-position: bottom; background-repeat: no-repeat;
+}
+.toc a .n { font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink); font-weight: 600; min-width: 18px; }
+
+/* ---------- Reading column ---------- */
+/* main and the mounted unit fill the whole grid column at any viewport width. */
+main { padding: 40px var(--gutter) 80px; width: 100%; min-width: 0; }
+h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 4.5vw, 2.75rem); line-height: 1.08; letter-spacing: -0.015em; margin: 8px 0 14px; text-wrap: balance; }
+.lead { font-size: 1.1875rem; color: var(--muted); max-width: var(--measure); margin: 0 0 22px; }
+
+.sec { padding: 28px 0 8px; border-bottom: 1px solid var(--line); max-width: none; }
+.sec:last-of-type { border-bottom: 0; }
+.sec-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; border-top: 2px solid var(--ink); padding-top: 10px; margin-top: 8px; }
+.sec h2 { font-family: var(--font-display); font-weight: 800; font-size: 1.625rem; line-height: 1.15; letter-spacing: -0.01em; margin: 2px 0 12px; text-wrap: balance; }
+.sec h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; margin: 26px 0 8px; text-wrap: balance; }
+.sec > p, .sec > ul, .sec > ol:not(.reveal) { max-width: var(--measure); }
+.small { font-size: 0.9375rem; color: var(--muted); }
+
+.master {
+  display: inline-flex; align-items: center; gap: 7px;
+  font: 600 0.8125rem var(--font-body); padding: 6px 12px; border-radius: 0; cursor: pointer;
+  border: 1px solid var(--ink); background: var(--surface); color: var(--ink); white-space: nowrap;
+}
+.master::before { content: ""; width: .8em; height: .8em; border-radius: 50%; border: 1.5px solid currentColor; box-sizing: border-box; }
+.master[aria-pressed="true"] { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.master[aria-pressed="true"]::before {
+  border: 0; border-radius: 0; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.4l2.2 2.2 4.8-5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.4l2.2 2.2 4.8-5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat;
+}
+
+.key { background: var(--accent-soft); border: 0; border-left: 0; padding: 12px 16px; border-radius: 0; margin: 4px 0 18px; }
+.key b { color: var(--accent); }
+.key > b:first-child { display: block; font-family: var(--font-display); font-weight: 700; margin-bottom: 2px; }
+
+.eqgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; margin: 12px 0; }
+.eq {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 0; padding: 8px 14px;
+  overflow-x: auto; overflow-y: hidden; margin: 10px 0;
+}
+.eqgrid .eq { margin: 0; }
+.eq.key { border: 1px solid color-mix(in srgb, var(--copper) 55%, transparent); background: var(--copper-soft); max-width: none; }
+.lbl { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.eq.key .lbl { color: var(--copper); }
+mjx-container[display="true"] { margin: 6px 0 !important; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+mjx-container { color: inherit; }
+/* Punctuation readability (spans added by js/00-guide.js after typesetting). */
+.pn-math { margin-left: 0.14em; font-weight: 800; }
+.pn-gap { margin-right: 0.22em; }
+
+.facts { padding-left: 20px; }
+.facts li { margin: 6px 0; }
+.steps { padding-left: 22px; }
+.steps li { margin: 6px 0; padding-left: 4px; }
+
+.tbl-scroll { max-width: 100%; overflow-x: auto; }
+.tbl-wrap { overflow-x: auto; margin: 12px 0; border: 1px solid var(--line); border-radius: 0; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+thead th { font-family: var(--font-display); font-size: 0.8125rem; font-weight: 700; color: var(--ink); background: color-mix(in srgb, var(--ink) 4%, transparent); border-bottom: 2px solid var(--ink); }
+table.duo tbody th { font-family: var(--font-display); font-size: 0.875rem; color: var(--copper); white-space: nowrap; }
+
+.trap { background: var(--bad-soft); border: 1px solid color-mix(in srgb, var(--bad) 30%, transparent); padding: 12px 16px; border-radius: 0; margin: 18px 0; font-size: 1rem; }
+.trap > b:first-child { display: block; color: var(--bad); margin-bottom: 2px; }
+
+/* ---------- Quiz: vertical options with letter badges ---------- */
+/* Quiz: each option is a row; its feedback sits right under it, marked with a 1px rule in the verdict colour.
+   Options and feedback are interleaved by placing .opts children directly on the .q grid. */
+.q { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); column-gap: 12px; border: 0; border-top: 2px solid var(--ink); border-radius: 0; background: transparent; padding: 14px 0; margin: 12px 0; }
+.q > * { grid-column: 1 / -1; min-width: 0; }
+.qt { margin: 0 0 8px; font-weight: 700; }
+.opts { display: contents; }
+/* Block button (not grid/flex) so text and inline math wrap as one paragraph; the letter badge is positioned. */
+.opts button {
+  grid-column: 1 / -1; display: block; position: relative;
+  font: 0.9375rem var(--font-body); text-align: left; padding: 11px 0 11px calc(2.25rem + 12px); min-height: 46px; border-radius: 0; cursor: pointer;
+  border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink);
+}
+.opts button::before {
+  content: attr(data-o); text-transform: uppercase;
+  position: absolute; left: 0; top: 9px; width: 28px; height: 28px; display: grid; place-items: center;
+  background: var(--ink); color: var(--surface); font: 600 0.875rem var(--font-mono);
+}
+.opts button:hover:not([disabled]) { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+.opts button[disabled] { cursor: default; }
+.opts button.right::before { background: var(--ok); }
+.opts button.wrong::before { background: var(--bad); }
+.q.answered .opts button:not(.right):not(.wrong) { color: var(--muted); }
+.q .opts button[data-o="a"] { grid-row: 2; } .q .fb[data-o="a"] { grid-row: 3; }
+.q .opts button[data-o="b"] { grid-row: 4; } .q .fb[data-o="b"] { grid-row: 5; }
+.q .opts button[data-o="c"] { grid-row: 6; } .q .fb[data-o="c"] { grid-row: 7; }
+.q .opts button[data-o="d"] { grid-row: 8; } .q .fb[data-o="d"] { grid-row: 9; }
+.q .q-retry { grid-column: 2; grid-row: 10; justify-self: start; }
+
+/* ---------- Mobile: top bar + off-canvas index ---------- */
+.topbar, .toc-scrim { display: none; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .topbar {
+    display: flex; position: sticky; top: 0; z-index: 20; height: 52px; align-items: center; gap: 10px; padding: 0 12px;
+    background: var(--band); color: var(--band-ink); border-bottom: 2px solid var(--ink);
+  }
+  .toc {
+    position: fixed; top: 0; left: 0; bottom: 0; z-index: 40; width: min(86vw, 340px); height: 100dvh;
+    transform: translateX(-100%); visibility: hidden;
+    transition: transform .28s cubic-bezier(.16, 1, .3, 1), visibility 0s linear .28s;
+  }
+  body.toc-open .toc { transform: none; visibility: visible; transition: transform .28s cubic-bezier(.16, 1, .3, 1); box-shadow: none; }
+  .toc-scrim { display: block; position: fixed; inset: 0; z-index: 30; background: rgba(8, 14, 22, .45); }
+  .toc-scrim[hidden] { display: none; }
+  body.toc-open { overflow: hidden; }
+  .toc a { min-height: 44px; align-items: center; }
+  main { padding-top: 20px; }
+  html { scroll-padding-top: 64px; }
+  html:has(.simulacro) { scroll-padding-top: 232px; }
+  .master, .ctrl button, .b-try, .opts button, .seg button, .eb-btns button, .unit-pager a,
+  .score-box label { min-height: 44px; }
+}
+
+/* ---------- Figures (semantic palette kept intact) ---------- */
+.fig { margin: 14px 0; background: var(--surface); border: 1px solid var(--line); border-radius: 0; padding: 12px; }
+.fig > svg { display: block; width: 100%; height: auto; max-height: 340px; margin: 0 auto; overflow: visible; }
+.fig figcaption { font-size: 0.875rem; color: var(--muted); margin: 6px auto 0; text-align: center; max-width: var(--measure); }
+.fig .w { stroke: var(--ink); stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fig .wk { stroke: var(--ink); stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fig .m { stroke: var(--muted); stroke-width: 1.2; fill: none; }
+.fig .md { stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 4 4; fill: none; }
+.fig .a { stroke: var(--accent); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fig .ad { stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 5 4; fill: none; }
+.fig .c { stroke: var(--copper); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fig .cd { stroke: var(--copper); stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; }
+.fig .fld { stroke: var(--muted); stroke-width: 1.3; opacity: .38; }
+.fig .fldl { stroke: var(--muted); stroke-width: 1.4; opacity: .6; fill: none; }
+.fig .af { fill: var(--accent); } .fig .cf { fill: var(--copper); } .fig .wf, .fig .inkf, .fig .wkf { fill: var(--ink); }
+.fig .mf, .fig .mdf { fill: var(--muted); } .fig .fldlf { fill: var(--muted); opacity: .6; }
+.fig .adf { fill: var(--accent); } .fig .cdf { fill: var(--copper); }
+.fig .soft { fill: var(--accent-soft); } .fig .csoft { fill: var(--copper-soft); } .fig .paperf { fill: var(--surface); }
+.fig .nostroke { stroke: none; } .fig .nofill { fill: none; }
+.fig .s, .fig .sa, .fig .sc { font: italic 17px "Times New Roman", "STIX Two Text", serif; fill: var(--ink); }
+.fig .sa { fill: var(--accent); } .fig .sc { fill: var(--copper); }
+.fig .t { font: 12.5px var(--font-body); fill: var(--muted); }
+.fig .tb { font: 600 14px var(--font-body); fill: var(--ink); }
+.fig .tc { font: 600 13px var(--font-body); fill: var(--copper); }
+.fig .ta { font: 600 13px var(--font-body); fill: var(--accent); }
+.fig .tw { font: 700 13px var(--font-body); fill: var(--surface); }
+.fig .sb { font-size: 72%; }
+/* Drawn glyphs: vector over-arrows and field symbols (see svg_primitives.label) */
+.fig .gl-ink, .fig .gl-acc, .fig .gl-cop, .fig .gl-mut, .fig .gl-srf { fill: none; stroke-width: 1.2; stroke-linecap: round; }
+.fig .gl-ink { stroke: var(--ink); } .fig .gl-acc { stroke: var(--accent); } .fig .gl-cop { stroke: var(--copper); }
+.fig .gl-mut { stroke: var(--muted); } .fig .gl-srf { stroke: var(--surface); }
+.fig .glf-ink { fill: var(--ink); } .fig .glf-acc { fill: var(--accent); } .fig .glf-cop { fill: var(--copper); }
+.fig .glf-mut { fill: var(--muted); } .fig .glf-srf { fill: var(--surface); }
+
+/* ---------- Pedagogy & Problems (ticket with numbered platform head) ---------- */
+.goals { border: 1px dashed var(--line); border-radius: 0; padding: 12px 16px; margin: 4px 0 12px; background: var(--surface); }
+.goals-t { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.goals ul { margin: 6px 0 2px; padding-left: 20px; } .goals li { margin: 3px 0; font-size: 1rem; }
+.note { font-size: 0.875rem; color: var(--muted); margin: 4px 0 2px; }
+
+.prob { border: 2px solid var(--ink); border-radius: 0; background: var(--surface); margin: 24px 0; }
+.prob-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; padding: 10px 16px; background: var(--band); color: var(--band-ink); border: 0; }
+.tag { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--line-ink); background: var(--line-c); padding: 2px 8px; border-radius: 0; }
+.ptitle { font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; color: var(--band-ink); }
+.src { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 400; color: var(--muted); margin-left: 6px; }
+.prob-head .src { color: color-mix(in srgb, var(--band-ink) 72%, transparent); margin-left: auto; }
+.prob > .stmt, .prob-grid, .prob .predict, .prob .reveal, .prob .ctrl { margin-left: 18px; margin-right: 18px; }
+.prob-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 14px; }
+.prob-grid .fig { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 0; position: sticky; top: 12px; }
+.prob > .stmt { margin-top: 14px; }
+.stmt p { margin: 0 0 10px; }
+.given { display: grid; gap: 6px; font-size: 0.9688rem; }
+.given > div { background: transparent; border-radius: 0; border-top: 1px solid var(--line); padding: 7px 0; }
+.gl { display: block; font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.predict { margin-top: 14px; margin-bottom: 4px; padding: 12px 0 0; border: 0; border-top: 2px solid var(--ink); font-size: 1rem; background: transparent; }
+.predict b { color: #121417; background: #ffd43b; padding: 0 4px; }
+/* Inside a problem, "Antes de calcular" is a departure-board band: a pause before any step. */
+.prob .predict { margin: 14px 0 0; padding: 12px 18px; border: 0; background: var(--band); color: var(--band-ink); overflow-x: auto; }
+.prob .predict b { display: inline-block; margin-right: 10px; padding: 2px 8px; font: 600 0.8125rem var(--font-mono); }
+
+/* Steps as timetable rows: big line-coloured number | step title, "Qué hago", then "Por qué" below. */
+.reveal { list-style: none; padding: 0; margin-top: 0; margin-bottom: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; counter-reset: row; }
+.prob .reveal { margin-left: 0; margin-right: 0; }
+.reveal li { border-top: 1px solid var(--line); padding: 10px 18px; max-width: none; min-width: 0; overflow-x: auto; display: block; }
+.reveal li:has(.rl) {
+  display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); column-gap: 18px; row-gap: 4px;
+  padding: 14px 18px; counter-increment: row;
+}
+.reveal li:has(.rl):nth-of-type(odd) { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+.reveal li:has(.rl)::before { content: counter(row, decimal-leading-zero); grid-column: 1; grid-row: 1 / span 6; font: 700 1.375rem/1.1 var(--font-mono); color: var(--line-c, var(--ink)); }
+.reveal li:has(.rl) > * { grid-column: 2; min-width: 0; }
+.js .reveal li { display: none; }
+.js .reveal li.shown { display: block; animation: rise .25s ease; }
+.js .reveal li.shown:has(.rl) { display: grid; }
+@keyframes rise { from { opacity: .3; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .js .reveal li.shown { animation: none; } }
+.rl { display: block; color: var(--ink); font: 700 0.9375rem var(--font-display); margin-bottom: 2px; }
+.reveal li > .do { margin: 0; }
+.reveal li > .do + p { margin: 6px 0 0; color: var(--muted); font-size: 0.9375rem; }
+.reveal li > .do > b:first-child, .reveal li > .do + p > b:first-child { display: block; margin-bottom: 2px; color: var(--muted); font: 600 0.75rem var(--font-mono); letter-spacing: .04em; text-transform: uppercase; }
+.reveal li.final { border-radius: 0; border: 2px solid var(--ok); background: transparent; padding: 10px 14px; margin: 12px 18px; }
+.reveal li.final .rl { color: var(--ok); }
+.reveal li.check .rl { color: var(--muted); }
+.reveal .fig { margin: 10px 0 2px; }
+
+.ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 14px 0 16px; }
+.ctrl button, .b-try {
+  font: 600 0.875rem var(--font-body); padding: 7px 14px; border-radius: 0; cursor: pointer;
+  border: 1px solid var(--ink); background: var(--surface); color: var(--ink);
+}
+.ctrl button.primary { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.ctrl button:hover, .b-try:hover { border-color: var(--accent); }
+.ctrl .count { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); margin-left: auto; }
+
+.try { border: 1px solid var(--ok); border-radius: 0; background: var(--surface); padding: 10px 16px 12px; margin: 14px 0; }
+.try-head { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: .05em; color: var(--ok); }
+.try p { margin: 6px 0 10px; }
+.try .src { margin-left: 6px; }
+.try-ans { margin-top: 10px; padding: 9px 12px; border-radius: 0; background: var(--ok-soft); }
+.js .try-ans { display: none; }
+.js .try.open .try-ans { display: block; }
+
+@media (max-width: 760px) {
+  .prob-grid { grid-template-columns: 1fr; }
+  .prob-grid .fig { position: static; }
+  .prob-head .src { margin-left: 0; }
+}
+@media (max-width: 640px) {
+  .reveal li:has(.rl) { grid-template-columns: 2.25rem minmax(0, 1fr); column-gap: 10px; padding: 12px 14px; }
+  .reveal li:has(.rl)::before { font-size: 1.0625rem; }
+}
+
+.why { margin-top: 10px; padding: 10px 14px; border-radius: 0; background: var(--surface); border: 1px dashed var(--line); font-size: 0.9688rem; }
+.why b:first-child { color: var(--copper); }
+.do { margin: 2px 0 8px; }
+.reveal li .tbl-wrap { margin: 8px 0; }
+.eq .note { font-size: 0.9375rem; color: var(--muted); margin-top: 6px; max-width: var(--measure); }
+.mini { border: 1px solid var(--ok); background: var(--ok-soft); border-radius: 0; padding: 12px 16px; margin: 16px 0; }
+.mini-h { font: 600 0.75rem var(--font-mono); text-transform: uppercase; letter-spacing: .04em; color: var(--ok); margin-bottom: 6px; }
+.mini ol { margin: 0; padding-left: 20px; } .mini p { margin: 0; }
+
+.eb-lbl { display: block; font: 600 0.75rem var(--font-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.eb-btns { display: flex; gap: 8px; }
+.eb-btns button { font: 600 0.875rem var(--font-body); padding: 7px 16px; border-radius: 0; border: 1px solid var(--ink); background: var(--surface); color: var(--ink); cursor: pointer; }
+.eb-btns button.primary { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.eb-score { text-align: right; }
+.score-box { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 18px 18px; padding: 10px 14px; border-radius: 0; border: 1px dashed var(--line); font-size: 0.9375rem; }
+.score-box label { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; }
+.score-box input { accent-color: var(--ok); }
+.sb-sub { margin-left: auto; font: 700 0.875rem var(--font-mono); }
+
+/* Exam guide components layered on top of main.css ("Andén" direction). */
+
+.layout.no-toc { grid-template-columns: minmax(0, 1fr); }
+/* Exam mode: while a mounted mock exam's timer runs (.sim-bar.running), the index steps aside.
+   Inactive units are detached from the DOM, so leaving the exam brings the index back. */
+@media (min-width: 901px) {
+  .layout:has(.sim-bar.running) { grid-template-columns: minmax(0, 1fr); }
+  .layout:has(.sim-bar.running) > .toc { display: none; }
+}
+
+/* Section title line: h2 + "dominado" toggle */
+.sec-head h2 { flex: 1 1 18rem; }
+.sec-head .master { margin-top: 6px; }
+
+/* Unit header: departure-board band */
+.unit { border-top: 0; margin-top: 0; padding-top: 0; }
+.unit + .unit { border-top: 2px solid var(--ink); margin-top: 48px; padding-top: 40px; }
+#unit-host > .unit:first-child { margin-top: 0; }
+#unit-host > .unit:first-child::before { display: none; }
+
+.unit-head {
+  display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap;
+  background: var(--band); color: var(--band-ink);
+  margin: -40px calc(-1 * var(--gutter)) 0;
+  padding: 28px var(--gutter) 22px;
+  border-bottom: 8px solid var(--line-c);
+}
+.unit-num {
+  background: var(--line-c); color: var(--line-ink);
+  font: 800 1.25rem var(--font-display); padding: 6px 12px; border-radius: 0;
+  border: 1px solid transparent;
+}
+#r01 .unit-num { border-color: color-mix(in srgb, var(--band-ink) 40%, transparent); }
+.unit-head h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.75rem, 4vw, 2.375rem); line-height: 1.1; letter-spacing: -0.01em; margin: 0; color: var(--band-ink); }
+.unit-weight { font: 600 0.8125rem var(--font-mono); color: color-mix(in srgb, var(--band-ink) 75%, transparent); }
+
+/* Open / close every derivation of the unit (choice remembered) */
+.deriv-all {
+  font: 600 0.875rem var(--font-body); padding: 6px 12px; border-radius: 0;
+  border: 1px solid var(--ink); background: var(--surface); color: var(--ink); cursor: pointer;
+}
+.deriv-all:hover { border-color: var(--accent); }
+.deriv-all[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+
+/* Exam map: what the exam asks in this unit */
+.exam-map { border: 1px solid var(--copper); background: var(--copper-soft); border-radius: 0; padding: 12px 16px; margin: 14px 0; }
+.exam-map h3 { margin: 0 0 6px; font: 700 0.8125rem var(--font-mono); text-transform: uppercase; letter-spacing: .04em; color: var(--copper); }
+.exam-map ul { margin: 0; padding-left: 18px; }
+
+/* Embedded prerequisites */
+.prereq { border: 1px dashed var(--muted); border-radius: 0; padding: 10px 16px; margin: 16px 0; background: var(--surface); }
+.prereq > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+.prereq > summary::before { content: "Repaso exprés · "; font: 600 0.75rem var(--font-mono); color: var(--muted); }
+
+/* Derivations: full steps, collapsible for review mode */
+.deriv { border-left: 1px solid var(--line); padding: 4px 0 4px 14px; margin: 14px 0; }
+.deriv > summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+
+/* Formula card: timetable rows */
+/* Formula card: one block per family (tbody.fam), a black head band with the unit's line colour,
+   then formula cards in a 2-column grid: formula, "Válida si" right under it, meaning muted. */
+.formulas table { display: block; width: 100%; border: 0; }
+.formulas thead { display: none; }
+.formulas tbody.fam { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 18px; border-top: 2px solid var(--ink); border-left: 1px solid var(--line); }
+.formulas tr.fam-head { grid-column: 1 / -1; display: block; background: var(--band); }
+.formulas tr.fam-head th { display: block; padding: 8px 12px; text-align: left; color: var(--band-ink); font: 700 0.9375rem var(--font-display); border: 0; background: transparent; }
+.formulas tr.fam-head th::after { content: ""; display: block; height: 4px; margin: 8px -12px -8px; background: var(--line-c, var(--ink)); }
+.formulas tr:not(.fam-head) { display: flex; flex-direction: column; gap: 6px; padding: 14px 14px 16px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-width: 0; }
+.formulas td { display: block; padding: 0; border: 0; background: none; min-width: 0; overflow: visible; }
+/* Cells grow with their content; only a formula wider than its card scrolls sideways, on its own. */
+.formulas td mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 4px 0; vertical-align: middle; }
+.formulas td:nth-child(1) { font-size: 1.1em; }
+.formulas td:nth-child(3) { order: 2; font-size: 0.875rem; font-weight: 600; }
+.formulas td:nth-child(3)::before { content: "Válida si: "; font-weight: 400; color: var(--muted); }
+.formulas td:nth-child(2) { order: 3; font-size: 0.875rem; color: var(--muted); }
+@media (max-width: 760px) { .formulas tbody.fam { grid-template-columns: minmax(0, 1fr); } }
+
+/* Problem difficulty */
+.diff { font: 600 0.75rem var(--font-mono); color: color-mix(in srgb, var(--band-ink) 72%, transparent); margin-left: 6px; }
+
+/* Quiz feedback per option */
+.quiz { margin: 18px 0; }
+.q .fb { display: none; grid-column: 2; font-size: 0.9375rem; margin: 0 0 10px; padding: 0 0 0 12px; border-radius: 0; background: none; border: 0; border-left: 1px solid var(--line); }
+.q .fb.fb-pick { border-left-color: var(--bad); }
+.q .fb.fb-correct { border-left-color: var(--ok); }
+.fb-tag { display: block; font: 600 0.75rem var(--font-mono); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; }
+.fb-pick .fb-tag { color: var(--bad); }
+.fb-correct .fb-tag { color: var(--ok); }
+.q-retry { font: 600 0.875rem var(--font-body); background: none; border: 0; padding: 6px 0; margin-top: 6px; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.q .fb.shown { display: block; }
+.quiz-bar { display: flex; gap: 12px; align-items: center; margin: 0 0 10px; font: 600 0.8125rem var(--font-mono); }
+.quiz-bar button { font: 600 0.875rem var(--font-body); padding: 6px 12px; border-radius: 0; border: 1px solid var(--ink); background: var(--surface); color: var(--ink); cursor: pointer; }
+.quiz-bar button:hover { border-color: var(--accent); }
+
+/* TOC additions */
+.toc a.sub { padding: 4px 6px; font-size: 0.875rem; color: var(--muted); }
+.toc-unit:not(.open) > a.sub { display: none; }
+.toc-search { margin-top: 12px; padding: 0; }
+.toc-search input {
+  width: 100%; box-sizing: border-box; padding: 7px 10px; font: 0.875rem var(--font-body); color: var(--ink);
+  background: var(--surface); border: 1px solid var(--ink); border-radius: 0;
+}
+.toc-search input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.toc-empty { margin: 8px 2px 0; font-size: 0.8125rem; color: var(--band-ink); }
+.toc.searching .toc-unit > a.sub { display: none; }
+.toc.searching .toc-unit > a.sub.match { display: flex; }
+.toc [hidden] { display: none !important; }
+.toc .up { margin-left: auto; font: 600 0.75rem var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.toc .pending { display: flex; gap: 8px; padding: 6px 10px; font-size: 0.875rem; color: var(--muted); opacity: .6; }
+.toc .pending .n { font-family: var(--font-mono); font-size: 0.75rem; min-width: 18px; }
+
+/* Previous / next unit (appended by js/00-guide.js) */
+.unit-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 48px 0 24px; padding-top: 18px; border-top: 2px solid var(--ink); }
+.unit-pager a {
+  display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; border: 1px solid var(--ink); border-radius: 0;
+  background: var(--surface); color: var(--ink); text-decoration: none;
+}
+.unit-pager a:hover { border-color: var(--accent); }
+.unit-pager .pager-next { text-align: right; grid-column: 2; }
+.unit-pager .pager-dir { font: 600 0.75rem var(--font-mono); color: var(--muted); }
+.unit-pager .pager-title { font-weight: 600; }
+#unit-host:focus { outline: none; }
+
+/* Mobile top bar (built by scripts/build.py, wired in js/00-guide.js) */
+.toc-toggle {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border-radius: 0;
+  font: 600 0.9375rem var(--font-body); color: var(--band-ink); background: transparent;
+  border: 1px solid color-mix(in srgb, var(--band-ink) 45%, transparent); cursor: pointer;
+}
+.toc-toggle:hover { border-color: var(--band-ink); }
+.topbar-unit { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font: 700 0.9375rem var(--font-display); color: var(--band-ink); }
+.topbar-prog { font: 600 0.75rem var(--font-mono); color: color-mix(in srgb, var(--band-ink) 75%, transparent); font-variant-numeric: tabular-nums; }
+
+/* Destructive actions ask once more (js/06-simulacro.js) */
+.eb-btns button.confirming { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+
+.fig-missing { border: 2px dashed var(--bad); color: var(--bad); padding: 18px; text-align: center; border-radius: 0; font: 600 0.8125rem var(--font-mono); }
+
+/* Mock exams (js/06-simulacro.js) */
+.simulacro { margin: 8px 0; }
+.simulacro .sec, .simulacro [id] { scroll-margin-top: 100px; }
+/* Compact one-line strip: calm during a 150-minute exam, and as short as possible so it covers less. */
+.sim-bar {
+  position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px;
+  min-height: 48px; padding: 6px 16px; margin: 12px 0 18px;
+  background: var(--surface); color: var(--ink); border: 0; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); border-radius: 0;
+}
+.sim-bar > div:first-child { display: flex; align-items: baseline; gap: 8px; }
+.sim-bar .eb-lbl { font: 600 0.75rem var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.sim-bar .eb-btns { display: flex; gap: 6px; }
+.sim-bar .eb-btns button { min-height: 36px; padding: 4px 12px; border: 1px solid var(--ink); background: var(--surface); color: var(--ink); }
+.sim-bar .eb-btns button.primary { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.sim-bar .eb-btns button.confirming { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.sim-bar .eb-score { margin-left: auto; display: flex; align-items: baseline; gap: 8px; }
+.sim-time { display: inline; font: 600 1.25rem var(--font-mono); font-variant-numeric: tabular-nums; color: var(--ink); }
+.sim-time.low { color: var(--bad); }
+.sim-pts { font: 600 1.0625rem var(--font-mono); font-variant-numeric: tabular-nums; color: var(--ink); }
+.sim-nota { font: 600 0.8125rem var(--font-mono); color: var(--muted); margin: 0; }
+.sim-nota.ok { color: var(--ok); }
+.simulacro .score-box { display: block; margin: 12px 0 20px; padding: 12px 16px; border: 1px dashed var(--ink); border-radius: 0; background: var(--paper); overflow-x: auto; }
+.simulacro .score-box .sb-head { display: flex; justify-content: space-between; font: 700 0.8125rem var(--font-mono); color: var(--ink); margin-bottom: 6px; }
+.simulacro .score-box label { display: block; font-size: 0.9375rem; padding: 4px 0 4px 1.6rem; cursor: pointer; }
+.score-box input.pts { accent-color: var(--ok); margin-left: -1.6rem; margin-right: 0.5rem; vertical-align: middle; }
+
+/* Required exam grade calculator (js/08-nota-necesaria.js) */
+.nota-calc { margin: 10px 0 18px; padding: 14px 16px; border: 1px solid var(--ink); border-radius: 0; background: var(--surface); }
+.nc-inputs { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 8px 0; }
+.nc-inputs label { display: flex; flex-direction: column; gap: 4px; font: 600 0.8125rem var(--font-mono); color: var(--muted); }
+.nc-inputs input { width: 110px; font: 600 1rem var(--font-mono); padding: 6px 8px; border: 1px solid var(--ink); border-radius: 0; background: var(--surface); color: var(--ink); }
+.nc-out { font-size: 1.0625rem; font-weight: 600; margin: 8px 0 4px; }
+.nc-out.ok { color: var(--ok); } .nc-out.bad { color: var(--bad); }
+.nc-note { font-size: 0.8438rem; color: var(--muted); margin: 4px 0 0; }
+
+@media print {
+  .toc, .master, .ctrl, .quiz-bar, .sim-bar, .score-box { display: none !important; }
+  .layout { display: block; }
+  .reveal > li, .try-ans, .q .fb { display: block !important; }
+  details { display: block; }
+}
+
+@media (max-width: 900px) {
+  .unit-head { margin-top: -20px; }
+  .simulacro .sec, .simulacro [id] { scroll-margin-top: 232px; }
+  .sim-bar { top: 52px; gap: 8px 12px; padding: 8px 12px; margin: 8px 0 14px; }
+  .sim-time { font-size: 1.25rem; }
+  .deriv-all, .q-retry, .quiz-bar button, #toc-q { min-height: 44px; }
+}
+
+/* ---------- Ask-an-AI prompt builder (js/09-prompt-ia.js) ---------- */
+.ai-fab {
+  position: fixed; right: 20px; bottom: 20px; z-index: 50; display: flex; align-items: center; gap: 10px;
+  min-height: 48px; padding: 6px 18px 6px 6px; border: 1px solid var(--ink); border-radius: 999px;
+  background: var(--ink); color: var(--surface); font: 600 0.9375rem var(--font-body); cursor: pointer;
+  box-shadow: 0 6px 20px rgba(8, 14, 22, .22);
+}
+.ai-fab-icon {
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+  background: var(--accent); color: #fff; font: 800 0.8125rem var(--font-mono);
+}
+.ai-fab[aria-expanded="true"] { background: var(--surface); color: var(--ink); }
+.ai-fab.has-picks::after {
+  content: attr(data-count); min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px;
+  background: var(--copper); color: #fff; font: 700 0.75rem/22px var(--font-mono); text-align: center;
+}
+.ai-fab:focus-visible, .ai-panel button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.layout:has(.sim-bar.running) ~ .ai-fab, body:has(.sim-bar.running) .ai-fab,
+body:has(.sim-bar.running) .ai-panel { display: none; }
+
+.ai-panel {
+  position: fixed; right: 20px; bottom: 80px; z-index: 50; width: min(400px, calc(100vw - 40px));
+  max-height: calc(100dvh - 110px); overflow: auto; padding: 14px 16px 12px;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--ink);
+  box-shadow: 0 12px 36px rgba(8, 14, 22, .25); font-size: 0.9375rem;
+}
+.ai-panel[hidden] { display: none; }
+.ai-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ai-x, .ai-rm { border: 0; background: transparent; color: var(--muted); font-size: 1.25rem; line-height: 1; cursor: pointer; padding: 4px 8px; }
+.ai-x:hover, .ai-rm:hover { color: var(--bad); }
+.ai-hint, .ai-empty, .ai-status { color: var(--muted); font-size: 0.8125rem; margin: 6px 0 10px; }
+.ai-status:empty { display: none; }
+.ai-status { color: var(--ok); font-weight: 600; }
+.ai-list { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 8px; }
+.ai-item { border: 1px solid var(--line); padding: 6px 8px 8px 10px; border-left: 3px solid var(--accent); }
+.ai-item.is-stuck { border-left-color: var(--copper); background: var(--copper-soft); }
+.ai-item-top { display: flex; align-items: center; gap: 6px; }
+.ai-kind { font: 700 0.75rem var(--font-mono); text-transform: uppercase; letter-spacing: .04em; }
+.ai-auto { font: 600 0.6875rem var(--font-mono); color: var(--muted); border: 1px solid var(--line); padding: 0 4px; }
+.ai-rm { margin-left: auto; }
+.ai-snip { margin: 4px 0; font-size: 0.8125rem; color: var(--muted); white-space: pre-line; overflow-wrap: anywhere; }
+.ai-stuck-l, .ai-check { display: flex; align-items: center; gap: 6px; font-size: 0.8125rem; cursor: pointer; }
+.ai-check { margin: 4px 0 10px; }
+.ai-check[hidden] { display: none; }
+.ai-label { display: block; font-weight: 600; font-size: 0.8125rem; margin-bottom: 4px; }
+.ai-note { width: 100%; box-sizing: border-box; font: inherit; padding: 6px 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); resize: vertical; }
+.ai-preview { margin: 10px 0; }
+.ai-preview summary { cursor: pointer; font-size: 0.8125rem; font-weight: 600; }
+.ai-preview pre { max-height: 220px; overflow: auto; white-space: pre-wrap; font: 0.75rem/1.45 var(--font-mono); background: var(--paper); border: 1px solid var(--line); padding: 8px; margin: 6px 0 0; }
+.ai-acts, .ai-go { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+.ai-acts button, .ai-go button {
+  font: 600 0.8125rem var(--font-body); padding: 7px 12px; min-height: 36px; border: 1px solid var(--ink);
+  background: var(--surface); color: var(--ink); cursor: pointer; border-radius: 0;
+}
+.ai-acts button.primary { background: var(--ink); color: var(--surface); }
+.ai-acts button[hidden] { display: none; }
+.ai-acts button:hover, .ai-go button:hover { border-color: var(--accent); }
+.ai-go-l { font-size: 0.8125rem; color: var(--muted); margin-right: 2px; }
+
+.ai-picking #unit-host { cursor: crosshair; }
+.ai-picking .ai-hover { outline: 2px dashed var(--accent); outline-offset: 3px; }
+.ai-picked { outline: 2px solid var(--accent); outline-offset: 3px; }
+.ai-stuck { outline: 3px solid var(--copper); outline-offset: 3px; background: var(--copper-soft); }
+
+@media (max-width: 600px) {
+  .ai-fab { right: 12px; bottom: 12px; padding-right: 6px; }
+  .ai-fab-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .ai-panel { right: 0; left: 0; bottom: 0; width: auto; max-height: 72dvh; border-width: 1px 0 0; }
+  .ai-acts button, .ai-go button { min-height: 44px; }
+}
+@media print { .ai-fab, .ai-panel { display: none !important; } .ai-picked, .ai-stuck { outline: 0; background: none; } }
+
+/* Fundamentals: alternatives list in worked questions and Handbook pointer */
+.prob > .alts { margin: 10px 18px 0; padding-left: 0; list-style: none; }
+.prob > .alts li { margin: 2px 0; }
+.sec .hb { font-size: 0.9375rem; color: var(--muted); border-left: 3px solid var(--copper); padding-left: 10px; max-width: var(--measure); }
+
+/* Express guide (unit x00): phone-first reading cards + immersive mode. */
+[data-unit="x00"], #x00 { --line-c: var(--copper); --line-ink: #ffffff; }
+
+#x00 .sec > p, #x00 .sec > ul { max-width: 62ch; }
+#x00 h3 { margin: 22px 0 8px; font-size: 1.0625rem; }
+
+/* Intro box with the immersive toggle */
+.xp-hero { border: 2px solid var(--ink); padding: 14px 16px; margin: 6px 0 18px; background: var(--surface); }
+.xp-hero p { margin: 0 0 10px; }
+.xp-imm-btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px;
+  font: 700 1rem var(--font-body); color: var(--band-ink); background: var(--band);
+  border: 0; border-radius: 0; cursor: pointer;
+}
+.xp-imm-btn:focus-visible, .xp-exit:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Section chips */
+.xp-index { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+.xp-index a {
+  display: inline-block; padding: 6px 10px; min-height: 36px; line-height: 24px; font-size: 0.875rem; font-weight: 600;
+  border: 1px solid var(--line); color: var(--ink); text-decoration: none; background: var(--surface);
+}
+.xp-index a:hover { border-color: var(--ink); }
+
+/* Ordered flow: the exam question step by step */
+.xp-flow { list-style: none; counter-reset: xp; margin: 12px 0; padding: 0; }
+.xp-flow > li {
+  counter-increment: xp; position: relative; padding: 12px 14px 12px 52px; margin: 0 0 10px;
+  border: 1px solid var(--line); border-left: 4px solid var(--line-c); background: var(--surface); max-width: none;
+}
+.xp-flow > li::before {
+  content: counter(xp); position: absolute; left: 12px; top: 12px; width: 28px; height: 28px;
+  display: grid; place-items: center; font: 800 0.9375rem var(--font-mono);
+  background: var(--line-c); color: var(--line-ink);
+}
+.xp-flow > li > b:first-child { display: block; margin-bottom: 4px; }
+.xp-flow p { margin: 6px 0; }
+
+/* Formula card: what it is, where it comes from, how it is used */
+.xp-f { border: 1px solid color-mix(in srgb, var(--copper) 55%, transparent); background: var(--copper-soft); padding: 10px 14px; margin: 12px 0; }
+.xp-f-name { font-weight: 800; font-size: 0.9375rem; margin-bottom: 2px; }
+.xp-f dl { margin: 6px 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; }
+.xp-f dt { font-weight: 700; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); padding-top: 2px; }
+.xp-f dd { margin: 0; min-width: 0; overflow-x: auto; }
+@media (max-width: 520px) {
+  .xp-f dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .xp-f dt { margin-top: 6px; }
+}
+
+/* Callouts */
+.xp-rule, .xp-trap, .xp-mem { padding: 10px 14px; margin: 12px 0; overflow-x: auto; }
+.xp-rule { border: 2px solid var(--accent); background: var(--accent-soft); }
+.xp-trap { border-left: 4px solid var(--bad); background: var(--bad-soft); }
+.xp-mem { border-left: 4px solid var(--ok); background: var(--ok-soft); }
+.xp-rule > b:first-child, .xp-trap > b:first-child, .xp-mem > b:first-child { display: block; margin-bottom: 4px; }
+
+/* Checklist */
+.xp-check { list-style: none; padding: 0; margin: 10px 0; }
+.xp-check li { position: relative; padding: 6px 0 6px 30px; border-bottom: 1px solid var(--line); max-width: none; }
+.xp-check li::before { content: ""; position: absolute; left: 2px; top: 9px; width: 16px; height: 16px; border: 2px solid var(--ink); }
+
+/* ---------- Immersive mode ---------- */
+.xp-exit, .xp-progress { display: none; }
+html.xp-immersive .topbar, html.xp-immersive .toc, html.xp-immersive .toc-scrim,
+html.xp-immersive .ai-fab, html.xp-immersive .ai-panel { display: none !important; }
+html.xp-immersive .layout { grid-template-columns: minmax(0, 1fr); }
+html.xp-immersive main { max-width: 46rem; margin: 0 auto; padding: 28px 18px 120px; }
+html.xp-immersive body { font-size: 1.0625rem; }
+html.xp-immersive .xp-hero .xp-imm-btn { display: none; }
+html.xp-immersive .xp-exit {
+  display: inline-flex; align-items: center; position: fixed; right: 10px; top: 10px; z-index: 60;
+  min-height: 40px; padding: 6px 12px; font: 700 0.875rem var(--font-body);
+  background: var(--band); color: var(--band-ink); border: 0; cursor: pointer; opacity: 0.85;
+}
+html.xp-immersive .xp-progress {
+  display: block; position: fixed; left: 0; top: 0; height: 4px; z-index: 61; width: 0;
+  background: var(--copper); transition: width 0.1s linear;
+}
+@media (prefers-reduced-motion: reduce) { html.xp-immersive .xp-progress { transition: none; } }
+@media print { .xp-imm-btn, .xp-exit, .xp-progress { display: none !important; } }
+
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["$", "$"]], displayMath: [["$$", "$$"]], processEscapes: true,
+         macros: { dd: "\\mathrm{d}", ui: ["\\hat{\\mathbf{#1}}", 1] } },
+  svg: { fontCache: "global" },
+  startup: { typeset: false }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+<header class="topbar"><button type="button" class="toc-toggle" aria-controls="toc" aria-expanded="false"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5.5h14M3 10h14M3 14.5h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Índice</span></button><span class="topbar-unit" id="topbar-unit"></span><span class="topbar-prog" id="topbar-prog"></span></header><p class="sr-only" id="sr-status" aria-live="polite"></p>
+<div class="layout">
+<aside class="toc" id="toc" aria-label="Índice">
+<div class="toc-head"><div class="toc-course">Fundamentals · ET1</div>
+<div class="toc-progress"><span id="prog-count">0/0</span> secciones dominadas
+<div class="bar"><div class="bar-fill" id="prog-bar"></div></div></div>
+<div class="toc-search"><input type="search" id="toc-q" placeholder="Buscar sección…" aria-label="Buscar sección en todas las unidades" aria-controls="toc-nav" autocomplete="off">
+<p class="toc-empty" id="toc-empty" hidden>Sin resultados. Se buscan títulos de unidades y secciones; prueba con otra palabra.</p></div></div>
+<nav id="toc-nav" aria-label="Unidades y secciones">
+<div class="toc-block">0 · Antes de estudiar</div>
+<span class="pending"><span class="n">R</span>Mapa del examen, temario y estrategia · pendiente</span>
+<div class="toc-block">M1 · Matemáticas</div>
+<span class="pending"><span class="n">C1-3</span>Cálculo I, II y III · pendiente</span>
+<span class="pending"><span class="n">EDO</span>Ecuaciones Diferenciales · pendiente</span>
+<span class="pending"><span class="n">AL</span>Álgebra Lineal · pendiente</span>
+<span class="pending"><span class="n">PE</span>Probabilidades y Estadística · pendiente</span>
+<div class="toc-block">M2 · Ciencias</div>
+<div class="toc-unit" data-unit="u05">
+<a class="toc-u" href="#u05" data-unit="u05"><span class="n">QUI</span>Química <span class="up" data-unit-progress="u05"></span></a>
+<a class="sub" href="#u05-mapa">Mapa de la unidad</a>
+<a class="sub" href="#u05-t1">Conversión de unidades</a>
+<a class="sub" href="#u05-t2">Estados de la materia y enlaces</a>
+<a class="sub" href="#u05-t3">Equilibrio químico: K y Q</a>
+<a class="sub" href="#u05-t4">Ácidos, bases y pH</a>
+<a class="sub" href="#u05-t5">Redox y celdas electroquímicas</a>
+<a class="sub" href="#u05-ejemplos">Preguntas resueltas</a>
+<a class="sub" href="#u05-errores">Trampas típicas</a>
+<a class="sub" href="#u05-practica">Práctica cronometrada</a>
+<a class="sub" href="#u05-registro">Registro de errores</a>
+<a class="sub" href="#u05-formulas">Tarjeta de fórmulas</a>
+</div>
+<span class="pending"><span class="n">DIN</span>Dinámica · pendiente</span>
+<span class="pending"><span class="n">TER</span>Termodinámica · pendiente</span>
+<span class="pending"><span class="n">EYM</span>Electricidad y Magnetismo · pendiente</span>
+<div class="toc-block">M3 · Ingeniería</div>
+<span class="pending"><span class="n">ECO</span>Economía · pendiente</span>
+<span class="pending"><span class="n">COM</span>Computación · pendiente</span>
+<span class="pending"><span class="n">ETI</span>Ética · pendiente</span>
+<div class="toc-block">E · Simulacros</div>
+<span class="pending"><span class="n">S1</span>Simulacro M1 Matemáticas 1 · pendiente</span>
+<span class="pending"><span class="n">S2</span>Simulacro M1 Matemáticas 2 · pendiente</span>
+<span class="pending"><span class="n">S3</span>Simulacro M2 Ciencias 1 · pendiente</span>
+<span class="pending"><span class="n">S4</span>Simulacro M2 Ciencias 2 · pendiente</span>
+<span class="pending"><span class="n">S5</span>Simulacro M3 Ingeniería 1 · pendiente</span>
+<span class="pending"><span class="n">S6</span>Simulacro M3 Ingeniería 2 · pendiente</span>
+</nav>
+</aside>
+<div class="toc-scrim" hidden></div>
+<main id="top">
+<div id="unit-host" tabindex="-1"></div>
+<template id="tpl-u05" data-unit="u05">
+<!-- Generado por scripts/gen_unit.py desde unidades/src/u05.py. Editar el .py, no este archivo. -->
+<section class="unit" id="u05" data-num="QUI" data-title="Química">
+  <header class="unit-head"><span class="unit-num">QUI</span><h1>Química</h1><span class="unit-weight">12 preguntas de 48 en el módulo 2 · unos 52 minutos</span></header>
+
+<section class="sec" id="u05-mapa" data-block="mapa" data-title="Mapa de la unidad">
+  <h2>Mapa de la unidad</h2>
+  <div class="key"><b>Idea central.</b> Química en el Fundamentals son preguntas cortas: una conversión, leer un diagrama, decidir hacia dónde va un equilibrio, sacar un pH o un potencial. Casi nunca hay más de dos pasos de cálculo, así que lo que más puntos da es tener claras las definiciones y no caer en las alternativas trampa.</div>
+  <div class="goals"><div class="goals-t">Al terminar deberías poder</div><ul><li>Convertir unidades de masa, volumen, presión y concentración sin perder potencias de 10.</li><li>Leer un diagrama de fases o una curva de presión de vapor y decir en qué estado está una sustancia.</li><li>Escribir Kc o Qc, compararlos y predecir hacia dónde se desplaza un equilibrio.</li><li>Calcular el pH de un ácido o base fuerte, de un ácido débil y de un buffer.</li><li>Identificar oxidación y reducción, balancear una semirreacción en medio ácido y calcular E°, ΔG° y K de una celda.</li></ul></div>
+  <div class="exam-map"><h3>Qué pregunta el examen</h3><ul><li>Conversión de unidades (indicador 1.2): densidad por volumen, atm a mmHg, mL a L. Una pregunta casi segura y de 1 minuto.</li><li>Estados de la materia (3.2) y enlaces (3.3): diagrama de fases, presión de vapor contra temperatura, punto de ebullición en altura, tipos de sólido.</li><li>Equilibrio (6.1 a 6.3): expresión de Kc, qué cambia K, comparar Qc con Kc.</li><li>Ácidos y bases (7.1, 7.3, 7.4): electrolito fuerte o débil, qué sustancia sube o baja el pH, pH de ácido débil, dilución.</li><li>Redox y celdas (9.1 a 9.4): balancear en medio ácido, ánodo y cátodo, potencial de celda, electrodo estándar de hidrógeno.</li><li>Para practicar con preguntas oficiales: Guía 1'2027 P28 a P33, Guía 2'2026 P28 a P33 y Guía 2'2025 P28 a P33 (en tu repo privado).</li></ul></div>
+  <details class="prereq"><summary>Constantes que conviene saber de memoria</summary><p>$R = 0{,}08206$ L·atm/(mol·K) $= 8{,}314$ J/(mol·K), $F = 96\,485$ C/mol, 1 atm $= 760$ mmHg $= 101{,}325$ kPa, $K_w = 1{,}0\times10^{-14}$ a 25 °C, $T[\mathrm{K}] = T[°\mathrm{C}] + 273{,}15$. Están en el Handbook (Units and Conversion Factors, p. 1 a 3, y Chemistry, p. 85), pero buscarlas cuesta tiempo.</p></details>
+</section>
+
+<section class="sec" id="u05-t1" data-block="teoria" data-title="Conversión de unidades">
+  <div class="sec-head"><h2>Conversión de unidades</h2><button type="button" class="master" data-sec="u05-t1" data-unit="u05" aria-pressed="false">Marcar como dominado</button></div>
+  <p>La pregunta típica entrega un dato en una unidad y pide otra. El método que no falla es multiplicar por factores que valen 1, escribiendo las unidades para que se cancelen.</p><div class="eq key"><div class="lbl">Densidad, moles y molaridad</div>$$\rho = \frac{m}{V},\qquad n = \frac{m}{M},\qquad C = \frac{n}{V_{\text{disolución}}\,[\mathrm{L}]}$$<div class="note">$\rho$ en g/mL o g/L (1 g/mL = 1000 g/L), $M$ masa molar en g/mol, $C$ en mol/L.</div></div><div class="eq key"><div class="lbl">Dilución</div>$$C_1 V_1 = C_2 V_2$$<div class="note">Los moles de soluto no cambian al agregar solvente. Diluir 10 veces divide la concentración por 10.</div></div><div class="why"><b>Atajo:</b> antes de calcular, decide si el resultado debe ser mayor o menor que el dato. 0,892 atm en mmHg tiene que ser un número cercano a 700, no a 1. Eso descarta dos alternativas sin calcular.</div>
+  <p class="hb"><b>FE Handbook 10.1:</b> Units and Conversion Factors (p. 1 a 3) para prefijos y equivalencias de presión.</p>
+</section>
+<section class="sec" id="u05-t2" data-block="teoria" data-title="Estados de la materia y enlaces">
+  <div class="sec-head"><h2>Estados de la materia y enlaces</h2><button type="button" class="master" data-sec="u05-t2" data-unit="u05" aria-pressed="false">Marcar como dominado</button></div>
+  <p><b>Presión de vapor.</b> Un líquido hierve cuando su presión de vapor iguala a la presión externa. Por eso en altura (menor presión) el agua hierve bajo 100 °C y en una olla a presión hierve sobre 100 °C. El punto de ebullición <i>normal</i> es el de 1 atm.</p>
+<p>Una sustancia con mayor presión de vapor a la misma temperatura es más volátil: tiene fuerzas intermoleculares más débiles y menor punto de ebullición normal.</p>
+<p><b>Diagrama de fases.</b> Ejes presión contra temperatura. Las curvas separan sólido, líquido y gas; sobre una curva coexisten dos fases. El punto triple es donde coexisten tres fases (una sustancia puede tener más de uno si tiene varias fases sólidas, como el carbono con grafito y diamante). Sobre el punto crítico no se distingue líquido de gas. Para leerlo: ubica el punto (T, P) y mira en qué región cae; moverse horizontalmente es cambiar la temperatura a presión constante.</p>
+<p><b>Tipos de sólido.</b></p>
+<ul><li><b>Iónico</b> (NaCl): alto punto de fusión, no conduce sólido, sí fundido o disuelto.</li>
+<li><b>Covalente reticular</b> (diamante, SiO₂): muy duro, punto de fusión muy alto, no conduce (el grafito es la excepción).</li>
+<li><b>Metálico</b>: conduce en estado sólido, maleable.</li>
+<li><b>Molecular</b> (hielo, CO₂ sólido): punto de fusión bajo, unido por fuerzas intermoleculares (dispersión, dipolo, puente de hidrógeno).</li></ul>
+<p><b>Celdas cúbicas.</b> Átomos por celda y número de coordinación: cúbica simple 1 y 6, centrada en el cuerpo 2 y 8, centrada en las caras 4 y 12. Cada vértice aporta 1/8, cada cara 1/2 y el centro 1.</p>
+  <p class="hb"><b>FE Handbook 10.1:</b> Materials Science/Structure of Matter (p. 94 en adelante) tiene celdas cristalinas; los diagramas de fase de cada pregunta vienen en el enunciado.</p>
+</section>
+<section class="sec" id="u05-t3" data-block="teoria" data-title="Equilibrio químico: K y Q">
+  <div class="sec-head"><h2>Equilibrio químico: K y Q</h2><button type="button" class="master" data-sec="u05-t3" data-unit="u05" aria-pressed="false">Marcar como dominado</button></div>
+  <p>Para $aA + bB \rightleftharpoons cC + dD$:</p><div class="eq key"><div class="lbl">Constante de equilibrio y cociente de reacción</div>$$K_c = \frac{[C]^c[D]^d}{[A]^a[B]^b}\ \text{(en equilibrio)},\qquad Q_c = \text{la misma expresión con las concentraciones del instante}$$<div class="note">Sólidos y líquidos puros no aparecen. Para gases, $K_p = K_c (RT)^{\Delta n}$ con $\Delta n$ = moles de gas de productos menos reactivos.</div></div><ul><li>$Q_c &lt; K_c$: faltan productos, la reacción avanza hacia los productos.</li>
+<li>$Q_c &gt; K_c$: sobran productos, avanza hacia los reactivos.</li>
+<li>$Q_c = K_c$: está en equilibrio.</li></ul>
+<p><b>Qué cambia K:</b> solo la temperatura. Cambiar concentraciones, presión o agregar catalizador desplaza el equilibrio (cambia Q) pero no el valor de K. Si la reacción es exotérmica, subir T baja K; si es endotérmica, subir T sube K.</p>
+<p><b>Le Chatelier:</b> el sistema responde contra la perturbación. Agregar reactivo lo empuja hacia productos; aumentar la presión (reducir volumen) lo empuja hacia el lado con menos moles de gas.</p>
+  <p class="hb"><b>FE Handbook 10.1:</b> Chemistry and Biology, Equilibrium Constant of a Chemical Reaction (p. 85).</p>
+</section>
+<section class="sec" id="u05-t4" data-block="teoria" data-title="Ácidos, bases y pH">
+  <div class="sec-head"><h2>Ácidos, bases y pH</h2><button type="button" class="master" data-sec="u05-t4" data-unit="u05" aria-pressed="false">Marcar como dominado</button></div>
+  <p><b>Electrolitos.</b> Fuerte: se disocia completamente (HCl, HNO₃, H₂SO₄, NaOH, KOH, sales solubles como NaCl). Débil: se disocia parcialmente y queda en equilibrio (ácido acético, HCN, NH₃). No electrolito: no forma iones (azúcar, CH₄, etanol).</p><div class="eq key"><div class="lbl">pH y agua</div>$$\mathrm{pH} = -\log[\mathrm{H^+}],\qquad \mathrm{pOH} = -\log[\mathrm{OH^-}],\qquad \mathrm{pH} + \mathrm{pOH} = 14 \ (25\ °\mathrm{C})$$</div><ul><li><b>Ácido fuerte</b> $C$: $[\mathrm{H^+}] = C$. Base fuerte: $[\mathrm{OH^-}] = C$.</li>
+<li><b>Ácido débil</b> $C$ con $K_a$: $[\mathrm{H^+}] \approx \sqrt{K_a C}$, válido si $K_a$ es mucho menor que $C$ (el porcentaje disociado queda bajo 5 %).</li>
+<li>A igual concentración, el ácido con <b>menor pH tiene mayor $K_a$</b> (es más fuerte).</li></ul><div class="eq key"><div class="lbl">Buffer (Henderson-Hasselbalch)</div>$$\mathrm{pH} = \mathrm{p}K_a + \log\frac{[\text{base conjugada}]}{[\text{ácido}]}$$<div class="note">Mezcla de un ácido débil con su sal (o base débil con su sal). Si las dos concentraciones son iguales, pH = pKa.</div></div><p><b>Sales:</b> la sal de ácido fuerte y base fuerte es neutra (NaCl, KCl). La de base débil y ácido fuerte es ácida (NH₄Cl). La de ácido débil y base fuerte es básica (NaCN, CH₃COONa).</p>
+<div class="why"><b>Atajo para "qué sube el pH":</b> sube el pH lo que es base o forma OH⁻ (NH₃, NaOH, sales de ácido débil). Lo baja lo que es ácido (HCl, CO₂). No lo cambian las sales neutras ni lo que no se ioniza.</div>
+  <p class="hb"><b>FE Handbook 10.1:</b> Chemistry and Biology, Acids, Bases, and pH (p. 86).</p>
+</section>
+<section class="sec" id="u05-t5" data-block="teoria" data-title="Redox y celdas electroquímicas">
+  <div class="sec-head"><h2>Redox y celdas electroquímicas</h2><button type="button" class="master" data-sec="u05-t5" data-unit="u05" aria-pressed="false">Marcar como dominado</button></div>
+  <p><b>Oxidación</b> es perder electrones (el número de oxidación sube); <b>reducción</b> es ganarlos (baja). La especie que se oxida es el agente reductor y la que se reduce es el agente oxidante.</p>
+<p><b>Balancear en medio ácido</b>, para cada semirreacción: (1) balancea el átomo central, (2) balancea O con H₂O, (3) balancea H con H⁺, (4) balancea carga con e⁻. Ejemplo: $\mathrm{NO_3^-} \to \mathrm{NO}$ necesita 2 H₂O a la derecha, 4 H⁺ a la izquierda y 3 e⁻ a la izquierda.</p>
+<p><b>Celda galvánica.</b> En el ánodo ocurre la oxidación y en el cátodo la reducción. Los electrones van del ánodo al cátodo por el circuito externo. En la notación $\mathrm{Zn|Zn^{2+}||Cu^{2+}|Cu}$ el ánodo va a la izquierda.</p><div class="eq key"><div class="lbl">Potencial, energía libre y K</div>$$E^\circ_{\text{celda}} = E^\circ_{\text{cátodo}} - E^\circ_{\text{ánodo}},\qquad \Delta G^\circ = -nFE^\circ = -RT\ln K$$<div class="note">Los $E^\circ$ son potenciales de reducción tabulados. Una celda espontánea tiene $E^\circ &gt; 0$, $\Delta G^\circ &lt; 0$ y $K &gt; 1$. $n$ son los electrones transferidos en la reacción balanceada.</div></div><div class="eq key"><div class="lbl">Ecuación de Nernst</div>$$E = E^\circ - \frac{RT}{nF}\ln Q = E^\circ - \frac{0{,}0592}{n}\log Q \ (25\ °\mathrm{C})$$</div><p><b>Electrodo estándar de hidrógeno (EEH):</b> platino sumergido en H⁺ 1 mol/L con H₂ burbujeando a 1 atm. Por definición su potencial es 0,00 V y es la referencia para todos los potenciales estándar.</p>
+<div class="why"><b>Cuidado:</b> multiplicar una semirreacción por 2 para igualar electrones <b>no</b> multiplica su E°. El potencial no depende de la cantidad.</div>
+  <p class="hb"><b>FE Handbook 10.1:</b> Chemistry and Biology, Nernst Equation (p. 86) y tabla de potenciales estándar en Electrochemistry (p. 92).</p>
+</section>
+
+<section class="sec" id="u05-ejemplos" data-block="ejemplos" data-title="Preguntas resueltas">
+  <div class="sec-head"><h2>Preguntas resueltas</h2><button type="button" class="master" data-sec="u05-ejemplos" data-unit="u05" aria-pressed="false">Marcar como dominado</button></div>
+  <p>Preguntas propias con el mismo formato y nivel que las del examen. Intenta cada una con cronómetro antes de abrir los pasos.</p>
+
+  <div class="prob" id="u05-e1" data-kind="ejemplo" data-diff="1">
+    <div class="prob-head"><span class="tag">Pregunta 1</span><span class="ptitle">Presión en kPa a mmHg</span><span class="diff">dificultad 1/3</span></div>
+    <p class="stmt">Un manómetro marca una presión absoluta de 98,0 kPa. ¿Cuál es esa presión en mmHg?</p>
+    <ol class="alts"><li><b>a)</b> 735 mmHg</li><li><b>b)</b> 98,0 mmHg</li><li><b>c)</b> 7,35·10⁴ mmHg</li><li><b>d)</b> 0,967 mmHg</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> 98 kPa es un poco menos que 1 atm (101,3 kPa), así que el resultado debe ser algo menos que 760 mmHg.</div>
+    <ol class="reveal">
+      <li class="hint">Pasa primero a atm y después a mmHg.</li>
+      <li><span class="rl">Paso 1 · A atm</span><p class="do"><b>Qué hago:</b> $98{,}0 / 101{,}325 = 0{,}967$ atm.</p><p><b>Por qué:</b> 1 atm = 101,325 kPa.</p></li><li><span class="rl">Paso 2 · A mmHg</span><p class="do"><b>Qué hago:</b> $0{,}967 \times 760 = 735$ mmHg.</p><p><b>Por qué:</b> 1 atm = 760 mmHg.</p></li>
+      <li class="final">Respuesta: <b>a)</b> 735 mmHg.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) deja el número sin convertir. d) es el valor en atm con la unidad equivocada. c) multiplica por 760 sin dividir por 101,3.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u05-e2" data-kind="ejemplo" data-diff="1">
+    <div class="prob-head"><span class="tag">Pregunta 2</span><span class="ptitle">Volatilidad y punto de ebullición</span><span class="diff">dificultad 1/3</span></div>
+    <p class="stmt">A 25 °C el líquido X tiene una presión de vapor de 300 mmHg y el líquido Y de 50 mmHg. ¿Cuál afirmación es CORRECTA?</p>
+    <ol class="alts"><li><b>a)</b> Y tiene menor punto de ebullición normal que X.</li><li><b>b)</b> X tiene fuerzas intermoleculares más débiles que Y.</li><li><b>c)</b> A 1 atm y 25 °C, X está en fase gaseosa.</li><li><b>d)</b> Ambos hierven a la misma temperatura porque están a la misma presión externa.</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Más presión de vapor significa que las moléculas escapan con más facilidad.</div>
+    <ol class="reveal">
+      <li class="hint">Relaciona presión de vapor con fuerzas intermoleculares y con el punto de ebullición.</li>
+      <li><span class="rl">Paso 1 · Interpretar</span><p class="do"><b>Qué hago:</b> X es más volátil que Y.</p><p><b>Por qué:</b> A la misma temperatura, X genera más vapor: sus moléculas se atraen menos.</p></li><li><span class="rl">Paso 2 · Revisar cada alternativa</span><p class="do"><b>Qué hago:</b> X necesita menos calentamiento para llegar a 760 mmHg, así que hierve antes que Y.</p><p><b>Por qué:</b> Un líquido hierve cuando su presión de vapor iguala la externa.</p></li>
+      <li class="final">Respuesta: <b>b)</b> X tiene fuerzas intermoleculares más débiles.</li>
+      <li class="check"><b>Las otras alternativas:</b> a) es al revés: X hierve a menor temperatura. c) 300 mmHg es menor que 760 mmHg, así que X sigue líquido. d) cada líquido llega a 760 mmHg a una temperatura distinta.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u05-e3" data-kind="ejemplo" data-diff="1">
+    <div class="prob-head"><span class="tag">Pregunta 3</span><span class="ptitle">Celda cúbica centrada en el cuerpo</span><span class="diff">dificultad 1/3</span></div>
+    <p class="stmt">Un metal cristaliza en una red cúbica centrada en el cuerpo. ¿Cuántos átomos hay por celda unitaria y cuál es el número de coordinación?</p>
+    <ol class="alts"><li><b>a)</b> 1 átomo y coordinación 6</li><li><b>b)</b> 2 átomos y coordinación 8</li><li><b>c)</b> 4 átomos y coordinación 12</li><li><b>d)</b> 9 átomos y coordinación 8</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Los átomos de los vértices se comparten entre 8 celdas.</div>
+    <ol class="reveal">
+      <li class="hint">Cuenta cuánto aporta cada posición a la celda.</li>
+      <li><span class="rl">Paso 1 · Contar</span><p class="do"><b>Qué hago:</b> 8 vértices × 1/8 + 1 centro × 1 = 2 átomos.</p><p><b>Por qué:</b> Cada vértice pertenece a 8 celdas vecinas.</p></li><li><span class="rl">Paso 2 · Coordinación</span><p class="do"><b>Qué hago:</b> El átomo central toca a los 8 de los vértices.</p><p><b>Por qué:</b> Número de coordinación = vecinos más cercanos.</p></li>
+      <li class="final">Respuesta: <b>b)</b> 2 átomos por celda, coordinación 8.</li>
+      <li class="check"><b>Las otras alternativas:</b> a) es la cúbica simple. c) es la centrada en las caras. d) cuenta los vértices como enteros.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u05-e4" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 4</span><span class="ptitle">Qc contra Kc</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">Para $2\mathrm{SO_2(g)} + \mathrm{O_2(g)} \rightleftharpoons 2\mathrm{SO_3(g)}$, $K_c = 280$ a cierta temperatura. En un instante $[\mathrm{SO_2}] = 0{,}10$ M, $[\mathrm{O_2}] = 0{,}050$ M y $[\mathrm{SO_3}] = 0{,}20$ M. ¿Cuál afirmación es CORRECTA?</p>
+    <ol class="alts"><li><b>a)</b> $Q_c = 40$ y la reacción avanza hacia los reactivos.</li><li><b>b)</b> $Q_c = 80$ y la reacción avanza hacia los productos.</li><li><b>c)</b> $Q_c = 80$ y la reacción avanza hacia los reactivos.</li><li><b>d)</b> El sistema está en equilibrio.</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Los coeficientes estequiométricos son exponentes.</div>
+    <ol class="reveal">
+      <li class="hint">Escribe Qc con los exponentes y compara con 280.</li>
+      <li><span class="rl">Paso 1 · Expresión</span><p class="do"><b>Qué hago:</b> $Q_c = \dfrac{[\mathrm{SO_3}]^2}{[\mathrm{SO_2}]^2[\mathrm{O_2}]}$.</p><p><b>Por qué:</b> Productos sobre reactivos, cada uno elevado a su coeficiente.</p></li><li><span class="rl">Paso 2 · Valor</span><p class="do"><b>Qué hago:</b> $Q_c = \dfrac{0{,}04}{0{,}01 \times 0{,}05} = 80$.</p><p><b>Por qué:</b> Reemplazo directo.</p></li><li><span class="rl">Paso 3 · Comparar</span><p class="do"><b>Qué hago:</b> $80 &lt; 280$: faltan productos.</p><p><b>Por qué:</b> Si Q es menor que K, la reacción avanza hacia los productos.</p></li>
+      <li class="final">Respuesta: <b>b)</b> Qc = 80 y avanza hacia los productos.</li>
+      <li class="check"><b>Las otras alternativas:</b> a) olvida los exponentes (0,20/(0,10·0,05) = 40) y además invierte el sentido. c) calcula bien Q pero invierte la regla. d) Q es distinto de K.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u05-e5" data-kind="ejemplo" data-diff="1">
+    <div class="prob-head"><span class="tag">Pregunta 5</span><span class="ptitle">Qué cambia el valor de K</span><span class="diff">dificultad 1/3</span></div>
+    <p class="stmt">La reacción $\mathrm{N_2(g)} + 3\mathrm{H_2(g)} \rightleftharpoons 2\mathrm{NH_3(g)}$ es exotérmica. ¿Cuál de estos cambios modifica el valor de $K_c$?</p>
+    <ol class="alts"><li><b>a)</b> Agregar más N₂.</li><li><b>b)</b> Reducir el volumen del recipiente a la mitad.</li><li><b>c)</b> Agregar un catalizador.</li><li><b>d)</b> Aumentar la temperatura.</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Solo una variable aparece en la dependencia de K.</div>
+    <ol class="reveal">
+      <li class="hint">K es una constante a temperatura fija.</li>
+      <li><span class="rl">Paso 1 · Regla</span><p class="do"><b>Qué hago:</b> Solo la temperatura cambia K.</p><p><b>Por qué:</b> Concentraciones y presión cambian Q, no K; el catalizador solo acelera.</p></li><li><span class="rl">Paso 2 · Sentido</span><p class="do"><b>Qué hago:</b> Como es exotérmica, al subir T el valor de K disminuye.</p><p><b>Por qué:</b> El calor actúa como un producto: calentar empuja hacia los reactivos.</p></li>
+      <li class="final">Respuesta: <b>d)</b> Aumentar la temperatura (K disminuye).</li>
+      <li class="check"><b>Las otras alternativas:</b> a) y b) desplazan el equilibrio hacia NH₃, pero K queda igual. c) el catalizador acelera la llegada al equilibrio sin cambiarlo.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u05-e6" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 6</span><span class="ptitle">pH de un ácido débil</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">Calcule el pH de una disolución de ácido acético 0,10 mol/L. $K_a = 1{,}8\cdot10^{-5}$.</p>
+    <ol class="alts"><li><b>a)</b> 1,00</li><li><b>b)</b> 2,87</li><li><b>c)</b> 4,74</li><li><b>d)</b> 5,74</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Es un ácido débil: el pH tiene que ser mayor que el de un ácido fuerte de la misma concentración (pH 1).</div>
+    <ol class="reveal">
+      <li class="hint">Usa $[\mathrm{H^+}] \approx \sqrt{K_a C}$ y verifica la aproximación.</li>
+      <li><span class="rl">Paso 1 · H⁺</span><p class="do"><b>Qué hago:</b> $[\mathrm{H^+}] = \sqrt{1{,}8\cdot10^{-5} \times 0{,}10} = 1{,}34\cdot10^{-3}$ M.</p><p><b>Por qué:</b> Del equilibrio $K_a = x^2/(C-x)$ con $x$ pequeño frente a $C$.</p></li><li><span class="rl">Paso 2 · Verificar</span><p class="do"><b>Qué hago:</b> $1{,}34\cdot10^{-3}/0{,}10 = 1{,}3\,\%$, menor que 5 %.</p><p><b>Por qué:</b> La aproximación vale.</p></li><li><span class="rl">Paso 3 · pH</span><p class="do"><b>Qué hago:</b> $-\log(1{,}34\cdot10^{-3}) = 2{,}87$.</p><p><b>Por qué:</b> Definición de pH.</p></li>
+      <li class="final">Respuesta: <b>b)</b> pH = 2,87.</li>
+      <li class="check"><b>Las otras alternativas:</b> a) trata el ácido como fuerte. c) es el pKa, que es el pH de un buffer con partes iguales. d) usa $\sqrt{K_a}$ sin la concentración (o se equivoca de potencia).</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u05-e7" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 7</span><span class="ptitle">pH de un buffer</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">Un buffer contiene ácido acético 0,20 M y acetato de sodio 0,10 M. Si el pKa del ácido acético es 4,74, ¿cuál es el pH?</p>
+    <ol class="alts"><li><b>a)</b> 4,44</li><li><b>b)</b> 4,74</li><li><b>c)</b> 5,04</li><li><b>d)</b> 2,72</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Hay más ácido que base, así que el pH queda bajo el pKa.</div>
+    <ol class="reveal">
+      <li class="hint">Henderson-Hasselbalch con base sobre ácido.</li>
+      <li><span class="rl">Paso 1 · Razón</span><p class="do"><b>Qué hago:</b> $[\text{base}]/[\text{ácido}] = 0{,}10/0{,}20 = 0{,}5$.</p><p><b>Por qué:</b> El acetato es la base conjugada.</p></li><li><span class="rl">Paso 2 · pH</span><p class="do"><b>Qué hago:</b> $4{,}74 + \log 0{,}5 = 4{,}74 - 0{,}30 = 4{,}44$.</p><p><b>Por qué:</b> $\log 0{,}5 = -0{,}30$.</p></li>
+      <li class="final">Respuesta: <b>a)</b> pH = 4,44.</li>
+      <li class="check"><b>Las otras alternativas:</b> c) invierte la razón (ácido sobre base). b) supone concentraciones iguales. d) ignora la sal y calcula el pH del ácido solo.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u05-e8" data-kind="ejemplo" data-diff="3">
+    <div class="prob-head"><span class="tag">Pregunta 8</span><span class="ptitle">Energía libre de una celda</span><span class="diff">dificultad 3/3</span></div>
+    <p class="stmt">Una celda galvánica usa las semirreacciones $\mathrm{Ag^+ + e^- \to Ag}$, $E^\circ = 0{,}80$ V, y $\mathrm{Cu^{2+} + 2e^- \to Cu}$, $E^\circ = 0{,}34$ V. ¿Cuál es el $\Delta G^\circ$ de la reacción espontánea, con F = 96 485 C/mol?</p>
+    <ol class="alts"><li><b>a)</b> −88,8 kJ</li><li><b>b)</b> −44,4 kJ</li><li><b>c)</b> +88,8 kJ</li><li><b>d)</b> −220 kJ</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Una reacción espontánea tiene ΔG° negativo: descarta la alternativa positiva.</div>
+    <ol class="reveal">
+      <li class="hint">El cátodo es el de mayor E° de reducción. Iguala electrones para saber n.</li>
+      <li><span class="rl">Paso 1 · Cátodo y ánodo</span><p class="do"><b>Qué hago:</b> Se reduce Ag⁺ (0,80 V) y se oxida Cu (0,34 V).</p><p><b>Por qué:</b> El mayor potencial de reducción gana.</p></li><li><span class="rl">Paso 2 · E° y n</span><p class="do"><b>Qué hago:</b> $E^\circ = 0{,}80 - 0{,}34 = 0{,}46$ V. Reacción: $\mathrm{Cu + 2Ag^+ \to Cu^{2+} + 2Ag}$, $n = 2$.</p><p><b>Por qué:</b> Hay que multiplicar la de plata por 2, pero su E° no cambia.</p></li><li><span class="rl">Paso 3 · ΔG°</span><p class="do"><b>Qué hago:</b> $\Delta G^\circ = -2 \times 96\,485 \times 0{,}46 = -88\,800$ J.</p><p><b>Por qué:</b> $\Delta G^\circ = -nFE^\circ$.</p></li>
+      <li class="final">Respuesta: <b>a)</b> ΔG° ≈ −88,8 kJ.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) usa n = 1. c) cambia el signo. d) suma los potenciales (0,80 + 0,34 = 1,14 V) en vez de restarlos.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+</section>
+
+<section class="sec" id="u05-errores" data-block="errores" data-title="Trampas típicas">
+  <div class="sec-head"><h2>Trampas típicas</h2><button type="button" class="master" data-sec="u05-errores" data-unit="u05" aria-pressed="false">Marcar como dominado</button></div>
+  <div class="trap"><b>Olvidar los exponentes en Qc o Kc.</b> El coeficiente estequiométrico es exponente. En las alternativas casi siempre aparece el valor calculado sin exponentes. Escribe la expresión completa antes de reemplazar.</div><div class="trap"><b>Incluir sólidos o líquidos puros en K.</b> Su concentración no cambia y no entra en la expresión. Para $\mathrm{CaCO_3(s) \rightleftharpoons CaO(s) + CO_2(g)}$, $K_c = [\mathrm{CO_2}]$. Las alternativas trampa ponen el sólido en el denominador.</div><div class="trap"><b>Creer que K cambia con la concentración.</b> K solo depende de la temperatura. Si una alternativa dice que K cambia al agregar reactivo o al comprimir, es falsa. Q sí cambia.</div><div class="trap"><b>Tratar un ácido débil como fuerte.</b> Si te dan Ka, el ácido es débil y $[\mathrm{H^+}] \neq C$. El pH 'redondo' (por ejemplo 1,7 para 0,02 M) suele ser la alternativa trampa.</div><div class="trap"><b>Multiplicar E° al igualar electrones.</b> Al multiplicar una semirreacción por 2, el potencial no se multiplica. Sí cambia n, que entra en ΔG° y en Nernst.</div><div class="trap"><b>Confundir signo de E°celda.</b> E°celda = E°cátodo − E°ánodo, ambos como potenciales de reducción. Si una alternativa da un E° negativo para la pila que funciona, está invertida.</div>
+</section>
+
+<section class="sec" id="u05-practica" data-block="practica" data-title="Práctica cronometrada">
+  <div class="sec-head"><h2>Práctica cronometrada</h2><button type="button" class="master" data-sec="u05-practica" data-unit="u05" aria-pressed="false">Marcar como dominado</button></div>
+  <p>10 preguntas en 43 minutos, el ritmo del módulo 2 (4,3 minutos por pregunta). Usa solo la Casio fx-82MS y el FE Handbook. Inicia el reloj, responde todo y recién después mira la corrección de cada una.</p>
+  <div class="simulacro" id="u05-crono" data-minutes="43" data-total="10">
+    <div class="sim-bar"><div><span class="eb-lbl">Tiempo</span> <span class="sim-time"></span></div>
+      <div class="eb-btns"><button type="button" class="sim-start primary">Iniciar</button><button type="button" class="sim-reset">Reiniciar</button></div></div>
+  </div>
+  <div class="quiz" id="u05-quiz-1">
+    <div class="q" data-correct="a">
+      <p class="qt">1. Un gas tiene una densidad de 1,25 g/L. ¿Qué masa hay en 2,50 L?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 3,13 g</button><button type="button" data-o="b"><b>b)</b> 2,00 g</button><button type="button" data-o="c"><b>c)</b> 0,500 g</button><button type="button" data-o="d"><b>d)</b> 3125 g</button></div>
+      <p class="fb" data-o="a">Correcta: m = ρV = 1,25 × 2,50 = 3,13 g.</p><p class="fb" data-o="b">Divide V por ρ en vez de multiplicar.</p><p class="fb" data-o="c">Divide ρ por V.</p><p class="fb" data-o="d">Convierte L a mL sin cambiar la densidad a g/mL.</p>
+    </div>
+    <div class="q" data-correct="b">
+      <p class="qt">2. Se diluyen 50 mL de HNO₃ 2,0 mol/L hasta un volumen final de 400 mL. ¿Cuál es la concentración final?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 16 mol/L</button><button type="button" data-o="b"><b>b)</b> 0,25 mol/L</button><button type="button" data-o="c"><b>c)</b> 0,50 mol/L</button><button type="button" data-o="d"><b>d)</b> 1,0 mol/L</button></div>
+      <p class="fb" data-o="a">Al diluir la concentración baja, no sube.</p><p class="fb" data-o="b">Correcta: C₂ = 2,0 × 50/400 = 0,25 mol/L.</p><p class="fb" data-o="c">Usa 200 mL en vez de 400 mL.</p><p class="fb" data-o="d">Divide por 2 sin usar los volúmenes.</p>
+    </div>
+    <div class="q" data-correct="c">
+      <p class="qt">3. ¿Cuántos moles hay en 9,0 g de agua (M = 18 g/mol)?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 162 mol</button><button type="button" data-o="b"><b>b)</b> 2,0 mol</button><button type="button" data-o="c"><b>c)</b> 0,50 mol</button><button type="button" data-o="d"><b>d)</b> 0,050 mol</button></div>
+      <p class="fb" data-o="a">Multiplica masa por masa molar.</p><p class="fb" data-o="b">Divide M por m.</p><p class="fb" data-o="c">Correcta: n = 9,0/18 = 0,50 mol.</p><p class="fb" data-o="d">Error de potencia de 10.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">4. En una olla a presión, la presión sobre el agua llega a unas 2 atm. ¿Qué pasa con su temperatura de ebullición?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> Es mayor que 100 °C.</button><button type="button" data-o="b"><b>b)</b> Es menor que 100 °C.</button><button type="button" data-o="c"><b>c)</b> Sigue siendo 100 °C.</button><button type="button" data-o="d"><b>d)</b> El agua ya no puede hervir.</button></div>
+      <p class="fb" data-o="a">Correcta: el agua hierve cuando su presión de vapor iguala la externa; con 2 atm externas necesita más temperatura.</p><p class="fb" data-o="b">Eso pasa en altura, con menor presión.</p><p class="fb" data-o="c">100 °C es el punto de ebullición a 1 atm.</p><p class="fb" data-o="d">Hierve, pero a mayor temperatura.</p>
+    </div>
+    <div class="q" data-correct="c">
+      <p class="qt">5. Un sólido no conduce la electricidad, pero fundido o disuelto en agua sí conduce, y tiene un punto de fusión alto. ¿Qué tipo de sólido es?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> Metálico</button><button type="button" data-o="b"><b>b)</b> Molecular</button><button type="button" data-o="c"><b>c)</b> Iónico</button><button type="button" data-o="d"><b>d)</b> Covalente reticular</button></div>
+      <p class="fb" data-o="a">Un metal conduce también en estado sólido.</p><p class="fb" data-o="b">Un sólido molecular tiene punto de fusión bajo y no forma iones.</p><p class="fb" data-o="c">Correcta: los iones quedan fijos en el sólido y se mueven al fundir o disolver.</p><p class="fb" data-o="d">No conduce ni sólido ni fundido (salvo el grafito).</p>
+    </div>
+    <div class="q" data-correct="b">
+      <p class="qt">6. ¿Cuál es la expresión de $K_c$ para $\mathrm{CaCO_3(s) \rightleftharpoons CaO(s) + CO_2(g)}$?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> $K_c = [\mathrm{CaO}][\mathrm{CO_2}]/[\mathrm{CaCO_3}]$</button><button type="button" data-o="b"><b>b)</b> $K_c = [\mathrm{CO_2}]$</button><button type="button" data-o="c"><b>c)</b> $K_c = 1/[\mathrm{CO_2}]$</button><button type="button" data-o="d"><b>d)</b> $K_c = [\mathrm{CaO}]/[\mathrm{CaCO_3}]$</button></div>
+      <p class="fb" data-o="a">Incluye los sólidos, que no entran en K.</p><p class="fb" data-o="b">Correcta: solo el gas aparece en la expresión.</p><p class="fb" data-o="c">Es la expresión de la reacción inversa.</p><p class="fb" data-o="d">Deja solo los sólidos, justo lo contrario.</p>
+    </div>
+    <div class="q" data-correct="c">
+      <p class="qt">7. Para una reacción $K_c = 0{,}50$ y en un instante $Q_c = 2{,}0$. ¿Qué ocurre?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> Está en equilibrio.</button><button type="button" data-o="b"><b>b)</b> Avanza hacia los productos.</button><button type="button" data-o="c"><b>c)</b> Avanza hacia los reactivos.</button><button type="button" data-o="d"><b>d)</b> K aumenta hasta 2,0.</button></div>
+      <p class="fb" data-o="a">Q es distinto de K.</p><p class="fb" data-o="b">Eso ocurre si Q es menor que K.</p><p class="fb" data-o="c">Correcta: Q mayor que K significa exceso de productos, así que se consumen.</p><p class="fb" data-o="d">K no cambia a temperatura constante.</p>
+    </div>
+    <div class="q" data-correct="c">
+      <p class="qt">8. ¿Cuál es el pH de una disolución de NaOH 0,010 mol/L a 25 °C?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 2,0</button><button type="button" data-o="b"><b>b)</b> 10,0</button><button type="button" data-o="c"><b>c)</b> 12,0</button><button type="button" data-o="d"><b>d)</b> 14,0</button></div>
+      <p class="fb" data-o="a">Es el pOH, no el pH.</p><p class="fb" data-o="b">Error de potencia: pOH no es 4.</p><p class="fb" data-o="c">Correcta: pOH = 2, pH = 14 − 2 = 12.</p><p class="fb" data-o="d">Sería con [OH⁻] = 1 M.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">9. Se disuelve cloruro de amonio, NH₄Cl, en agua pura. ¿Cómo queda la disolución?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> Ácida</button><button type="button" data-o="b"><b>b)</b> Neutra</button><button type="button" data-o="c"><b>c)</b> Básica</button><button type="button" data-o="d"><b>d)</b> No se puede saber sin Ka</button></div>
+      <p class="fb" data-o="a">Correcta: NH₄⁺ es el ácido conjugado de una base débil (NH₃) y cede H⁺ al agua.</p><p class="fb" data-o="b">Sería neutra si viniera de ácido fuerte y base fuerte, como NaCl.</p><p class="fb" data-o="c">Básicas son las sales de ácido débil y base fuerte, como NaCN.</p><p class="fb" data-o="d">El carácter ácido se deduce del origen de la sal; Ka solo hace falta para el valor exacto.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">10. ¿Cuál es la semirreacción balanceada de la reducción de $\mathrm{MnO_4^-}$ a $\mathrm{Mn^{2+}}$ en medio ácido?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> $\mathrm{MnO_4^- + 8H^+ + 5e^- \to Mn^{2+} + 4H_2O}$</button><button type="button" data-o="b"><b>b)</b> $\mathrm{MnO_4^- + 4H^+ + 3e^- \to Mn^{2+} + 2H_2O}$</button><button type="button" data-o="c"><b>c)</b> $\mathrm{MnO_4^- + 8H^+ + 3e^- \to Mn^{2+} + 4H_2O}$</button><button type="button" data-o="d"><b>d)</b> $\mathrm{MnO_4^- + 8H^+ \to Mn^{2+} + 4H_2O + 5e^-}$</button></div>
+      <p class="fb" data-o="a">Correcta: 4 O piden 4 H₂O, esos 8 H piden 8 H⁺, y la carga (+7 a la izquierda, +2 a la derecha) se iguala con 5 e⁻.</p><p class="fb" data-o="b">No balancea los oxígenos.</p><p class="fb" data-o="c">La carga no queda igual: +5 contra +2.</p><p class="fb" data-o="d">Los electrones van a la izquierda en una reducción.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="u05-registro" data-block="registro" data-title="Registro de errores">
+  <div class="sec-head"><h2>Registro de errores</h2><button type="button" class="master" data-sec="u05-registro" data-unit="u05" aria-pressed="false">Marcar como dominado</button></div>
+  <p>Cada pregunta que falles (aquí, en la guía oficial o en un simulacro) va a una tabla en tu cuaderno con estas columnas. Repásala el día antes del módulo 2.</p>
+  <div class="formulas"><div class="tbl-scroll"><table><thead><tr><th>Columna</th><th>Qué anotar</th><th>Ejemplo</th></tr></thead>
+  <tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Tabla de errores</th></tr>
+   <tr><td>Fuente</td><td>Dónde estaba la pregunta</td><td>Guía 1'2027 P32</td></tr>
+   <tr><td>Tema</td><td>Sección de esta unidad</td><td>Ácidos, bases y pH</td></tr>
+   <tr><td>Causa</td><td>Concepto, cálculo, lectura del enunciado o tiempo</td><td>Cálculo: usé la concentración inicial como pH</td></tr>
+   <tr><td>Regla</td><td>La frase que te evita repetirlo</td><td>Diluir 10 veces sube el pH en 1 si el ácido es fuerte</td></tr></tbody></table></div></div>
+</section>
+
+<section class="sec" id="u05-formulas" data-block="formulas" data-title="Tarjeta de fórmulas">
+  <div class="sec-head"><h2>Tarjeta de fórmulas</h2><button type="button" class="master" data-sec="u05-formulas" data-unit="u05" aria-pressed="false">Marcar como dominado</button></div>
+  <div class="formulas"><div class="tbl-scroll"><table><thead><tr><th>Fórmula</th><th>Significado</th><th>Válida si</th></tr></thead>
+  <tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Unidades y concentración</th></tr><tr><td>$\rho = m/V$</td><td>densidad, g/mL o g/L</td><td>siempre</td></tr><tr><td>$n = m/M$</td><td>moles; M en g/mol</td><td>siempre</td></tr><tr><td>$C = n/V$</td><td>molaridad, mol/L de disolución</td><td>V en litros</td></tr><tr><td>$C_1V_1 = C_2V_2$</td><td>dilución</td><td>sin reacción química</td></tr><tr><td>$PV = nRT$</td><td>gas ideal, R = 0,08206 L·atm/(mol·K)</td><td>T en kelvin</td></tr></tbody><tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Equilibrio</th></tr><tr><td>$K_c = \prod[\text{prod}]^{\nu} / \prod[\text{reac}]^{\nu}$</td><td>constante de equilibrio</td><td>sin sólidos ni líquidos puros</td></tr><tr><td>$Q_c$ vs $K_c$</td><td>Q menor que K: hacia productos; Q mayor: hacia reactivos</td><td>misma temperatura</td></tr><tr><td>$K_p = K_c(RT)^{\Delta n}$</td><td>Δn = moles gas productos − reactivos</td><td>gases ideales</td></tr></tbody><tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Ácidos y bases</th></tr><tr><td>$\mathrm{pH} = -\log[\mathrm{H^+}]$</td><td>acidez</td><td>disolución acuosa</td></tr><tr><td>$\mathrm{pH + pOH} = 14$</td><td>producto iónico del agua</td><td>25 °C</td></tr><tr><td>$[\mathrm{H^+}] \approx \sqrt{K_aC}$</td><td>ácido débil</td><td>disociación menor que 5 %</td></tr><tr><td>$\mathrm{pH = p}K_a + \log([\mathrm{A^-}]/[\mathrm{HA}])$</td><td>buffer</td><td>ácido débil y su sal</td></tr></tbody><tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Electroquímica</th></tr><tr><td>$E^\circ = E^\circ_{cát} - E^\circ_{án}$</td><td>potencial de celda</td><td>potenciales de reducción</td></tr><tr><td>$\Delta G^\circ = -nFE^\circ$</td><td>energía libre, F = 96 485 C/mol</td><td>n electrones de la reacción</td></tr><tr><td>$\Delta G^\circ = -RT\ln K$</td><td>relación con K</td><td>T en kelvin</td></tr><tr><td>$E = E^\circ - (0{,}0592/n)\log Q$</td><td>Nernst</td><td>25 °C</td></tr></tbody></table></div></div>
+</section>
+</section>
+
+</template>
+<script type="application/json" id="guide-data">{"units":[{"id":"u05","num":"QUI","title":"Química","sections":["u05-mapa","u05-t1","u05-t2","u05-t3","u05-t4","u05-t5","u05-ejemplos","u05-errores","u05-practica","u05-registro","u05-formulas"],"study":["u05-t1","u05-t2","u05-t3","u05-t4","u05-t5","u05-ejemplos","u05-errores","u05-practica","u05-registro","u05-formulas"]}],"ids":{"u05":"u05","u05-mapa":"u05","u05-t1":"u05","u05-t2":"u05","u05-t3":"u05","u05-t4":"u05","u05-t5":"u05","u05-ejemplos":"u05","u05-e1":"u05","u05-e2":"u05","u05-e3":"u05","u05-e4":"u05","u05-e5":"u05","u05-e6":"u05","u05-e7":"u05","u05-e8":"u05","u05-errores":"u05","u05-practica":"u05","u05-crono":"u05","u05-quiz-1":"u05","u05-registro":"u05","u05-formulas":"u05"}}</script>
+</main>
+</div>
+<script>
+/* ---------- Guide shell: mounts one unit at a time ----------
+   The build emits every unit inside <template id="tpl-UNIT"> plus a JSON block (#guide-data)
+   with the unit order, section ids and an id -> unit map. This module:
+   - mounts only the open unit into #unit-host and keeps mounted units in memory, so timers,
+     quizzes and revealed steps survive switching units;
+   - typesets formulas lazily, one block at a time, as it approaches the viewport;
+   - routes hashes: #UNIT opens a unit at the top, any other id opens its unit and scrolls to it;
+   - restores the reading position on reload and back/forward;
+   - appends previous/next links at the end of each unit.
+   Other modules register with Guide.onMount(fn); fn(root, first) runs every time a unit is shown,
+   with first === true only the first time that unit is mounted.
+   Without #guide-data (single-fragment preview) hooks run once on <main>. */
+(function () {
+  "use strict";
+  document.documentElement.classList.add("js");
+
+  var hooks = [];
+  var Guide = (window.Guide = {
+    data: null,
+    current: null,
+    onMount: function (fn) { hooks.push(fn); },
+    unitOf: function (id) { return Guide.data && Guide.data.ids[id]; }
+  });
+
+  /* ---------- Lazy MathJax ---------- */
+  var mathIO = null;
+  var mathChain = new Promise(function (resolve) {
+    var tries = 0;
+    (function poll() {
+      var mj = window.MathJax;
+      if (mj && mj.typesetPromise && mj.startup && mj.startup.promise) { mj.startup.promise.then(resolve); return; }
+      if (++tries < 600) setTimeout(poll, 100); // offline: give up after ~60 s, formulas stay as TeX
+    })();
+  });
+
+  function typeset(els) {
+    els = els.filter(function (el) {
+      if (el.hasAttribute("data-typeset")) return false;
+      el.setAttribute("data-typeset", "");
+      return true;
+    });
+    if (!els.length) return Promise.resolve();
+    mathChain = mathChain.then(function () {
+      // A unit may have been switched out while queued; typeset it again when it comes back.
+      var live = els.filter(function (el) {
+        if (el.isConnected) return true;
+        el.removeAttribute("data-typeset");
+        return false;
+      });
+      return live.length ? window.MathJax.typesetPromise(live).then(function () { live.forEach(markPunctuation); }) : null;
+    }).then(function () { applyPin(); }).catch(function (e) { console.error("MathJax", e); });
+    return mathChain;
+  }
+
+  /* Readability: punctuation glued to an inline formula reads as part of it, and sentence
+     breaks get lost in formula-dense prose. After typesetting, wrap that punctuation in
+     <span class="pn"> so CSS can separate it (.pn-math) and widen sentence gaps (.pn-gap).
+     Runs only after MathJax, because splitting text nodes earlier would break $...$ delimiters. */
+  var SKIP = /^(MJX-CONTAINER|CODE|PRE|SCRIPT|STYLE|SVG|TEXTAREA|INPUT|BUTTON|SELECT)$/;
+  function markPunctuation(block) {
+    if (!block.isConnected) return;
+    var walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        for (var p = n.parentNode; p && p !== block; p = p.parentNode) {
+          if (SKIP.test(p.nodeName.toUpperCase()) || (p.classList && p.classList.contains("pn"))) return NodeFilter.FILTER_REJECT;
+        }
+        return /[.,;:]/.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) {
+      var text = node.nodeValue;
+      var prev = node.previousSibling;
+      var afterMath = prev && prev.nodeName.toUpperCase() === "MJX-CONTAINER" && prev.getAttribute("display") !== "true";
+      var cuts = [];
+      if (afterMath && /^[.,;:]/.test(text)) cuts.push({ i: 0, math: true, gap: /^[.;:](\s|$)/.test(text) });
+      // Sentence gaps: ". X" (capital next, so "Ej. 3" stays tight), and every "; " or ": ".
+      var re = /([.;:])(\s+)(\S)/g, m;
+      while ((m = re.exec(text))) {
+        if (m[1] === "." && !/[A-ZÁÉÍÓÚÑ¿¡(]/.test(m[3])) continue;
+        if (cuts.length && cuts[0].i === m.index) continue;
+        cuts.push({ i: m.index, math: false, gap: true });
+      }
+      if (!cuts.length) return;
+      var frag = document.createDocumentFragment(), last = 0;
+      cuts.forEach(function (c) {
+        if (c.i > last) frag.appendChild(document.createTextNode(text.slice(last, c.i)));
+        var s = document.createElement("span");
+        s.className = "pn" + (c.math ? " pn-math" : "") + (c.gap ? " pn-gap" : "");
+        s.textContent = text.charAt(c.i);
+        frag.appendChild(s);
+        last = c.i + 1;
+      });
+      if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+
+  function mathBlocks(root) {
+    // Direct children of the unit are the natural chunks (header, exam map, sections).
+    var unit = root.matches && root.matches("section.unit") ? root : root.querySelector("section.unit");
+    var kids = unit ? unit.children : root.children;
+    return Array.prototype.slice.call(kids);
+  }
+
+  function observeMath(root) {
+    var blocks = mathBlocks(root);
+    if (!("IntersectionObserver" in window)) { typeset(blocks); return; }
+    if (!mathIO) {
+      mathIO = new IntersectionObserver(function (entries) {
+        var hit = entries.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; });
+        hit.forEach(function (el) { mathIO.unobserve(el); });
+        typeset(hit);
+      }, { rootMargin: "1200px 0px 1200px 0px" });
+    }
+    blocks.forEach(function (el) { if (!el.hasAttribute("data-typeset")) mathIO.observe(el); });
+  }
+
+  function typesetAround(el) {
+    // Typeset the block holding el (and its neighbours) before scrolling to it.
+    var block = el;
+    while (block && block.parentElement && !(block.parentElement.matches("section.unit") || block.parentElement.id === "unit-host")) {
+      block = block.parentElement;
+    }
+    var list = [block, block && block.previousElementSibling, block && block.nextElementSibling].filter(Boolean);
+    return typeset(list);
+  }
+
+  /* While formulas above a jump target are being typeset, the content shifts. A short-lived
+     pin keeps the target at the same viewport offset until math settles or the user scrolls. */
+  var pin = null;
+  function scrollToY(y) { window.scrollTo({ top: Math.max(0, Math.round(y)), behavior: "instant" }); }
+  function applyPin() {
+    if (!pin) return;
+    if (!pin.el.isConnected || Date.now() > pin.until) { pin = null; return; }
+    scrollToY(pin.el.getBoundingClientRect().top + window.scrollY - pin.margin + pin.off);
+  }
+  function pinTo(el, off) {
+    var margin = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    pin = { el: el, off: off || 0, margin: off ? 0 : margin, until: Date.now() + 4000 };
+    applyPin();
+    typesetAround(el).then(applyPin);
+  }
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (t) {
+    window.addEventListener(t, function () { pin = null; }, { passive: true });
+  });
+
+  function runHooks(root, first) {
+    hooks.forEach(function (fn) {
+      try { fn(root, first); } catch (e) { console.error(e); }
+    });
+  }
+
+  /* ---------- Preview mode (single fragment, no templates) ---------- */
+  function bootPreview() {
+    var main = document.querySelector("main") || document.body;
+    runHooks(main, true);
+    observeMath(main);
+  }
+
+  /* ---------- Units ---------- */
+  var host, cache = {};
+
+  function pager(uid) {
+    var list = Guide.data.units;
+    var i = list.findIndex(function (u) { return u.id === uid; });
+    var nav = document.createElement("nav");
+    nav.className = "unit-pager";
+    nav.setAttribute("aria-label", "Navegación entre unidades");
+    [[list[i - 1], "prev", "Anterior"], [list[i + 1], "next", "Siguiente"]].forEach(function (p) {
+      var u = p[0];
+      if (!u) { nav.appendChild(document.createElement("span")); return; }
+      var a = document.createElement("a");
+      a.className = "pager-" + p[1];
+      a.href = "#" + u.id;
+      a.innerHTML = '<span class="pager-dir"></span><span class="pager-title"></span>';
+      a.firstChild.textContent = p[2] + " · " + u.num;
+      a.lastChild.textContent = u.title;
+      nav.appendChild(a);
+    });
+    return nav;
+  }
+
+  function mount(uid) {
+    if (Guide.current === uid) return cache[uid];
+    var first = !cache[uid];
+    if (first) {
+      var tpl = document.getElementById("tpl-" + uid);
+      if (!tpl) return null;
+      var frag = document.importNode(tpl.content, true);
+      var node = frag.querySelector("section.unit");
+      if (!node) return null;
+      node.appendChild(pager(uid));
+      cache[uid] = node;
+    }
+    if (Guide.current && cache[Guide.current] && cache[Guide.current].parentNode) {
+      cache[Guide.current].parentNode.removeChild(cache[Guide.current]);
+    }
+    host.appendChild(cache[uid]);
+    Guide.current = uid;
+    document.querySelectorAll(".toc-unit").forEach(function (t) {
+      t.classList.toggle("open", t.getAttribute("data-unit") === uid);
+    });
+    var u = Guide.data.units.find(function (x) { return x.id === uid; });
+    if (u) document.title = u.num + " · " + u.title + " — Guía de estudio Fundamentals";
+    syncShell(u, cache[uid], first);
+    runHooks(cache[uid], first);
+    observeMath(cache[uid]);
+    document.dispatchEvent(new CustomEvent("guide:unit", { detail: { unit: uid, root: cache[uid], first: first } }));
+    return cache[uid];
+  }
+
+  /* ---------- Shell: top bar, announcements, TOC position, derivations ---------- */
+  var booted = false;
+  var DERIV_KEY = "fis1533-deriv-open";
+
+  function syncShell(u, root, first) {
+    if (!u) return;
+    var label = u.num + " · " + u.title;
+    var top = document.getElementById("topbar-unit");
+    if (top) top.textContent = label;
+    var sr = document.getElementById("sr-status");
+    if (sr && booted) sr.textContent = "Unidad " + label;
+    revealTocUnit(u.id);
+    setupDerivations(root, first);
+  }
+
+  function revealTocUnit(uid) {
+    var toc = document.getElementById("toc");
+    var item = toc && toc.querySelector('.toc-unit[data-unit="' + uid + '"]');
+    if (!item) return;
+    var head = toc.querySelector(".toc-head");
+    var off = (head ? head.offsetHeight : 0) + 12; // the sticky header covers the top of the list
+    var tr = toc.getBoundingClientRect(), r = item.getBoundingClientRect();
+    if (r.top < tr.top + off || r.top > tr.bottom - 120) toc.scrollTop += r.top - tr.top - off;
+  }
+
+  // Derivations are closed by default; one button per unit opens or closes them all and the
+  // choice is remembered across units and visits.
+  function derivPref() { try { return localStorage.getItem(DERIV_KEY) === "1"; } catch (e) { return false; } }
+  function setupDerivations(root, first) {
+    var list = root.querySelectorAll("details.deriv");
+    if (!list.length) return;
+    var btn = root.querySelector(".deriv-all");
+    if (first && !btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "deriv-all";
+      btn.addEventListener("click", function () {
+        var open = btn.getAttribute("aria-pressed") !== "true";
+        try { localStorage.setItem(DERIV_KEY, open ? "1" : "0"); } catch (e) { /* storage blocked */ }
+        apply(root, open);
+      });
+      var head = root.querySelector(".unit-head") || root;
+      head.appendChild(btn);
+    }
+    apply(root, derivPref());
+  }
+  function apply(root, open) {
+    root.querySelectorAll("details.deriv").forEach(function (d) { d.open = open; });
+    var btn = root.querySelector(".deriv-all");
+    if (!btn) return;
+    btn.setAttribute("aria-pressed", open ? "true" : "false");
+    btn.textContent = open ? "Cerrar todas las derivaciones" : "Abrir todas las derivaciones";
+  }
+
+  /* ---------- Mobile index panel ---------- */
+  function setupDrawer() {
+    var btn = document.querySelector(".toc-toggle");
+    var toc = document.getElementById("toc");
+    var scrim = document.querySelector(".toc-scrim");
+    if (!btn || !toc) return;
+    var main = document.querySelector("main");
+    function isOpen() { return document.body.classList.contains("toc-open"); }
+    function set(open, focusBack) {
+      document.body.classList.toggle("toc-open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (scrim) scrim.hidden = !open;
+      if (main) main.inert = open;
+      if (open) {
+        var cur = toc.querySelector(".toc-unit.open a.toc-u") || toc.querySelector("a");
+        if (cur) setTimeout(function () { cur.focus({ preventScroll: true }); }, 30);
+        if (Guide.current) revealTocUnit(Guide.current);
+      } else if (focusBack) {
+        btn.focus();
+      }
+    }
+    btn.addEventListener("click", function () { set(!isOpen(), true); });
+    if (scrim) scrim.addEventListener("click", function () { set(false, true); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && isOpen() && !e.defaultPrevented) set(false, true);
+    });
+    toc.addEventListener("click", function (e) {
+      if (isOpen() && e.target.closest && e.target.closest('a[href^="#"]')) set(false, false);
+    });
+    var mq = window.matchMedia && window.matchMedia("(max-width: 900px)");
+    if (mq && mq.addEventListener) mq.addEventListener("change", function () { if (!mq.matches) set(false, false); });
+  }
+
+  /* ---------- Reading position ---------- */
+  function readingAnchor() {
+    var root = cache[Guide.current];
+    if (!root) return null;
+    var secs = root.querySelectorAll("section.sec[id]");
+    var best = null;
+    for (var i = 0; i < secs.length; i++) {
+      if (secs[i].getBoundingClientRect().top <= 80) best = secs[i]; else break;
+    }
+    if (!best) return { unit: Guide.current, y: window.scrollY };
+    return { unit: Guide.current, sec: best.id, off: Math.round(-best.getBoundingClientRect().top) };
+  }
+
+  var saveTimer = null;
+  function savePosition() {
+    var a = readingAnchor();
+    if (!a) return;
+    try { history.replaceState(a, "", location.href); } catch (e) { /* ignore */ }
+  }
+  window.addEventListener("scroll", function () {
+    if (saveTimer) clearTimeout(saveTimer);
+    saveTimer = setTimeout(savePosition, 200);
+  }, { passive: true });
+  window.addEventListener("pagehide", savePosition);
+
+  function restore(pos) {
+    var root = mount(pos.unit);
+    if (!root) return false;
+    var el = pos.sec && document.getElementById(pos.sec);
+    if (!el) { pin = null; scrollToY(pos.y || 0); return true; }
+    pinTo(el, pos.off || 0.001); // non-zero offset: restore the exact saved position, no scroll padding
+    return true;
+  }
+
+  /* ---------- Routing ---------- */
+  function resolve(id) {
+    var units = Guide.data.units;
+    if (!id) return { unit: units[0].id, target: null };
+    if (units.some(function (u) { return u.id === id; })) return { unit: id, target: null };
+    var uid = Guide.data.ids[id];
+    return uid ? { unit: uid, target: id } : null;
+  }
+
+  function go(id) {
+    var r = resolve(id);
+    if (!r) return false;
+    var changed = Guide.current !== r.unit;
+    mount(r.unit);
+    if (!r.target) {
+      pin = null;
+      scrollToY(0);
+      if (changed && host) host.focus({ preventScroll: true });
+      return true;
+    }
+    var el = document.getElementById(r.target);
+    if (!el) return false;
+    var details = el.closest("details:not([open])");
+    if (details) details.open = true;
+    pinTo(el, 0);
+    return true;
+  }
+
+  function idFromHash() {
+    try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return location.hash.slice(1); }
+  }
+
+  var popHash = null;
+  function onPop(e) {
+    popHash = location.hash;
+    if (e.state && e.state.unit && restore(e.state)) return;
+    go(idFromHash());
+  }
+
+  function onHashChange() {
+    if (popHash === location.hash) { popHash = null; return; } // already handled by popstate
+    popHash = null;
+    go(idFromHash());
+  }
+
+  function onClick(e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute("href").slice(1);
+    if (!resolve(id) || !id) return;
+    e.preventDefault();
+    savePosition();
+    history.pushState(null, "", "#" + id);
+    go(id);
+  }
+
+  function boot() {
+    var raw = document.getElementById("guide-data");
+    host = document.getElementById("unit-host");
+    if (!raw || !host) { bootPreview(); return; }
+    Guide.data = JSON.parse(raw.textContent);
+    if (!Guide.data.units.length) return;
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    var st = history.state;
+    if (!(st && st.unit && restore(st))) {
+      if (!go(idFromHash())) go("");
+    }
+    window.addEventListener("popstate", onPop);
+    window.addEventListener("hashchange", onHashChange);
+    document.addEventListener("click", onClick);
+    setupDrawer();
+    booted = true;
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else setTimeout(boot, 0);
+})();
+
+/* Guided problems (.prob step reveal) and quick answers (.try). Runs once per mounted unit.
+   Revealed steps persist per problem in localStorage, so a reload keeps your place. */
+(function () {
+  "use strict";
+  var KEY = "fis1533-examen-steps";
+  var steps = {};
+  try { steps = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { steps = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(steps)); } catch (e) { /* storage blocked */ } }
+  window.Guide.onMount(function (root, first) {
+    if (first) init(root);
+  });
+
+  function init(root) {
+    var unitId = root.id || (root.querySelector("section.unit") || {}).id || "u";
+    root.querySelectorAll(".prob").forEach(function (p, idx) {
+      var items = Array.prototype.slice.call(p.querySelectorAll(".reveal > li"));
+      var ctrl = p.querySelector(".ctrl");
+      if (!ctrl || !items.length) return;
+      var pid = p.id || unitId + "-p" + idx;
+      var k = Math.min(items.length, steps[pid] || 0);
+      function remember() {
+        if (k) steps[pid] = k; else delete steps[pid];
+        save();
+      }
+      var bNext = document.createElement("button"); bNext.type = "button"; bNext.className = "primary";
+      var bAll = document.createElement("button"); bAll.type = "button"; bAll.textContent = "Ver solución completa";
+      var bHide = document.createElement("button"); bHide.type = "button"; bHide.textContent = "Ocultar todo";
+      var cnt = document.createElement("span"); cnt.className = "count";
+      ctrl.appendChild(bNext); ctrl.appendChild(bAll); ctrl.appendChild(bHide); ctrl.appendChild(cnt);
+      function paint() {
+        items.forEach(function (li, i) { li.classList.toggle("shown", i < k); });
+        var nxt = items[k];
+        if (!nxt) { bNext.style.display = "none"; }
+        else {
+          bNext.style.display = "";
+          bNext.textContent = nxt.classList.contains("hint") ? "Ver pista" : (nxt.classList.contains("final") ? "Ver resultado" : (nxt.classList.contains("check") ? "Ver chequeo" : (k === 0 || (k === 1 && items[0].classList.contains("hint")) ? "Ver primer paso" : "Siguiente paso")));
+        }
+        bAll.style.display = k >= items.length ? "none" : "";
+        bHide.style.display = k === 0 ? "none" : "";
+        cnt.textContent = k + "/" + items.length + " visibles";
+      }
+      bNext.addEventListener("click", function () { k = Math.min(items.length, k + 1); paint(); remember(); });
+      bAll.addEventListener("click", function () { k = items.length; paint(); remember(); });
+      bHide.addEventListener("click", function () { k = 0; paint(); remember(); });
+      paint();
+    });
+    root.querySelectorAll(".try").forEach(function (t) {
+      var b = t.querySelector(".b-try");
+      if (!b) return;
+      b.addEventListener("click", function () {
+        var open = t.classList.toggle("open");
+        b.textContent = open ? "Ocultar respuesta" : "Ver respuesta";
+      });
+    });
+  }
+})();
+
+/* Exam guide runtime: per-unit quizzes, per-unit progress, active TOC link.
+   Guided problems (.prob) and quick answers (.try) are handled by 01-problemas-guiados.js.
+   Units are mounted lazily by 00-guide.js, so progress totals come from the build data
+   (Guide.data.units[].sections), not from the buttons currently in the DOM. */
+(function () {
+  "use strict";
+  var KEY = "fis1533-examen-2026-2";
+  var store = {
+    get: function () { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } },
+    set: function (v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+  };
+  var state = store.get();
+  state.done = state.done || {};
+  state.quiz = state.quiz || {};
+
+  /* ---------- Quizzes scoped per .quiz block ----------
+     Answers persist per quiz (state.quizAns[quizId][questionIndex] = option) and are restored
+     on mount. Each answered question offers its own retry; the bar on top resets the quiz. */
+  state.quizAns = state.quizAns || {};
+
+  function tag(fb, text) {
+    var t = fb.querySelector(".fb-tag");
+    if (!t) {
+      t = document.createElement("span");
+      t.className = "fb-tag";
+      fb.insertBefore(t, fb.firstChild);
+    }
+    t.textContent = text;
+  }
+
+  function setupQuiz(quiz) {
+    var qid = quiz.id;
+    var qs = Array.prototype.slice.call(quiz.querySelectorAll(".q"));
+    if (!qs.length) return;
+    var saved = (qid && state.quizAns[qid]) || {};
+    var score = document.createElement("div");
+    score.className = "quiz-score";
+    score.setAttribute("aria-live", "polite");
+    var reset = document.createElement("button");
+    reset.type = "button";
+    reset.textContent = "Reiniciar quiz";
+    var bar = document.createElement("div");
+    bar.className = "quiz-bar";
+    bar.appendChild(score);
+    bar.appendChild(reset);
+    qs[0].parentNode.insertBefore(bar, qs[0]);
+
+    function persist() {
+      if (!qid) return;
+      state.quizAns[qid] = saved;
+      store.set(state);
+    }
+    function paint() {
+      var ok = quiz.querySelectorAll(".q.correct").length;
+      var ans = quiz.querySelectorAll(".q.answered").length;
+      score.textContent = ok + "/" + qs.length + " correctas" + (ans < qs.length ? " · " + (qs.length - ans) + " sin responder" : "");
+      if (ans === qs.length && qid) { state.quiz[qid] = ok + "/" + qs.length; store.set(state); }
+    }
+    function clear(q) {
+      q.classList.remove("answered", "correct");
+      q.querySelectorAll(".opts button").forEach(function (b) { b.disabled = false; b.classList.remove("right", "wrong"); });
+      q.querySelectorAll(".fb").forEach(function (fb) { fb.classList.remove("shown", "fb-pick", "fb-correct"); });
+      var r = q.querySelector(".q-retry");
+      if (r) r.remove();
+    }
+    function answer(q, i, pick) {
+      if (q.classList.contains("answered")) return;
+      var correct = q.getAttribute("data-correct");
+      q.classList.add("answered");
+      if (pick === correct) q.classList.add("correct");
+      q.querySelectorAll(".opts button").forEach(function (b) {
+        var o = b.getAttribute("data-o");
+        b.disabled = true;
+        if (o === correct) b.classList.add("right");
+        else if (o === pick) b.classList.add("wrong");
+      });
+      q.querySelectorAll(".fb").forEach(function (fb) {
+        var o = fb.getAttribute("data-o");
+        var isPick = o === pick, isCorrect = o === correct;
+        fb.classList.toggle("shown", isPick || isCorrect);
+        fb.classList.toggle("fb-pick", isPick && !isCorrect);
+        fb.classList.toggle("fb-correct", isCorrect);
+        if (isCorrect) tag(fb, pick === correct ? "Correcto" : "Respuesta correcta");
+        else if (isPick) tag(fb, "Tu respuesta");
+      });
+      var retry = document.createElement("button");
+      retry.type = "button";
+      retry.className = "q-retry";
+      retry.textContent = "Reintentar esta pregunta";
+      retry.addEventListener("click", function () {
+        clear(q);
+        delete saved[i];
+        persist();
+        paint();
+        var first = q.querySelector(".opts button");
+        if (first) first.focus();
+      });
+      q.appendChild(retry);
+    }
+
+    qs.forEach(function (q, i) {
+      q.querySelectorAll(".opts button").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (q.classList.contains("answered")) return;
+          var pick = btn.getAttribute("data-o");
+          answer(q, i, pick);
+          saved[i] = pick;
+          persist();
+          paint();
+        });
+      });
+      if (saved[i] != null) answer(q, i, saved[i]);
+    });
+    reset.addEventListener("click", function () {
+      qs.forEach(clear);
+      saved = {};
+      persist();
+      paint();
+    });
+    paint();
+  }
+
+  /* ---------- Progress: one "dominado" toggle per section ---------- */
+  function sectionsByUnit() {
+    var out = {};
+    if (window.Guide.data) {
+      window.Guide.data.units.forEach(function (u) { out[u.id] = u.study || []; });
+      return out;
+    }
+    document.querySelectorAll(".master").forEach(function (b) { // preview: only the DOM is available
+      var u = b.getAttribute("data-unit");
+      (out[u] = out[u] || []).push(b.getAttribute("data-sec"));
+    });
+    return out;
+  }
+
+  function paintProgress() {
+    document.querySelectorAll(".master").forEach(function (b) {
+      var on = !!state.done[b.getAttribute("data-sec")];
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.textContent = on ? "Dominado" : "Marcar como dominado";
+    });
+    var units = sectionsByUnit();
+    var all = 0, tot = 0;
+    Object.keys(units).forEach(function (u) {
+      var secs = units[u];
+      var n = secs.filter(function (id) { return state.done[id]; }).length;
+      all += n; tot += secs.length;
+      var el = document.querySelector('.toc [data-unit-progress="' + u + '"]');
+      if (el) el.textContent = secs.length ? n + "/" + secs.length : "";
+      var link = document.querySelector('.toc a[data-unit="' + u + '"]');
+      if (link) link.classList.toggle("done", secs.length > 0 && n === secs.length);
+    });
+    var c = document.getElementById("prog-count");
+    var barEl = document.getElementById("prog-bar");
+    if (c) c.textContent = all + "/" + tot;
+    var tp = document.getElementById("topbar-prog");
+    if (tp) tp.textContent = all + "/" + tot;
+    if (barEl) barEl.style.width = (100 * all / Math.max(tot, 1)) + "%";
+  }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".master");
+    if (!b) return;
+    var id = b.getAttribute("data-sec");
+    state.done[id] = !state.done[id];
+    store.set(state);
+    paintProgress();
+  });
+
+  /* ---------- Active TOC link ---------- */
+  var io = null;
+  function activate(id) {
+    document.querySelectorAll(".toc a.active").forEach(function (a) { a.classList.remove("active"); });
+    var a = document.querySelector('.toc a[href="#' + id + '"]');
+    if (a) a.classList.add("active");
+  }
+  function observeSections(root) {
+    if (!("IntersectionObserver" in window)) return;
+    if (!io) {
+      io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting && e.target.isConnected) activate(e.target.id); });
+      }, { rootMargin: "-20% 0px -70% 0px" });
+    }
+    root.querySelectorAll("section.sec[id]").forEach(function (s) { io.observe(s); });
+    var unit = root.matches("section.unit") ? root : root.querySelector("section.unit");
+    if (unit && unit.id) { io.observe(unit); activate(unit.id); }
+  }
+
+  /* ---------- TOC section search ----------
+     Ctrl+F only reaches the mounted unit, so the TOC filters section titles of every unit.
+     Matching ignores case and accents. Enter opens the first result, Escape clears. */
+  function norm(t) {
+    return t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+  }
+  function setupSearch() {
+    var input = document.getElementById("toc-q");
+    var nav = document.getElementById("toc-nav");
+    var toc = document.getElementById("toc");
+    var empty = document.getElementById("toc-empty");
+    if (!input || !nav || !toc) return;
+    var units = Array.prototype.slice.call(nav.querySelectorAll(".toc-unit"));
+    units.forEach(function (u) {
+      u.querySelectorAll("a").forEach(function (a) {
+        var label = a.cloneNode(true);
+        label.querySelectorAll(".n, .up").forEach(function (x) { x.remove(); });
+        a.setAttribute("data-q", norm(label.textContent));
+      });
+    });
+
+    function filter() {
+      var q = norm(input.value);
+      toc.classList.toggle("searching", !!q);
+      var any = false;
+      units.forEach(function (u) {
+        var head = u.querySelector("a.toc-u");
+        var unitHit = !!q && head.getAttribute("data-q").indexOf(q) >= 0;
+        var subHit = false;
+        u.querySelectorAll("a.sub").forEach(function (a) {
+          var hit = !!q && (unitHit || a.getAttribute("data-q").indexOf(q) >= 0);
+          a.classList.toggle("match", hit);
+          subHit = subHit || hit;
+        });
+        var show = !q || unitHit || subHit;
+        u.hidden = !show;
+        any = any || (q && show);
+      });
+      nav.querySelectorAll(".toc-block").forEach(function (b) {
+        var n = b.nextElementSibling, vis = false;
+        while (n && !n.classList.contains("toc-block")) {
+          if (!n.hidden) vis = true;
+          n = n.nextElementSibling;
+        }
+        b.hidden = !!q && !vis;
+      });
+      if (empty) empty.hidden = !q || any;
+    }
+
+    input.addEventListener("input", filter);
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && input.value) { input.value = ""; filter(); e.preventDefault(); }
+      else if (e.key === "Enter") {
+        var first = nav.querySelector(".toc-unit:not([hidden]) a.sub.match") || nav.querySelector(".toc-unit:not([hidden]) a.toc-u");
+        if (first && input.value.trim()) { e.preventDefault(); first.click(); }
+      }
+    });
+  }
+  setupSearch();
+
+  window.Guide.onMount(function (root, first) {
+    if (first) {
+      root.querySelectorAll(".quiz").forEach(setupQuiz);
+      observeSections(root);
+    }
+    paintProgress();
+  });
+})();
+
+/* ---------- Mock exams: timer and self-scoring with the pauta ----------
+   Markup contract (one or more per page):
+   <div class="simulacro" id="ID" data-minutes="150" data-total="18">
+     <div class="sim-bar">… .sim-time … button.sim-start … button.sim-reset … .sim-pts … .sim-nota</div>
+     <div class="score-box" data-group="p1"> … <span class="sb-sub"></span>
+       <label><input type="checkbox" class="pts" data-pts="0.5"> criterion</label> …
+     </div>
+   </div>
+   Boxes sharing a data-group (e.g. P1A / P1B, answer only one) count only the best of the group.
+*/
+(function () {
+  "use strict";
+
+  function fmtTime(s) {
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60;
+    return h + ":" + (m < 10 ? "0" : "") + m + ":" + (x < 10 ? "0" : "") + x;
+  }
+  function fmtNum(x) {
+    return (Math.round(x * 10) / 10).toString().replace(".", ",");
+  }
+
+  /* A destructive button needs a second click within 4 s, but only when there is
+     something to lose (needed() is true). */
+  function confirmable(btn, confirmText, needed, action) {
+    var label = btn.textContent, timer = null;
+    function idle() { btn.classList.remove("confirming"); btn.textContent = label; if (timer) { clearTimeout(timer); timer = null; } }
+    btn.addEventListener("click", function () {
+      if (btn.classList.contains("confirming") || !needed()) { idle(); action(); return; }
+      btn.classList.add("confirming");
+      btn.textContent = confirmText;
+      timer = setTimeout(idle, 4000);
+    });
+  }
+
+  function setup(root) {
+    var key = "fis1533-ex-sim-" + (root.id || "default");
+    var total = parseFloat(root.getAttribute("data-total")) || 18;
+    var full = (parseFloat(root.getAttribute("data-minutes")) || 150) * 60;
+    var tEl = root.querySelector(".sim-time");
+    var bStart = root.querySelector(".sim-start");
+    var bReset = root.querySelector(".sim-reset");
+    var state = { left: full, checks: [] };
+    try {
+      var saved = JSON.parse(localStorage.getItem(key) || "{}");
+      if (typeof saved.left === "number") state.left = saved.left;
+      if (Array.isArray(saved.checks)) state.checks = saved.checks;
+    } catch (e) { /* ignore corrupt storage */ }
+    var timer = null;
+
+    function save() {
+      try { localStorage.setItem(key, JSON.stringify(state)); } catch (e) { /* storage full or blocked */ }
+    }
+    function paintTime() {
+      if (!tEl) return;
+      tEl.textContent = fmtTime(state.left);
+      tEl.classList.toggle("low", state.left <= 600);
+    }
+    var bar = root.querySelector(".sim-bar");
+    function stop() {
+      if (timer) { clearInterval(timer); timer = null; }
+      if (bar) bar.classList.remove("running");
+      if (bStart) bStart.textContent = state.left <= 0 ? "Tiempo" : state.left < full ? "Reanudar" : "Iniciar";
+      save();
+    }
+    if (bStart) bStart.addEventListener("click", function () {
+      if (timer) { stop(); return; }
+      if (state.left <= 0) return;
+      bStart.textContent = "Pausar";
+      if (bar) bar.classList.add("running");
+      timer = setInterval(function () {
+        state.left -= 1;
+        paintTime();
+        if (state.left % 15 === 0) save();
+        if (state.left <= 0) stop();
+      }, 1000);
+    });
+    if (bReset) confirmable(bReset, "Confirmar reinicio", function () { return state.left !== full; }, function () {
+      stop();
+      state.left = full;
+      paintTime();
+      if (bStart) bStart.textContent = "Iniciar";
+      save();
+    });
+
+    var boxes = Array.prototype.slice.call(root.querySelectorAll(".score-box input.pts"));
+    boxes.forEach(function (b, i) { b.checked = !!state.checks[i]; });
+
+    function paintScore() {
+      var groups = {};
+      root.querySelectorAll(".score-box").forEach(function (box, bi) {
+        var sub = 0, max = 0;
+        box.querySelectorAll("input.pts").forEach(function (b) {
+          var p = parseFloat(b.getAttribute("data-pts")) || 0;
+          max += p;
+          if (b.checked) sub += p;
+        });
+        var out = box.querySelector(".sb-sub");
+        if (out) out.textContent = fmtNum(sub) + " / " + fmtNum(max);
+        var g = box.getAttribute("data-group") || "box" + bi;
+        groups[g] = Math.max(groups[g] || 0, sub);
+      });
+      var pts = 0;
+      Object.keys(groups).forEach(function (g) { pts += groups[g]; });
+      var nota = 1 + 6 * pts / total;
+      var pEl = root.querySelector(".sim-pts"), nEl = root.querySelector(".sim-nota");
+      if (pEl) pEl.textContent = fmtNum(pts) + " / " + fmtNum(total);
+      if (nEl) {
+        nEl.textContent = "nota " + nota.toFixed(1).replace(".", ",");
+        nEl.classList.toggle("ok", nota >= 4);
+      }
+      state.checks = boxes.map(function (b) { return b.checked ? 1 : 0; });
+      save();
+    }
+    boxes.forEach(function (b) { b.addEventListener("change", paintScore); });
+    var btns = bReset && bReset.parentNode;
+    if (btns && boxes.length) {
+      var bClear = document.createElement("button");
+      bClear.type = "button";
+      bClear.className = "sim-clear";
+      bClear.textContent = "Limpiar pauta";
+      btns.appendChild(bClear);
+      confirmable(bClear, "Confirmar: borrar pauta", function () { return boxes.some(function (b) { return b.checked; }); }, function () {
+        boxes.forEach(function (b) { b.checked = false; });
+        paintScore();
+      });
+    }
+    paintTime();
+    stop();
+    paintScore();
+  }
+
+  // The unit stays in memory when hidden, so a running timer keeps counting.
+  window.Guide.onMount(function (root, first) {
+    if (first) root.querySelectorAll(".simulacro").forEach(setup);
+  });
+})();
+
+/* ---------- Required final-exam grade (I1 30 %, I2 30 %, exam 40 %) ---------- */
+(function () {
+  "use strict";
+  var W_I1 = 0.3, W_I2 = 0.3, W_EX = 0.4;
+
+  function parseGrade(text) {
+    var v = parseFloat(String(text).trim().replace(",", "."));
+    return isFinite(v) ? v : NaN;
+  }
+  function fmt(x, digits) {
+    return x.toFixed(digits).replace(".", ",");
+  }
+  function inRange(g) {
+    return g >= 1 && g <= 7;
+  }
+
+  function setup(root) {
+    var i1 = root.querySelector(".nc-i1"), i2 = root.querySelector(".nc-i2");
+    var meta = root.querySelector(".nc-meta"), out = root.querySelector(".nc-out");
+    if (!i1 || !i2 || !meta || !out) return;
+
+    function update() {
+      var a = parseGrade(i1.value), b = parseGrade(i2.value), m = parseGrade(meta.value);
+      out.classList.remove("ok", "bad");
+      if (isNaN(a) || isNaN(b)) { out.textContent = "Ingresa tus notas de la I1 y la I2."; return; }
+      if (!inRange(a) || !inRange(b) || isNaN(m) || !inRange(m)) {
+        out.textContent = "Las notas deben estar entre 1,0 y 7,0.";
+        out.classList.add("bad");
+        return;
+      }
+      var need = (m - W_I1 * a - W_I2 * b) / W_EX;
+      if (need <= 1) {
+        out.textContent = "Ya tienes asegurado un " + fmt(m, 1) + ": incluso con un 1,0 en el examen tu nota final sería " +
+          fmt(W_I1 * a + W_I2 * b + W_EX, 2) + ".";
+        out.classList.add("ok");
+      } else if (need > 7) {
+        out.textContent = "No alcanza: aun con un 7,0 en el examen tu nota final sería " +
+          fmt(W_I1 * a + W_I2 * b + W_EX * 7, 2) + ".";
+        out.classList.add("bad");
+      } else {
+        out.textContent = "Necesitas al menos un " + fmt(need, 2) + " en el examen para llegar a " + fmt(m, 1) + ".";
+      }
+    }
+    [i1, i2, meta].forEach(function (el) { el.addEventListener("input", update); });
+    update();
+  }
+
+  window.Guide.onMount(function (root, first) {
+    if (first) root.querySelectorAll(".nota-calc").forEach(setup);
+  });
+})();
+
+/* ---------- Ask-an-AI prompt builder ----------
+   A floating bubble opens a side panel and turns on "pick mode": clicking a statement, data box,
+   figure, solution step or paragraph adds it to the prompt context. One picked block can be
+   marked as "the step I did not understand". Picking a step also pulls in its problem statement
+   and data, and optionally the steps before it.
+   Formulas are exported as their TeX source (from MathJax items, or raw $...$ when not typeset
+   yet). Figures are exported as a text description plus an optional PNG on the clipboard.
+   Nothing is sent anywhere: the student copies the prompt or opens an LLM chat in a new tab. */
+(function () {
+  "use strict";
+
+  var PICK = [
+    { sel: "figure.fig", kind: "figura" },
+    { sel: ".reveal > li", kind: "paso" },
+    { sel: ".prob .stmt", kind: "enunciado" },
+    { sel: ".prob .given", kind: "datos" },
+    { sel: ".predict", kind: "pregunta previa" },
+    { sel: ".try", kind: "ejercicio" },
+    { sel: ".q", kind: "pregunta de quiz" },
+    { sel: "table", kind: "tabla" },
+    { sel: ".sec li", kind: "texto" },
+    { sel: ".sec p", kind: "texto" }
+  ];
+  var LLMS = [
+    { id: "chatgpt", label: "ChatGPT", url: "https://chatgpt.com/", q: "https://chatgpt.com/?q=" },
+    { id: "claude", label: "Claude", url: "https://claude.ai/new", q: "https://claude.ai/new?q=" },
+    { id: "gemini", label: "Gemini", url: "https://gemini.google.com/app", q: null }
+  ];
+  var MAX_URL_PROMPT = 6000;
+
+  var picks = []; // { el, kind, auto }
+  var stuck = null; // el marked as "no entendí"
+  var picking = false;
+  var hoverEl = null;
+  var fab, panel, list, empty, note, withPrev, preview, status, bImg, bCopy;
+
+  /* ---------- Text extraction ---------- */
+  function texMap(el) {
+    var map = new Map();
+    var mj = window.MathJax;
+    if (!mj || !mj.startup || !mj.startup.document || !mj.startup.document.getMathItemsWithin) return map;
+    try {
+      mj.startup.document.getMathItemsWithin(el).forEach(function (it) {
+        if (it.typesetRoot) map.set(it.typesetRoot, it.display ? "$$" + it.math + "$$" : "$" + it.math + "$");
+      });
+    } catch (e) { /* MathJax internals unavailable: fall back to visible text */ }
+    return map;
+  }
+
+  function blockText(el) {
+    var map = texMap(el);
+    var orig = el.querySelectorAll("mjx-container");
+    var clone = el.cloneNode(true);
+    var copies = clone.querySelectorAll("mjx-container");
+    for (var i = 0; i < copies.length; i++) {
+      var tex = map.get(orig[i]);
+      var display = orig[i].getAttribute("display") === "true";
+      var txt = tex || orig[i].textContent;
+      copies[i].replaceWith(document.createTextNode(display ? "\n" + txt + "\n" : txt));
+    }
+    clone.querySelectorAll("svg, button, .ctrl, .count, script, style, .ai-badge").forEach(function (n) { n.remove(); });
+    clone.querySelectorAll("p, div, li, tr, br, h1, h2, h3, h4, h5, figcaption, .rl").forEach(function (n) {
+      n.appendChild(document.createTextNode("\n"));
+    });
+    clone.querySelectorAll("td, th").forEach(function (n) { n.appendChild(document.createTextNode(" | ")); });
+    return clone.textContent.replace(/[ \t ]+/g, " ").replace(/ *\n */g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+  }
+
+  function figText(fig) {
+    var svg = fig.querySelector("svg");
+    var label = svg && svg.getAttribute("aria-label");
+    var cap = fig.querySelector("figcaption");
+    var parts = [];
+    if (label) parts.push(label);
+    if (cap) parts.push(blockText(cap));
+    return parts.join(". ") || "Figura del problema";
+  }
+
+  function textOf(p) {
+    if (p.kind === "figura") return figText(p.el);
+    if (p.kind !== "paso" || !p.el.querySelector(".rl")) return blockText(p.el);
+    var body = blockText(p.el);
+    var label = stepLabel(p.el);
+    return body.indexOf(label) === 0 ? body.slice(label.length).trim() : body; // label is already the heading
+  }
+
+  function stepLabel(li) {
+    var rl = li.querySelector(".rl");
+    if (rl) return blockText(rl);
+    if (li.classList.contains("hint")) return "Pista";
+    if (li.classList.contains("final")) return "Resultado";
+    if (li.classList.contains("check")) return "Verificación";
+    return "Paso";
+  }
+
+  /* ---------- Picks ---------- */
+  function candidate(target) {
+    var host = document.getElementById("unit-host") || document.querySelector("main");
+    if (!host || !host.contains(target)) return null;
+    for (var i = 0; i < PICK.length; i++) {
+      var el = target.closest(PICK[i].sel);
+      if (el && host.contains(el)) return { el: el, kind: PICK[i].kind };
+    }
+    return null;
+  }
+
+  function indexOf(el) {
+    for (var i = 0; i < picks.length; i++) if (picks[i].el === el) return i;
+    return -1;
+  }
+
+  function add(el, kind, auto) {
+    if (indexOf(el) >= 0) return;
+    picks.push({ el: el, kind: kind, auto: !!auto });
+    el.classList.add("ai-picked");
+  }
+
+  function remove(el) {
+    var i = indexOf(el);
+    if (i < 0) return;
+    picks.splice(i, 1);
+    el.classList.remove("ai-picked", "ai-stuck");
+    if (stuck === el) stuck = null;
+  }
+
+  function toggle(c) {
+    if (indexOf(c.el) >= 0) { remove(c.el); render(); return; }
+    add(c.el, c.kind, false);
+    if (c.kind === "paso") {
+      var prob = c.el.closest(".prob");
+      if (prob) {
+        var stmt = prob.querySelector(".stmt");
+        var given = prob.querySelector(".given");
+        var fig = prob.querySelector("figure.fig");
+        if (stmt) add(stmt, "enunciado", true);
+        if (given) add(given, "datos", true);
+        if (fig) add(fig, "figura", true);
+      }
+      if (!stuck) setStuck(c.el);
+    }
+    render();
+  }
+
+  function setStuck(el) {
+    if (stuck) stuck.classList.remove("ai-stuck");
+    stuck = el;
+    if (el) el.classList.add("ai-stuck");
+  }
+
+  function clearAll() {
+    picks.slice().forEach(function (p) { remove(p.el); });
+    stuck = null;
+    if (note) note.value = "";
+    render();
+  }
+
+  function docOrder(a, b) {
+    return a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+  }
+
+  /* ---------- Prompt ---------- */
+  function unitTitle() {
+    var d = window.Guide && window.Guide.data;
+    if (!d || !window.Guide.current) return "";
+    for (var i = 0; i < d.units.length; i++) {
+      if (d.units[i].id === window.Guide.current) return d.units[i].num + " · " + d.units[i].title;
+    }
+    return "";
+  }
+
+  function previousSteps(li) {
+    var out = [];
+    var prev = li.previousElementSibling;
+    while (prev) {
+      if (prev.matches("li") && indexOf(prev) < 0) out.unshift(prev);
+      prev = prev.previousElementSibling;
+    }
+    return out;
+  }
+
+  function buildPrompt() {
+    var sorted = picks.slice().sort(docOrder);
+    var probs = [];
+    sorted.forEach(function (p) {
+      var prob = p.el.closest(".prob");
+      if (prob && probs.indexOf(prob) < 0) probs.push(prob);
+    });
+    var lines = [];
+    var unit = unitTitle();
+    lines.push("Estoy estudiando para el Examen de Competencias Fundamentales (ET1) de Ingeniería UC." + (unit ? " Unidad: " + unit + "." : ""));
+    probs.forEach(function (prob) {
+      var title = prob.querySelector(".prob-head .ptitle");
+      var tag = prob.querySelector(".prob-head .tag");
+      if (title) lines.push("Problema: " + (tag ? blockText(tag) + " · " : "") + blockText(title) + ".");
+    });
+
+    var hasFig = false;
+    sorted.forEach(function (p) {
+      if (p.el === stuck) return;
+      if (p.kind === "figura") {
+        hasFig = true;
+        lines.push("", "## Figura", "(Te adjunto la figura como imagen.) Descripción: " + figText(p.el));
+        return;
+      }
+      var head = p.kind === "paso" ? stepLabel(p.el) : p.kind.charAt(0).toUpperCase() + p.kind.slice(1);
+      if (p.kind === "paso" && stuck && stuck.closest(".reveal") === p.el.closest(".reveal")) head += " (sí lo entiendo)";
+      lines.push("", "## " + head, textOf(p));
+    });
+
+    if (stuck && withPrev.checked && stuck.matches(".reveal > li")) {
+      var prev = previousSteps(stuck);
+      if (prev.length) {
+        lines.push("", "## Pasos anteriores (los entiendo)");
+        prev.forEach(function (li) { lines.push(blockText(li)); });
+      }
+    }
+
+    if (stuck) {
+      var sp = picks[indexOf(stuck)];
+      lines.push("", "## Lo que no entiendo: " + (sp.kind === "paso" ? stepLabel(stuck) : sp.kind), textOf(sp));
+    }
+
+    var doubt = note.value.trim();
+    lines.push("", "## Mi duda", doubt || (stuck ? "No entiendo de dónde sale este paso ni por qué se hace así." : "Explícame este contenido."));
+    lines.push(
+      "",
+      "Actúa como tutor de física universitaria. " +
+        (stuck
+          ? "Explícame ese paso en concreto: qué principio o ley se aplica, de dónde sale cada término, y qué pasos algebraicos intermedios se omitieron. "
+          : "Explícame la idea física y cómo se usa en un problema de examen. ") +
+        "Usa la misma notación del material, que está en LaTeX. No resuelvas el resto del problema salvo que te lo pida. " +
+        "Termina con una pregunta corta para comprobar que entendí."
+    );
+    return { text: lines.join("\n"), hasFig: hasFig };
+  }
+
+  /* ---------- Clipboard ---------- */
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+
+  function legacyCopy(text) {
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      ta.remove();
+      if (ok) resolve(); else reject(new Error("copy blocked"));
+    });
+  }
+
+  var STYLE_PROPS = ["fill", "fill-opacity", "stroke", "stroke-width", "stroke-opacity", "stroke-dasharray",
+    "stroke-linecap", "stroke-linejoin", "opacity", "font-family", "font-size", "font-weight", "font-style",
+    "text-anchor", "dominant-baseline", "visibility", "display"];
+
+  function figurePng(fig) {
+    var svg = fig.querySelector("svg");
+    if (!svg) return Promise.reject(new Error("no svg"));
+    var clone = svg.cloneNode(true);
+    var src = [svg].concat(Array.prototype.slice.call(svg.querySelectorAll("*")));
+    var dst = [clone].concat(Array.prototype.slice.call(clone.querySelectorAll("*")));
+    src.forEach(function (node, i) {
+      var cs = getComputedStyle(node);
+      var css = STYLE_PROPS.map(function (p) { return p + ":" + cs.getPropertyValue(p); }).join(";");
+      dst[i].setAttribute("style", css);
+    });
+    var vb = svg.viewBox && svg.viewBox.baseVal;
+    var w = vb && vb.width ? vb.width : svg.getBoundingClientRect().width;
+    var h = vb && vb.height ? vb.height : svg.getBoundingClientRect().height;
+    var scale = 2;
+    clone.setAttribute("width", w);
+    clone.setAttribute("height", h);
+    var bg = getComputedStyle(fig).backgroundColor || "#ffffff";
+    var data = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(clone));
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () {
+        var pad = 16;
+        var c = document.createElement("canvas");
+        c.width = Math.round((w + 2 * pad) * scale);
+        c.height = Math.round((h + 2 * pad) * scale);
+        var ctx = c.getContext("2d");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, pad * scale, pad * scale, w * scale, h * scale);
+        c.toBlob(function (blob) { if (blob) resolve(blob); else reject(new Error("toBlob failed")); }, "image/png");
+      };
+      img.onerror = function () { reject(new Error("svg load failed")); };
+      img.src = data;
+    });
+  }
+
+  function copyImage() {
+    var fig = null;
+    picks.slice().sort(docOrder).some(function (p) { if (p.kind === "figura") { fig = p.el; return true; } return false; });
+    if (!fig) return Promise.reject(new Error("no figure"));
+    var blob = figurePng(fig);
+    if (navigator.clipboard && window.ClipboardItem && window.isSecureContext) {
+      return navigator.clipboard.write([new window.ClipboardItem({ "image/png": blob })])
+        .then(function () { return "copied"; })
+        .catch(function () { return blob.then(download); });
+    }
+    return blob.then(download);
+  }
+
+  function download(blob) {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = (window.Guide && window.Guide.current ? window.Guide.current + "-" : "") + "figura.png";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    return "downloaded";
+  }
+
+  function say(msg) { status.textContent = msg; }
+
+  /* ---------- UI ---------- */
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+
+  function build() {
+    fab = el("button", "ai-fab");
+    fab.type = "button";
+    fab.setAttribute("aria-expanded", "false");
+    fab.setAttribute("aria-controls", "ai-panel");
+    fab.innerHTML = '<span class="ai-fab-icon" aria-hidden="true">IA</span><span class="ai-fab-txt">Preguntar a una IA</span>';
+    fab.addEventListener("click", function () { open(!picking); });
+
+    panel = el("aside", "ai-panel");
+    panel.id = "ai-panel";
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-label", "Constructor de prompt para preguntar a una IA");
+    panel.hidden = true;
+
+    var head = el("div", "ai-head");
+    head.appendChild(el("strong", null, "Preguntar a una IA"));
+    var bClose = el("button", "ai-x", "×");
+    bClose.type = "button";
+    bClose.setAttribute("aria-label", "Cerrar");
+    bClose.addEventListener("click", function () { open(false); });
+    head.appendChild(bClose);
+    panel.appendChild(head);
+
+    panel.appendChild(el("p", "ai-hint", "Haz clic en la guía para elegir el contexto: enunciado, figura, datos o el paso que no entendiste. Al elegir un paso se agregan su enunciado, datos y figura."));
+
+    list = el("ol", "ai-list");
+    panel.appendChild(list);
+    empty = el("p", "ai-empty", "Todavía no elegiste nada.");
+    panel.appendChild(empty);
+
+    var lp = el("label", "ai-check");
+    withPrev = el("input");
+    withPrev.type = "checkbox";
+    withPrev.checked = true;
+    withPrev.addEventListener("change", refresh);
+    lp.appendChild(withPrev);
+    lp.appendChild(document.createTextNode(" Incluir los pasos anteriores al paso marcado"));
+    panel.appendChild(lp);
+
+    var ln = el("label", "ai-label", "¿Qué no entiendes? (opcional)");
+    ln.setAttribute("for", "ai-note");
+    panel.appendChild(ln);
+    note = el("textarea", "ai-note");
+    note.id = "ai-note";
+    note.rows = 2;
+    note.placeholder = "Ej.: ¿por qué el signo cambia al pasar al otro lado?";
+    note.addEventListener("input", refresh);
+    panel.appendChild(note);
+
+    var det = el("details", "ai-preview");
+    det.appendChild(el("summary", null, "Ver prompt"));
+    preview = el("pre");
+    det.appendChild(preview);
+    panel.appendChild(det);
+
+    var acts = el("div", "ai-acts");
+    bCopy = el("button", "primary", "Copiar prompt");
+    bCopy.type = "button";
+    bCopy.addEventListener("click", function () {
+      copyText(buildPrompt().text).then(function () { say("Prompt copiado. Pégalo en tu chat."); }, function () { say("No se pudo copiar. Ábrelo en \"Ver prompt\" y cópialo a mano."); });
+    });
+    bImg = el("button", null, "Copiar imagen");
+    bImg.type = "button";
+    bImg.addEventListener("click", function () {
+      say("Preparando la imagen…");
+      copyImage().then(function (how) {
+        say(how === "copied" ? "Imagen copiada. Pégala en el chat con Ctrl+V." : "Imagen descargada. Adjúntala en el chat.");
+      }, function () { say("No se pudo generar la imagen."); });
+    });
+    var bClear = el("button", null, "Limpiar");
+    bClear.type = "button";
+    bClear.addEventListener("click", clearAll);
+    acts.appendChild(bCopy);
+    acts.appendChild(bImg);
+    acts.appendChild(bClear);
+    panel.appendChild(acts);
+
+    var go = el("div", "ai-go");
+    go.appendChild(el("span", "ai-go-l", "Abrir en"));
+    LLMS.forEach(function (m) {
+      var b = el("button", null, m.label);
+      b.type = "button";
+      b.addEventListener("click", function () { openLlm(m); });
+      go.appendChild(b);
+    });
+    panel.appendChild(go);
+
+    status = el("p", "ai-status");
+    status.setAttribute("role", "status");
+    status.setAttribute("aria-live", "polite");
+    panel.appendChild(status);
+
+    document.body.appendChild(fab);
+    document.body.appendChild(panel);
+  }
+
+  function openLlm(m) {
+    var p = buildPrompt();
+    var viaUrl = m.q && !p.hasFig && p.text.length <= MAX_URL_PROMPT;
+    // Copy before opening the tab: clipboard writes need this document to keep focus.
+    copyText(p.text).then(function () {
+      say(viaUrl
+        ? "Abrí " + m.label + " con el prompt (también quedó copiado)."
+        : "Prompt copiado. Pégalo en " + m.label + (p.hasFig ? " y luego usa \"Copiar imagen\" para adjuntar la figura." : "."));
+    }, function () { say("Abrí " + m.label + ". Copia el prompt desde \"Ver prompt\"."); });
+    window.open(viaUrl ? m.q + encodeURIComponent(p.text) : m.url, "_blank", "noopener");
+  }
+
+  function render() {
+    list.innerHTML = "";
+    var sorted = picks.slice().sort(docOrder);
+    sorted.forEach(function (p) {
+      var li = el("li", "ai-item" + (p.el === stuck ? " is-stuck" : ""));
+      var top = el("div", "ai-item-top");
+      var kind = el("span", "ai-kind", p.kind === "paso" ? stepLabel(p.el) : p.kind);
+      top.appendChild(kind);
+      if (p.auto) top.appendChild(el("span", "ai-auto", "auto"));
+      var x = el("button", "ai-rm", "×");
+      x.type = "button";
+      x.setAttribute("aria-label", "Quitar " + p.kind);
+      x.addEventListener("click", function () { remove(p.el); render(); });
+      top.appendChild(x);
+      li.appendChild(top);
+      var t = textOf(p);
+      li.appendChild(el("p", "ai-snip", t.length > 140 ? t.slice(0, 140) + "…" : t));
+      if (p.kind !== "figura") {
+        var lab = el("label", "ai-stuck-l");
+        var r = el("input");
+        r.type = "radio";
+        r.name = "ai-stuck";
+        r.checked = p.el === stuck;
+        r.addEventListener("change", function () { setStuck(p.el); render(); });
+        lab.appendChild(r);
+        lab.appendChild(document.createTextNode(" No entendí esto"));
+        li.appendChild(lab);
+      }
+      list.appendChild(li);
+    });
+    empty.hidden = picks.length > 0;
+    var hasFig = picks.some(function (p) { return p.kind === "figura"; });
+    bImg.hidden = !hasFig;
+    withPrev.parentNode.hidden = !(stuck && stuck.matches(".reveal > li") && stuck.previousElementSibling);
+    fab.classList.toggle("has-picks", picks.length > 0);
+    fab.setAttribute("data-count", picks.length || "");
+    refresh();
+  }
+
+  function refresh() { preview.textContent = picks.length ? buildPrompt().text : ""; }
+
+  function open(on) {
+    picking = on;
+    panel.hidden = !on;
+    fab.setAttribute("aria-expanded", on ? "true" : "false");
+    document.documentElement.classList.toggle("ai-picking", on);
+    if (!on && hoverEl) { hoverEl.classList.remove("ai-hover"); hoverEl = null; }
+    if (on) { render(); say(""); }
+  }
+
+  /* ---------- Pick mode events ---------- */
+  function isUi(t) { return t.closest(".ai-panel, .ai-fab, button, a, input, select, textarea, label, summary, .ctrl"); }
+
+  document.addEventListener("mouseover", function (e) {
+    if (!picking) return;
+    var c = isUi(e.target) ? null : candidate(e.target);
+    var next = c ? c.el : null;
+    if (next === hoverEl) return;
+    if (hoverEl) hoverEl.classList.remove("ai-hover");
+    hoverEl = next;
+    if (hoverEl) hoverEl.classList.add("ai-hover");
+  });
+
+  document.addEventListener("click", function (e) {
+    if (!picking || isUi(e.target)) return;
+    var c = candidate(e.target);
+    if (!c) return;
+    e.preventDefault();
+    e.stopPropagation();
+    toggle(c);
+  }, true);
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && picking) open(false);
+  });
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
+  else build();
+})();
+
+/* Immersive reading mode for the express guide: hides navigation chrome, centers the column,
+   tries fullscreen and shows a reading-progress bar. Toggle with any [data-immersive] button; Esc exits. */
+(function () {
+  "use strict";
+  var KEY = "fis1533-immersive";
+  var root = document.documentElement;
+  var exitBtn, bar;
+
+  function ensureChrome() {
+    if (exitBtn) return;
+    exitBtn = document.createElement("button");
+    exitBtn.type = "button";
+    exitBtn.className = "xp-exit";
+    exitBtn.textContent = "Salir del modo inmersivo";
+    exitBtn.addEventListener("click", function () { set(false); });
+    bar = document.createElement("div");
+    bar.className = "xp-progress";
+    bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bar);
+    document.body.appendChild(exitBtn);
+  }
+
+  function progress() {
+    if (!bar || !root.classList.contains("xp-immersive")) return;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0) + "%";
+  }
+
+  function set(on) {
+    ensureChrome();
+    root.classList.toggle("xp-immersive", on);
+    try { localStorage.setItem(KEY, on ? "1" : "0"); } catch (e) { /* storage blocked */ }
+    var fs = document.fullscreenElement || document.webkitFullscreenElement;
+    try {
+      if (on && !fs && root.requestFullscreen) root.requestFullscreen().catch(function () {});
+      else if (!on && fs && document.exitFullscreen) document.exitFullscreen().catch(function () {});
+    } catch (e) { /* fullscreen unsupported (iOS Safari): the layout change alone is enough */ }
+    document.querySelectorAll("[data-immersive]").forEach(function (b) { b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    progress();
+  }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-immersive]");
+    if (b) { e.preventDefault(); set(!root.classList.contains("xp-immersive")); }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && root.classList.contains("xp-immersive")) set(false);
+  });
+  document.addEventListener("fullscreenchange", function () {
+    // Leaving fullscreen with the system gesture keeps the calm layout; only the button or Esc exits it.
+    progress();
+  });
+  window.addEventListener("scroll", progress, { passive: true });
+  window.addEventListener("resize", progress);
+
+  function boot() {
+    var saved = false;
+    try { saved = localStorage.getItem(KEY) === "1"; } catch (e) { /* storage blocked */ }
+    if (saved) { ensureChrome(); root.classList.add("xp-immersive"); progress(); }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+
+</script>
+</body>
+</html>

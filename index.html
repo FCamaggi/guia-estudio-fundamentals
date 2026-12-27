@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de estudio · Examen Fundamentals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700;800&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/guia.css">
+<link rel="stylesheet" href="css/expres.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["$", "$"]], displayMath: [["$$", "$$"]], processEscapes: true,
+         macros: { dd: "\\mathrm{d}", ui: ["\\hat{\\mathbf{#1}}", 1] } },
+  svg: { fontCache: "global" },
+  startup: { typeset: false }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+<header class="topbar"><button type="button" class="toc-toggle" aria-controls="toc" aria-expanded="false"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5.5h14M3 10h14M3 14.5h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Índice</span></button><span class="topbar-unit" id="topbar-unit"></span><span class="topbar-prog" id="topbar-prog"></span></header><p class="sr-only" id="sr-status" aria-live="polite"></p>
+<div class="layout">
+<aside class="toc" id="toc" aria-label="Índice">
+<div class="toc-head"><div class="toc-course">Fundamentals · ET1</div>
+<div class="toc-progress"><span id="prog-count">0/0</span> secciones dominadas
+<div class="bar"><div class="bar-fill" id="prog-bar"></div></div></div>
+<div class="toc-search"><input type="search" id="toc-q" placeholder="Buscar sección…" aria-label="Buscar sección en todas las unidades" aria-controls="toc-nav" autocomplete="off">
+<p class="toc-empty" id="toc-empty" hidden>Sin resultados. Se buscan títulos de unidades y secciones; prueba con otra palabra.</p></div></div>
+<nav id="toc-nav" aria-label="Unidades y secciones">
+<div class="toc-block">0 · Antes de estudiar</div>
+<span class="pending"><span class="n">R</span>Mapa del examen, temario y estrategia · pendiente</span>
+<div class="toc-block">M1 · Matemáticas</div>
+<span class="pending"><span class="n">C1-3</span>Cálculo I, II y III · pendiente</span>
+<span class="pending"><span class="n">EDO</span>Ecuaciones Diferenciales · pendiente</span>
+<span class="pending"><span class="n">AL</span>Álgebra Lineal · pendiente</span>
+<span class="pending"><span class="n">PE</span>Probabilidades y Estadística · pendiente</span>
+<div class="toc-block">M2 · Ciencias</div>
+<div class="toc-unit" data-unit="u05">
+<a class="toc-u" href="#u05" data-unit="u05"><span class="n">QUI</span>Química <span class="up" data-unit-progress="u05"></span></a>
+<a class="sub" href="#u05-mapa">Mapa de la unidad</a>
+<a class="sub" href="#u05-t1">Conversión de unidades</a>
+<a class="sub" href="#u05-t2">Estados de la materia y enlaces</a>
+<a class="sub" href="#u05-t3">Equilibrio químico: K y Q</a>
+<a class="sub" href="#u05-t4">Ácidos, bases y pH</a>
+<a class="sub" href="#u05-t5">Redox y celdas electroquímicas</a>
+<a class="sub" href="#u05-ejemplos">Preguntas resueltas</a>
+<a class="sub" href="#u05-errores">Trampas típicas</a>
+<a class="sub" href="#u05-practica">Práctica cronometrada</a>
+<a class="sub" href="#u05-registro">Registro de errores</a>
+<a class="sub" href="#u05-formulas">Tarjeta de fórmulas</a>
+</div>
+<span class="pending"><span class="n">DIN</span>Dinámica · pendiente</span>
+<span class="pending"><span class="n">TER</span>Termodinámica · pendiente</span>
+<span class="pending"><span class="n">EYM</span>Electricidad y Magnetismo · pendiente</span>
+<div class="toc-block">M3 · Ingeniería</div>
+<span class="pending"><span class="n">ECO</span>Economía · pendiente</span>
+<span class="pending"><span class="n">COM</span>Computación · pendiente</span>
+<span class="pending"><span class="n">ETI</span>Ética · pendiente</span>
+<div class="toc-block">E · Simulacros</div>
+<span class="pending"><span class="n">S1</span>Simulacro M1 Matemáticas 1 · pendiente</span>
+<span class="pending"><span class="n">S2</span>Simulacro M1 Matemáticas 2 · pendiente</span>
+<span class="pending"><span class="n">S3</span>Simulacro M2 Ciencias 1 · pendiente</span>
+<span class="pending"><span class="n">S4</span>Simulacro M2 Ciencias 2 · pendiente</span>
+<span class="pending"><span class="n">S5</span>Simulacro M3 Ingeniería 1 · pendiente</span>
+<span class="pending"><span class="n">S6</span>Simulacro M3 Ingeniería 2 · pendiente</span>
+</nav>
+</aside>
+<div class="toc-scrim" hidden></div>
+<main id="top">
+<div id="unit-host" tabindex="-1"></div>
+<template id="tpl-u05" data-unit="u05">
+<!-- Generado por scripts/gen_unit.py desde unidades/src/u05.py. Editar el .py, no este archivo. -->
+<section class="unit" id="u05" data-num="QUI" data-title="Química">
+  <header class="unit-head"><span class="unit-num">QUI</span><h1>Química</h1><span class="unit-weight">12 preguntas de 48 en el módulo 2 · unos 52 minutos</span></header>
+
+<section class="sec" id="u05-mapa" data-block="mapa" data-title="Mapa de la unidad">
+  <h2>Mapa de la unidad</h2>
+  <div class="key"><b>Idea central.</b> Química en el Fundamentals son preguntas cortas: una conversión, leer un diagrama, decidir hacia dónde va un equilibrio, sacar un pH o un potencial. Casi nunca hay más de dos pasos de cálculo, así que lo que más puntos da es tener claras las definiciones y no caer en las alternativas trampa.</div>
+  <div class="goals"><div class="goals-t">Al terminar deberías poder</div><ul><li>Convertir unidades de masa, volumen, presión y concentración sin perder potencias de 10.</li><li>Leer un diagrama de fases o una curva de presión de vapor y decir en qué estado está una sustancia.</li><li>Escribir Kc o Qc, compararlos y predecir hacia dónde se desplaza un equilibrio.</li><li>Calcular el pH de un ácido o base fuerte, de un ácido débil y de un buffer.</li><li>Identificar oxidación y reducción, balancear una semirreacción en medio ácido y calcular E°, ΔG° y K de una celda.</li></ul></div>
+  <div class="exam-map"><h3>Qué pregunta el examen</h3><ul><li>Conversión de unidades (indicador 1.2): densidad por volumen, atm a mmHg, mL a L. Una pregunta casi segura y de 1 minuto.</li><li>Estados de la materia (3.2) y enlaces (3.3): diagrama de fases, presión de vapor contra temperatura, punto de ebullición en altura, tipos de sólido.</li><li>Equilibrio (6.1 a 6.3): expresión de Kc, qué cambia K, comparar Qc con Kc.</li><li>Ácidos y bases (7.1, 7.3, 7.4): electrolito fuerte o débil, qué sustancia sube o baja el pH, pH de ácido débil, dilución.</li><li>Redox y celdas (9.1 a 9.4): balancear en medio ácido, ánodo y cátodo, potencial de celda, electrodo estándar de hidrógeno.</li><li>Para practicar con preguntas oficiales: Guía 1'2027 P28 a P33, Guía 2'2026 P28 a P33 y Guía 2'2025 P28 a P33 (en tu repo privado).</li></ul></div>
+  <details class="prereq"><summary>Constantes que conviene saber de memoria</summary><p>$R = 0{,}08206$ L·atm/(mol·K) $= 8{,}314$ J/(mol·K), $F = 96\,485$ C/mol, 1 atm $= 760$ mmHg $= 101{,}325$ kPa, $K_w = 1{,}0\times10^{-14}$ a 25 °C, $T[\mathrm{K}] = T[°\mathrm{C}] + 273{,}15$. Están en el Handbook (Units and Conversion Factors, p. 1 a 3, y Chemistry, p. 85), pero buscarlas cuesta tiempo.</p></details>
+</section>
+
+<section class="sec" id="u05-t1" data-block="teoria" data-title="Conversión de unidades">
+  <div class="sec-head"><h2>Conversión de unidades</h2><button type="button" class="master" data-sec="u05-t1" data-unit="u05" aria-pressed="false">Marcar como dominado</button></div>
+  <p>La pregunta típica entrega un dato en una unidad y pide otra. El método que no falla es multiplicar por factores que valen 1, escribiendo las unidades para que se cancelen.</p><div class="eq key"><div class="lbl">Densidad, moles y molaridad</div>$$\rho = \frac{m}{V},\qquad n = \frac{m}{M},\qquad C = \frac{n}{V_{\text{disolución}}\,[\mathrm{L}]}$$<div class="note">$\rho$ en g/mL o g/L (1 g/mL = 1000 g/L), $M$ masa molar en g/mol, $C$ en mol/L.</div></div><div class="eq key"><div class="lbl">Dilución</div>$$C_1 V_1 = C_2 V_2$$<div class="note">Los moles de soluto no cambian al agregar solvente. Diluir 10 veces divide la concentración por 10.</div></div><div class="why"><b>Atajo:</b> antes de calcular, decide si el resultado debe ser mayor o menor que el dato. 0,892 atm en mmHg tiene que ser un número cercano a 700, no a 1. Eso descarta dos alternativas sin calcular.</div>
+  <p class="hb"><b>FE Handbook 10.1:</b> Units and Conversion Factors (p. 1 a 3) para prefijos y equivalencias de presión.</p>
+</section>
+<section class="sec" id="u05-t2" data-block="teoria" data-title="Estados de la materia y enlaces">
+  <div class="sec-head"><h2>Estados de la materia y enlaces</h2><button type="button" class="master" data-sec="u05-t2" data-unit="u05" aria-pressed="false">Marcar como dominado</button></div>
+  <p><b>Presión de vapor.</b> Un líquido hierve cuando su presión de vapor iguala a la presión externa. Por eso en altura (menor presión) el agua hierve bajo 100 °C y en una olla a presión hierve sobre 100 °C. El punto de ebullición <i>normal</i> es el de 1 atm.</p>
+<p>Una sustancia con mayor presión de vapor a la misma temperatura es más volátil: tiene fuerzas intermoleculares más débiles y menor punto de ebullición normal.</p>
+<p><b>Diagrama de fases.</b> Ejes presión contra temperatura. Las curvas separan sólido, líquido y gas; sobre una curva coexisten dos fases. El punto triple es donde coexisten tres fases (una sustancia puede tener más de uno si tiene varias fases sólidas, como el carbono con grafito y diamante). Sobre el punto crítico no se distingue líquido de gas. Para leerlo: ubica el punto (T, P) y mira en qué región cae; moverse horizontalmente es cambiar la temperatura a presión constante.</p>
+<p><b>Tipos de sólido.</b></p>
+<ul><li><b>Iónico</b> (NaCl): alto punto de fusión, no conduce sólido, sí fundido o disuelto.</li>
+<li><b>Covalente reticular</b> (diamante, SiO₂): muy duro, punto de fusión muy alto, no conduce (el grafito es la excepción).</li>
+<li><b>Metálico</b>: conduce en estado sólido, maleable.</li>
+<li><b>Molecular</b> (hielo, CO₂ sólido): punto de fusión bajo, unido por fuerzas intermoleculares (dispersión, dipolo, puente de hidrógeno).</li></ul>
+<p><b>Celdas cúbicas.</b> Átomos por celda y número de coordinación: cúbica simple 1 y 6, centrada en el cuerpo 2 y 8, centrada en las caras 4 y 12. Cada vértice aporta 1/8, cada cara 1/2 y el centro 1.</p>
+  <p class="hb"><b>FE Handbook 10.1:</b> Materials Science/Structure of Matter (p. 94 en adelante) tiene celdas cristalinas; los diagramas de fase de cada pregunta vienen en el enunciado.</p>
+</section>
+<section class="sec" id="u05-t3" data-block="teoria" data-title="Equilibrio químico: K y Q">
+  <div class="sec-head"><h2>Equilibrio químico: K y Q</h2><button type="button" class="master" data-sec="u05-t3" data-unit="u05" aria-pressed="false">Marcar como dominado</button></div>
+  <p>Para $aA + bB \rightleftharpoons cC + dD$:</p><div class="eq key"><div class="lbl">Constante de equilibrio y cociente de reacción</div>$$K_c = \frac{[C]^c[D]^d}{[A]^a[B]^b}\ \text{(en equilibrio)},\qquad Q_c = \text{la misma expresión con las concentraciones del instante}$$<div class="note">Sólidos y líquidos puros no aparecen. Para gases, $K_p = K_c (RT)^{\Delta n}$ con $\Delta n$ = moles de gas de productos menos reactivos.</div></div><ul><li>$Q_c &lt; K_c$: faltan productos, la reacción avanza hacia los productos.</li>
+<li>$Q_c &gt; K_c$: sobran productos, avanza hacia los reactivos.</li>
+<li>$Q_c = K_c$: está en equilibrio.</li></ul>
+<p><b>Qué cambia K:</b> solo la temperatura. Cambiar concentraciones, presión o agregar catalizador desplaza el equilibrio (cambia Q) pero no el valor de K. Si la reacción es exotérmica, subir T baja K; si es endotérmica, subir T sube K.</p>
+<p><b>Le Chatelier:</b> el sistema responde contra la perturbación. Agregar reactivo lo empuja hacia productos; aumentar la presión (reducir volumen) lo empuja hacia el lado con menos moles de gas.</p>
+  <p class="hb"><b>FE Handbook 10.1:</b> Chemistry and Biology, Equilibrium Constant of a Chemical Reaction (p. 85).</p>
+</section>
+<section class="sec" id="u05-t4" data-block="teoria" data-title="Ácidos, bases y pH">
+  <div class="sec-head"><h2>Ácidos, bases y pH</h2><button type="button" class="master" data-sec="u05-t4" data-unit="u05" aria-pressed="false">Marcar como dominado</button></div>
+  <p><b>Electrolitos.</b> Fuerte: se disocia completamente (HCl, HNO₃, H₂SO₄, NaOH, KOH, sales solubles como NaCl). Débil: se disocia parcialmente y queda en equilibrio (ácido acético, HCN, NH₃). No electrolito: no forma iones (azúcar, CH₄, etanol).</p><div class="eq key"><div class="lbl">pH y agua</div>$$\mathrm{pH} = -\log[\mathrm{H^+}],\qquad \mathrm{pOH} = -\log[\mathrm{OH^-}],\qquad \mathrm{pH} + \mathrm{pOH} = 14 \ (25\ °\mathrm{C})$$</div><ul><li><b>Ácido fuerte</b> $C$: $[\mathrm{H^+}] = C$. Base fuerte: $[\mathrm{OH^-}] = C$.</li>
+<li><b>Ácido débil</b> $C$ con $K_a$: $[\mathrm{H^+}] \approx \sqrt{K_a C}$, válido si $K_a$ es mucho menor que $C$ (el porcentaje disociado queda bajo 5 %).</li>
+<li>A igual concentración, el ácido con <b>menor pH tiene mayor $K_a$</b> (es más fuerte).</li></ul><div class="eq key"><div class="lbl">Buffer (Henderson-Hasselbalch)</div>$$\mathrm{pH} = \mathrm{p}K_a + \log\frac{[\text{base conjugada}]}{[\text{ácido}]}$$<div class="note">Mezcla de un ácido débil con su sal (o base débil con su sal). Si las dos concentraciones son iguales, pH = pKa.</div></div><p><b>Sales:</b> la sal de ácido fuerte y base fuerte es neutra (NaCl, KCl). La de base débil y ácido fuerte es ácida (NH₄Cl). La de ácido débil y base fuerte es básica (NaCN, CH₃COONa).</p>
+<div class="why"><b>Atajo para "qué sube el pH":</b> sube el pH lo que es base o forma OH⁻ (NH₃, NaOH, sales de ácido débil). Lo baja lo que es ácido (HCl, CO₂). No lo cambian las sales neutras ni lo que no se ioniza.</div>
+  <p class="hb"><b>FE Handbook 10.1:</b> Chemistry and Biology, Acids, Bases, and pH (p. 86).</p>
+</section>
+<section class="sec" id="u05-t5" data-block="teoria" data-title="Redox y celdas electroquímicas">
+  <div class="sec-head"><h2>Redox y celdas electroquímicas</h2><button type="button" class="master" data-sec="u05-t5" data-unit="u05" aria-pressed="false">Marcar como dominado</button></div>
+  <p><b>Oxidación</b> es perder electrones (el número de oxidación sube); <b>reducción</b> es ganarlos (baja). La especie que se oxida es el agente reductor y la que se reduce es el agente oxidante.</p>
+<p><b>Balancear en medio ácido</b>, para cada semirreacción: (1) balancea el átomo central, (2) balancea O con H₂O, (3) balancea H con H⁺, (4) balancea carga con e⁻. Ejemplo: $\mathrm{NO_3^-} \to \mathrm{NO}$ necesita 2 H₂O a la derecha, 4 H⁺ a la izquierda y 3 e⁻ a la izquierda.</p>
+<p><b>Celda galvánica.</b> En el ánodo ocurre la oxidación y en el cátodo la reducción. Los electrones van del ánodo al cátodo por el circuito externo. En la notación $\mathrm{Zn|Zn^{2+}||Cu^{2+}|Cu}$ el ánodo va a la izquierda.</p><div class="eq key"><div class="lbl">Potencial, energía libre y K</div>$$E^\circ_{\text{celda}} = E^\circ_{\text{cátodo}} - E^\circ_{\text{ánodo}},\qquad \Delta G^\circ = -nFE^\circ = -RT\ln K$$<div class="note">Los $E^\circ$ son potenciales de reducción tabulados. Una celda espontánea tiene $E^\circ &gt; 0$, $\Delta G^\circ &lt; 0$ y $K &gt; 1$. $n$ son los electrones transferidos en la reacción balanceada.</div></div><div class="eq key"><div class="lbl">Ecuación de Nernst</div>$$E = E^\circ - \frac{RT}{nF}\ln Q = E^\circ - \frac{0{,}0592}{n}\log Q \ (25\ °\mathrm{C})$$</div><p><b>Electrodo estándar de hidrógeno (EEH):</b> platino sumergido en H⁺ 1 mol/L con H₂ burbujeando a 1 atm. Por definición su potencial es 0,00 V y es la referencia para todos los potenciales estándar.</p>
+<div class="why"><b>Cuidado:</b> multiplicar una semirreacción por 2 para igualar electrones <b>no</b> multiplica su E°. El potencial no depende de la cantidad.</div>
+  <p class="hb"><b>FE Handbook 10.1:</b> Chemistry and Biology, Nernst Equation (p. 86) y tabla de potenciales estándar en Electrochemistry (p. 92).</p>
+</section>
+
+<section class="sec" id="u05-ejemplos" data-block="ejemplos" data-title="Preguntas resueltas">
+  <div class="sec-head"><h2>Preguntas resueltas</h2><button type="button" class="master" data-sec="u05-ejemplos" data-unit="u05" aria-pressed="false">Marcar como dominado</button></div>
+  <p>Preguntas propias con el mismo formato y nivel que las del examen. Intenta cada una con cronómetro antes de abrir los pasos.</p>
+
+  <div class="prob" id="u05-e1" data-kind="ejemplo" data-diff="1">
+    <div class="prob-head"><span class="tag">Pregunta 1</span><span class="ptitle">Presión en kPa a mmHg</span><span class="diff">dificultad 1/3</span></div>
+    <p class="stmt">Un manómetro marca una presión absoluta de 98,0 kPa. ¿Cuál es esa presión en mmHg?</p>
+    <ol class="alts"><li><b>a)</b> 735 mmHg</li><li><b>b)</b> 98,0 mmHg</li><li><b>c)</b> 7,35·10⁴ mmHg</li><li><b>d)</b> 0,967 mmHg</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> 98 kPa es un poco menos que 1 atm (101,3 kPa), así que el resultado debe ser algo menos que 760 mmHg.</div>
+    <ol class="reveal">
+      <li class="hint">Pasa primero a atm y después a mmHg.</li>
+      <li><span class="rl">Paso 1 · A atm</span><p class="do"><b>Qué hago:</b> $98{,}0 / 101{,}325 = 0{,}967$ atm.</p><p><b>Por qué:</b> 1 atm = 101,325 kPa.</p></li><li><span class="rl">Paso 2 · A mmHg</span><p class="do"><b>Qué hago:</b> $0{,}967 \times 760 = 735$ mmHg.</p><p><b>Por qué:</b> 1 atm = 760 mmHg.</p></li>
+      <li class="final">Respuesta: <b>a)</b> 735 mmHg.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) deja el número sin convertir. d) es el valor en atm con la unidad equivocada. c) multiplica por 760 sin dividir por 101,3.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u05-e2" data-kind="ejemplo" data-diff="1">
+    <div class="prob-head"><span class="tag">Pregunta 2</span><span class="ptitle">Volatilidad y punto de ebullición</span><span class="diff">dificultad 1/3</span></div>
+    <p class="stmt">A 25 °C el líquido X tiene una presión de vapor de 300 mmHg y el líquido Y de 50 mmHg. ¿Cuál afirmación es CORRECTA?</p>
+    <ol class="alts"><li><b>a)</b> Y tiene menor punto de ebullición normal que X.</li><li><b>b)</b> X tiene fuerzas intermoleculares más débiles que Y.</li><li><b>c)</b> A 1 atm y 25 °C, X está en fase gaseosa.</li><li><b>d)</b> Ambos hierven a la misma temperatura porque están a la misma presión externa.</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Más presión de vapor significa que las moléculas escapan con más facilidad.</div>
+    <ol class="reveal">
+      <li class="hint">Relaciona presión de vapor con fuerzas intermoleculares y con el punto de ebullición.</li>
+      <li><span class="rl">Paso 1 · Interpretar</span><p class="do"><b>Qué hago:</b> X es más volátil que Y.</p><p><b>Por qué:</b> A la misma temperatura, X genera más vapor: sus moléculas se atraen menos.</p></li><li><span class="rl">Paso 2 · Revisar cada alternativa</span><p class="do"><b>Qué hago:</b> X necesita menos calentamiento para llegar a 760 mmHg, así que hierve antes que Y.</p><p><b>Por qué:</b> Un líquido hierve cuando su presión de vapor iguala la externa.</p></li>
+      <li class="final">Respuesta: <b>b)</b> X tiene fuerzas intermoleculares más débiles.</li>
+      <li class="check"><b>Las otras alternativas:</b> a) es al revés: X hierve a menor temperatura. c) 300 mmHg es menor que 760 mmHg, así que X sigue líquido. d) cada líquido llega a 760 mmHg a una temperatura distinta.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u05-e3" data-kind="ejemplo" data-diff="1">
+    <div class="prob-head"><span class="tag">Pregunta 3</span><span class="ptitle">Celda cúbica centrada en el cuerpo</span><span class="diff">dificultad 1/3</span></div>
+    <p class="stmt">Un metal cristaliza en una red cúbica centrada en el cuerpo. ¿Cuántos átomos hay por celda unitaria y cuál es el número de coordinación?</p>
+    <ol class="alts"><li><b>a)</b> 1 átomo y coordinación 6</li><li><b>b)</b> 2 átomos y coordinación 8</li><li><b>c)</b> 4 átomos y coordinación 12</li><li><b>d)</b> 9 átomos y coordinación 8</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Los átomos de los vértices se comparten entre 8 celdas.</div>
+    <ol class="reveal">
+      <li class="hint">Cuenta cuánto aporta cada posición a la celda.</li>
+      <li><span class="rl">Paso 1 · Contar</span><p class="do"><b>Qué hago:</b> 8 vértices × 1/8 + 1 centro × 1 = 2 átomos.</p><p><b>Por qué:</b> Cada vértice pertenece a 8 celdas vecinas.</p></li><li><span class="rl">Paso 2 · Coordinación</span><p class="do"><b>Qué hago:</b> El átomo central toca a los 8 de los vértices.</p><p><b>Por qué:</b> Número de coordinación = vecinos más cercanos.</p></li>
+      <li class="final">Respuesta: <b>b)</b> 2 átomos por celda, coordinación 8.</li>
+      <li class="check"><b>Las otras alternativas:</b> a) es la cúbica simple. c) es la centrada en las caras. d) cuenta los vértices como enteros.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u05-e4" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 4</span><span class="ptitle">Qc contra Kc</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">Para $2\mathrm{SO_2(g)} + \mathrm{O_2(g)} \rightleftharpoons 2\mathrm{SO_3(g)}$, $K_c = 280$ a cierta temperatura. En un instante $[\mathrm{SO_2}] = 0{,}10$ M, $[\mathrm{O_2}] = 0{,}050$ M y $[\mathrm{SO_3}] = 0{,}20$ M. ¿Cuál afirmación es CORRECTA?</p>
+    <ol class="alts"><li><b>a)</b> $Q_c = 40$ y la reacción avanza hacia los reactivos.</li><li><b>b)</b> $Q_c = 80$ y la reacción avanza hacia los productos.</li><li><b>c)</b> $Q_c = 80$ y la reacción avanza hacia los reactivos.</li><li><b>d)</b> El sistema está en equilibrio.</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Los coeficientes estequiométricos son exponentes.</div>
+    <ol class="reveal">
+      <li class="hint">Escribe Qc con los exponentes y compara con 280.</li>
+      <li><span class="rl">Paso 1 · Expresión</span><p class="do"><b>Qué hago:</b> $Q_c = \dfrac{[\mathrm{SO_3}]^2}{[\mathrm{SO_2}]^2[\mathrm{O_2}]}$.</p><p><b>Por qué:</b> Productos sobre reactivos, cada uno elevado a su coeficiente.</p></li><li><span class="rl">Paso 2 · Valor</span><p class="do"><b>Qué hago:</b> $Q_c = \dfrac{0{,}04}{0{,}01 \times 0{,}05} = 80$.</p><p><b>Por qué:</b> Reemplazo directo.</p></li><li><span class="rl">Paso 3 · Comparar</span><p class="do"><b>Qué hago:</b> $80 &lt; 280$: faltan productos.</p><p><b>Por qué:</b> Si Q es menor que K, la reacción avanza hacia los productos.</p></li>
+      <li class="final">Respuesta: <b>b)</b> Qc = 80 y avanza hacia los productos.</li>
+      <li class="check"><b>Las otras alternativas:</b> a) olvida los exponentes (0,20/(0,10·0,05) = 40) y además invierte el sentido. c) calcula bien Q pero invierte la regla. d) Q es distinto de K.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u05-e5" data-kind="ejemplo" data-diff="1">
+    <div class="prob-head"><span class="tag">Pregunta 5</span><span class="ptitle">Qué cambia el valor de K</span><span class="diff">dificultad 1/3</span></div>
+    <p class="stmt">La reacción $\mathrm{N_2(g)} + 3\mathrm{H_2(g)} \rightleftharpoons 2\mathrm{NH_3(g)}$ es exotérmica. ¿Cuál de estos cambios modifica el valor de $K_c$?</p>
+    <ol class="alts"><li><b>a)</b> Agregar más N₂.</li><li><b>b)</b> Reducir el volumen del recipiente a la mitad.</li><li><b>c)</b> Agregar un catalizador.</li><li><b>d)</b> Aumentar la temperatura.</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Solo una variable aparece en la dependencia de K.</div>
+    <ol class="reveal">
+      <li class="hint">K es una constante a temperatura fija.</li>
+      <li><span class="rl">Paso 1 · Regla</span><p class="do"><b>Qué hago:</b> Solo la temperatura cambia K.</p><p><b>Por qué:</b> Concentraciones y presión cambian Q, no K; el catalizador solo acelera.</p></li><li><span class="rl">Paso 2 · Sentido</span><p class="do"><b>Qué hago:</b> Como es exotérmica, al subir T el valor de K disminuye.</p><p><b>Por qué:</b> El calor actúa como un producto: calentar empuja hacia los reactivos.</p></li>
+      <li class="final">Respuesta: <b>d)</b> Aumentar la temperatura (K disminuye).</li>
+      <li class="check"><b>Las otras alternativas:</b> a) y b) desplazan el equilibrio hacia NH₃, pero K queda igual. c) el catalizador acelera la llegada al equilibrio sin cambiarlo.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u05-e6" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 6</span><span class="ptitle">pH de un ácido débil</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">Calcule el pH de una disolución de ácido acético 0,10 mol/L. $K_a = 1{,}8\cdot10^{-5}$.</p>
+    <ol class="alts"><li><b>a)</b> 1,00</li><li><b>b)</b> 2,87</li><li><b>c)</b> 4,74</li><li><b>d)</b> 5,74</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Es un ácido débil: el pH tiene que ser mayor que el de un ácido fuerte de la misma concentración (pH 1).</div>
+    <ol class="reveal">
+      <li class="hint">Usa $[\mathrm{H^+}] \approx \sqrt{K_a C}$ y verifica la aproximación.</li>
+      <li><span class="rl">Paso 1 · H⁺</span><p class="do"><b>Qué hago:</b> $[\mathrm{H^+}] = \sqrt{1{,}8\cdot10^{-5} \times 0{,}10} = 1{,}34\cdot10^{-3}$ M.</p><p><b>Por qué:</b> Del equilibrio $K_a = x^2/(C-x)$ con $x$ pequeño frente a $C$.</p></li><li><span class="rl">Paso 2 · Verificar</span><p class="do"><b>Qué hago:</b> $1{,}34\cdot10^{-3}/0{,}10 = 1{,}3\,\%$, menor que 5 %.</p><p><b>Por qué:</b> La aproximación vale.</p></li><li><span class="rl">Paso 3 · pH</span><p class="do"><b>Qué hago:</b> $-\log(1{,}34\cdot10^{-3}) = 2{,}87$.</p><p><b>Por qué:</b> Definición de pH.</p></li>
+      <li class="final">Respuesta: <b>b)</b> pH = 2,87.</li>
+      <li class="check"><b>Las otras alternativas:</b> a) trata el ácido como fuerte. c) es el pKa, que es el pH de un buffer con partes iguales. d) usa $\sqrt{K_a}$ sin la concentración (o se equivoca de potencia).</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u05-e7" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 7</span><span class="ptitle">pH de un buffer</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">Un buffer contiene ácido acético 0,20 M y acetato de sodio 0,10 M. Si el pKa del ácido acético es 4,74, ¿cuál es el pH?</p>
+    <ol class="alts"><li><b>a)</b> 4,44</li><li><b>b)</b> 4,74</li><li><b>c)</b> 5,04</li><li><b>d)</b> 2,72</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Hay más ácido que base, así que el pH queda bajo el pKa.</div>
+    <ol class="reveal">
+      <li class="hint">Henderson-Hasselbalch con base sobre ácido.</li>
+      <li><span class="rl">Paso 1 · Razón</span><p class="do"><b>Qué hago:</b> $[\text{base}]/[\text{ácido}] = 0{,}10/0{,}20 = 0{,}5$.</p><p><b>Por qué:</b> El acetato es la base conjugada.</p></li><li><span class="rl">Paso 2 · pH</span><p class="do"><b>Qué hago:</b> $4{,}74 + \log 0{,}5 = 4{,}74 - 0{,}30 = 4{,}44$.</p><p><b>Por qué:</b> $\log 0{,}5 = -0{,}30$.</p></li>
+      <li class="final">Respuesta: <b>a)</b> pH = 4,44.</li>
+      <li class="check"><b>Las otras alternativas:</b> c) invierte la razón (ácido sobre base). b) supone concentraciones iguales. d) ignora la sal y calcula el pH del ácido solo.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u05-e8" data-kind="ejemplo" data-diff="3">
+    <div class="prob-head"><span class="tag">Pregunta 8</span><span class="ptitle">Energía libre de una celda</span><span class="diff">dificultad 3/3</span></div>
+    <p class="stmt">Una celda galvánica usa las semirreacciones $\mathrm{Ag^+ + e^- \to Ag}$, $E^\circ = 0{,}80$ V, y $\mathrm{Cu^{2+} + 2e^- \to Cu}$, $E^\circ = 0{,}34$ V. ¿Cuál es el $\Delta G^\circ$ de la reacción espontánea, con F = 96 485 C/mol?</p>
+    <ol class="alts"><li><b>a)</b> −88,8 kJ</li><li><b>b)</b> −44,4 kJ</li><li><b>c)</b> +88,8 kJ</li><li><b>d)</b> −220 kJ</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Una reacción espontánea tiene ΔG° negativo: descarta la alternativa positiva.</div>
+    <ol class="reveal">
+      <li class="hint">El cátodo es el de mayor E° de reducción. Iguala electrones para saber n.</li>
+      <li><span class="rl">Paso 1 · Cátodo y ánodo</span><p class="do"><b>Qué hago:</b> Se reduce Ag⁺ (0,80 V) y se oxida Cu (0,34 V).</p><p><b>Por qué:</b> El mayor potencial de reducción gana.</p></li><li><span class="rl">Paso 2 · E° y n</span><p class="do"><b>Qué hago:</b> $E^\circ = 0{,}80 - 0{,}34 = 0{,}46$ V. Reacción: $\mathrm{Cu + 2Ag^+ \to Cu^{2+} + 2Ag}$, $n = 2$.</p><p><b>Por qué:</b> Hay que multiplicar la de plata por 2, pero su E° no cambia.</p></li><li><span class="rl">Paso 3 · ΔG°</span><p class="do"><b>Qué hago:</b> $\Delta G^\circ = -2 \times 96\,485 \times 0{,}46 = -88\,800$ J.</p><p><b>Por qué:</b> $\Delta G^\circ = -nFE^\circ$.</p></li>
+      <li class="final">Respuesta: <b>a)</b> ΔG° ≈ −88,8 kJ.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) usa n = 1. c) cambia el signo. d) suma los potenciales (0,80 + 0,34 = 1,14 V) en vez de restarlos.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+</section>
+
+<section class="sec" id="u05-errores" data-block="errores" data-title="Trampas típicas">
+  <div class="sec-head"><h2>Trampas típicas</h2><button type="button" class="master" data-sec="u05-errores" data-unit="u05" aria-pressed="false">Marcar como dominado</button></div>
+  <div class="trap"><b>Olvidar los exponentes en Qc o Kc.</b> El coeficiente estequiométrico es exponente. En las alternativas casi siempre aparece el valor calculado sin exponentes. Escribe la expresión completa antes de reemplazar.</div><div class="trap"><b>Incluir sólidos o líquidos puros en K.</b> Su concentración no cambia y no entra en la expresión. Para $\mathrm{CaCO_3(s) \rightleftharpoons CaO(s) + CO_2(g)}$, $K_c = [\mathrm{CO_2}]$. Las alternativas trampa ponen el sólido en el denominador.</div><div class="trap"><b>Creer que K cambia con la concentración.</b> K solo depende de la temperatura. Si una alternativa dice que K cambia al agregar reactivo o al comprimir, es falsa. Q sí cambia.</div><div class="trap"><b>Tratar un ácido débil como fuerte.</b> Si te dan Ka, el ácido es débil y $[\mathrm{H^+}] \neq C$. El pH 'redondo' (por ejemplo 1,7 para 0,02 M) suele ser la alternativa trampa.</div><div class="trap"><b>Multiplicar E° al igualar electrones.</b> Al multiplicar una semirreacción por 2, el potencial no se multiplica. Sí cambia n, que entra en ΔG° y en Nernst.</div><div class="trap"><b>Confundir signo de E°celda.</b> E°celda = E°cátodo − E°ánodo, ambos como potenciales de reducción. Si una alternativa da un E° negativo para la pila que funciona, está invertida.</div>
+</section>
+
+<section class="sec" id="u05-practica" data-block="practica" data-title="Práctica cronometrada">
+  <div class="sec-head"><h2>Práctica cronometrada</h2><button type="button" class="master" data-sec="u05-practica" data-unit="u05" aria-pressed="false">Marcar como dominado</button></div>
+  <p>10 preguntas en 43 minutos, el ritmo del módulo 2 (4,3 minutos por pregunta). Usa solo la Casio fx-82MS y el FE Handbook. Inicia el reloj, responde todo y recién después mira la corrección de cada una.</p>
+  <div class="simulacro" id="u05-crono" data-minutes="43" data-total="10">
+    <div class="sim-bar"><div><span class="eb-lbl">Tiempo</span> <span class="sim-time"></span></div>
+      <div class="eb-btns"><button type="button" class="sim-start primary">Iniciar</button><button type="button" class="sim-reset">Reiniciar</button></div></div>
+  </div>
+  <div class="quiz" id="u05-quiz-1">
+    <div class="q" data-correct="a">
+      <p class="qt">1. Un gas tiene una densidad de 1,25 g/L. ¿Qué masa hay en 2,50 L?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 3,13 g</button><button type="button" data-o="b"><b>b)</b> 2,00 g</button><button type="button" data-o="c"><b>c)</b> 0,500 g</button><button type="button" data-o="d"><b>d)</b> 3125 g</button></div>
+      <p class="fb" data-o="a">Correcta: m = ρV = 1,25 × 2,50 = 3,13 g.</p><p class="fb" data-o="b">Divide V por ρ en vez de multiplicar.</p><p class="fb" data-o="c">Divide ρ por V.</p><p class="fb" data-o="d">Convierte L a mL sin cambiar la densidad a g/mL.</p>
+    </div>
+    <div class="q" data-correct="b">
+      <p class="qt">2. Se diluyen 50 mL de HNO₃ 2,0 mol/L hasta un volumen final de 400 mL. ¿Cuál es la concentración final?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 16 mol/L</button><button type="button" data-o="b"><b>b)</b> 0,25 mol/L</button><button type="button" data-o="c"><b>c)</b> 0,50 mol/L</button><button type="button" data-o="d"><b>d)</b> 1,0 mol/L</button></div>
+      <p class="fb" data-o="a">Al diluir la concentración baja, no sube.</p><p class="fb" data-o="b">Correcta: C₂ = 2,0 × 50/400 = 0,25 mol/L.</p><p class="fb" data-o="c">Usa 200 mL en vez de 400 mL.</p><p class="fb" data-o="d">Divide por 2 sin usar los volúmenes.</p>
+    </div>
+    <div class="q" data-correct="c">
+      <p class="qt">3. ¿Cuántos moles hay en 9,0 g de agua (M = 18 g/mol)?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 162 mol</button><button type="button" data-o="b"><b>b)</b> 2,0 mol</button><button type="button" data-o="c"><b>c)</b> 0,50 mol</button><button type="button" data-o="d"><b>d)</b> 0,050 mol</button></div>
+      <p class="fb" data-o="a">Multiplica masa por masa molar.</p><p class="fb" data-o="b">Divide M por m.</p><p class="fb" data-o="c">Correcta: n = 9,0/18 = 0,50 mol.</p><p class="fb" data-o="d">Error de potencia de 10.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">4. En una olla a presión, la presión sobre el agua llega a unas 2 atm. ¿Qué pasa con su temperatura de ebullición?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> Es mayor que 100 °C.</button><button type="button" data-o="b"><b>b)</b> Es menor que 100 °C.</button><button type="button" data-o="c"><b>c)</b> Sigue siendo 100 °C.</button><button type="button" data-o="d"><b>d)</b> El agua ya no puede hervir.</button></div>
+      <p class="fb" data-o="a">Correcta: el agua hierve cuando su presión de vapor iguala la externa; con 2 atm externas necesita más temperatura.</p><p class="fb" data-o="b">Eso pasa en altura, con menor presión.</p><p class="fb" data-o="c">100 °C es el punto de ebullición a 1 atm.</p><p class="fb" data-o="d">Hierve, pero a mayor temperatura.</p>
+    </div>
+    <div class="q" data-correct="c">
+      <p class="qt">5. Un sólido no conduce la electricidad, pero fundido o disuelto en agua sí conduce, y tiene un punto de fusión alto. ¿Qué tipo de sólido es?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> Metálico</button><button type="button" data-o="b"><b>b)</b> Molecular</button><button type="button" data-o="c"><b>c)</b> Iónico</button><button type="button" data-o="d"><b>d)</b> Covalente reticular</button></div>
+      <p class="fb" data-o="a">Un metal conduce también en estado sólido.</p><p class="fb" data-o="b">Un sólido molecular tiene punto de fusión bajo y no forma iones.</p><p class="fb" data-o="c">Correcta: los iones quedan fijos en el sólido y se mueven al fundir o disolver.</p><p class="fb" data-o="d">No conduce ni sólido ni fundido (salvo el grafito).</p>
+    </div>
+    <div class="q" data-correct="b">
+      <p class="qt">6. ¿Cuál es la expresión de $K_c$ para $\mathrm{CaCO_3(s) \rightleftharpoons CaO(s) + CO_2(g)}$?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> $K_c = [\mathrm{CaO}][\mathrm{CO_2}]/[\mathrm{CaCO_3}]$</button><button type="button" data-o="b"><b>b)</b> $K_c = [\mathrm{CO_2}]$</button><button type="button" data-o="c"><b>c)</b> $K_c = 1/[\mathrm{CO_2}]$</button><button type="button" data-o="d"><b>d)</b> $K_c = [\mathrm{CaO}]/[\mathrm{CaCO_3}]$</button></div>
+      <p class="fb" data-o="a">Incluye los sólidos, que no entran en K.</p><p class="fb" data-o="b">Correcta: solo el gas aparece en la expresión.</p><p class="fb" data-o="c">Es la expresión de la reacción inversa.</p><p class="fb" data-o="d">Deja solo los sólidos, justo lo contrario.</p>
+    </div>
+    <div class="q" data-correct="c">
+      <p class="qt">7. Para una reacción $K_c = 0{,}50$ y en un instante $Q_c = 2{,}0$. ¿Qué ocurre?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> Está en equilibrio.</button><button type="button" data-o="b"><b>b)</b> Avanza hacia los productos.</button><button type="button" data-o="c"><b>c)</b> Avanza hacia los reactivos.</button><button type="button" data-o="d"><b>d)</b> K aumenta hasta 2,0.</button></div>
+      <p class="fb" data-o="a">Q es distinto de K.</p><p class="fb" data-o="b">Eso ocurre si Q es menor que K.</p><p class="fb" data-o="c">Correcta: Q mayor que K significa exceso de productos, así que se consumen.</p><p class="fb" data-o="d">K no cambia a temperatura constante.</p>
+    </div>
+    <div class="q" data-correct="c">
+      <p class="qt">8. ¿Cuál es el pH de una disolución de NaOH 0,010 mol/L a 25 °C?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 2,0</button><button type="button" data-o="b"><b>b)</b> 10,0</button><button type="button" data-o="c"><b>c)</b> 12,0</button><button type="button" data-o="d"><b>d)</b> 14,0</button></div>
+      <p class="fb" data-o="a">Es el pOH, no el pH.</p><p class="fb" data-o="b">Error de potencia: pOH no es 4.</p><p class="fb" data-o="c">Correcta: pOH = 2, pH = 14 − 2 = 12.</p><p class="fb" data-o="d">Sería con [OH⁻] = 1 M.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">9. Se disuelve cloruro de amonio, NH₄Cl, en agua pura. ¿Cómo queda la disolución?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> Ácida</button><button type="button" data-o="b"><b>b)</b> Neutra</button><button type="button" data-o="c"><b>c)</b> Básica</button><button type="button" data-o="d"><b>d)</b> No se puede saber sin Ka</button></div>
+      <p class="fb" data-o="a">Correcta: NH₄⁺ es el ácido conjugado de una base débil (NH₃) y cede H⁺ al agua.</p><p class="fb" data-o="b">Sería neutra si viniera de ácido fuerte y base fuerte, como NaCl.</p><p class="fb" data-o="c">Básicas son las sales de ácido débil y base fuerte, como NaCN.</p><p class="fb" data-o="d">El carácter ácido se deduce del origen de la sal; Ka solo hace falta para el valor exacto.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">10. ¿Cuál es la semirreacción balanceada de la reducción de $\mathrm{MnO_4^-}$ a $\mathrm{Mn^{2+}}$ en medio ácido?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> $\mathrm{MnO_4^- + 8H^+ + 5e^- \to Mn^{2+} + 4H_2O}$</button><button type="button" data-o="b"><b>b)</b> $\mathrm{MnO_4^- + 4H^+ + 3e^- \to Mn^{2+} + 2H_2O}$</button><button type="button" data-o="c"><b>c)</b> $\mathrm{MnO_4^- + 8H^+ + 3e^- \to Mn^{2+} + 4H_2O}$</button><button type="button" data-o="d"><b>d)</b> $\mathrm{MnO_4^- + 8H^+ \to Mn^{2+} + 4H_2O + 5e^-}$</button></div>
+      <p class="fb" data-o="a">Correcta: 4 O piden 4 H₂O, esos 8 H piden 8 H⁺, y la carga (+7 a la izquierda, +2 a la derecha) se iguala con 5 e⁻.</p><p class="fb" data-o="b">No balancea los oxígenos.</p><p class="fb" data-o="c">La carga no queda igual: +5 contra +2.</p><p class="fb" data-o="d">Los electrones van a la izquierda en una reducción.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="u05-registro" data-block="registro" data-title="Registro de errores">
+  <div class="sec-head"><h2>Registro de errores</h2><button type="button" class="master" data-sec="u05-registro" data-unit="u05" aria-pressed="false">Marcar como dominado</button></div>
+  <p>Cada pregunta que falles (aquí, en la guía oficial o en un simulacro) va a una tabla en tu cuaderno con estas columnas. Repásala el día antes del módulo 2.</p>
+  <div class="formulas"><div class="tbl-scroll"><table><thead><tr><th>Columna</th><th>Qué anotar</th><th>Ejemplo</th></tr></thead>
+  <tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Tabla de errores</th></tr>
+   <tr><td>Fuente</td><td>Dónde estaba la pregunta</td><td>Guía 1'2027 P32</td></tr>
+   <tr><td>Tema</td><td>Sección de esta unidad</td><td>Ácidos, bases y pH</td></tr>
+   <tr><td>Causa</td><td>Concepto, cálculo, lectura del enunciado o tiempo</td><td>Cálculo: usé la concentración inicial como pH</td></tr>
+   <tr><td>Regla</td><td>La frase que te evita repetirlo</td><td>Diluir 10 veces sube el pH en 1 si el ácido es fuerte</td></tr></tbody></table></div></div>
+</section>
+
+<section class="sec" id="u05-formulas" data-block="formulas" data-title="Tarjeta de fórmulas">
+  <div class="sec-head"><h2>Tarjeta de fórmulas</h2><button type="button" class="master" data-sec="u05-formulas" data-unit="u05" aria-pressed="false">Marcar como dominado</button></div>
+  <div class="formulas"><div class="tbl-scroll"><table><thead><tr><th>Fórmula</th><th>Significado</th><th>Válida si</th></tr></thead>
+  <tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Unidades y concentración</th></tr><tr><td>$\rho = m/V$</td><td>densidad, g/mL o g/L</td><td>siempre</td></tr><tr><td>$n = m/M$</td><td>moles; M en g/mol</td><td>siempre</td></tr><tr><td>$C = n/V$</td><td>molaridad, mol/L de disolución</td><td>V en litros</td></tr><tr><td>$C_1V_1 = C_2V_2$</td><td>dilución</td><td>sin reacción química</td></tr><tr><td>$PV = nRT$</td><td>gas ideal, R = 0,08206 L·atm/(mol·K)</td><td>T en kelvin</td></tr></tbody><tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Equilibrio</th></tr><tr><td>$K_c = \prod[\text{prod}]^{\nu} / \prod[\text{reac}]^{\nu}$</td><td>constante de equilibrio</td><td>sin sólidos ni líquidos puros</td></tr><tr><td>$Q_c$ vs $K_c$</td><td>Q menor que K: hacia productos; Q mayor: hacia reactivos</td><td>misma temperatura</td></tr><tr><td>$K_p = K_c(RT)^{\Delta n}$</td><td>Δn = moles gas productos − reactivos</td><td>gases ideales</td></tr></tbody><tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Ácidos y bases</th></tr><tr><td>$\mathrm{pH} = -\log[\mathrm{H^+}]$</td><td>acidez</td><td>disolución acuosa</td></tr><tr><td>$\mathrm{pH + pOH} = 14$</td><td>producto iónico del agua</td><td>25 °C</td></tr><tr><td>$[\mathrm{H^+}] \approx \sqrt{K_aC}$</td><td>ácido débil</td><td>disociación menor que 5 %</td></tr><tr><td>$\mathrm{pH = p}K_a + \log([\mathrm{A^-}]/[\mathrm{HA}])$</td><td>buffer</td><td>ácido débil y su sal</td></tr></tbody><tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Electroquímica</th></tr><tr><td>$E^\circ = E^\circ_{cát} - E^\circ_{án}$</td><td>potencial de celda</td><td>potenciales de reducción</td></tr><tr><td>$\Delta G^\circ = -nFE^\circ$</td><td>energía libre, F = 96 485 C/mol</td><td>n electrones de la reacción</td></tr><tr><td>$\Delta G^\circ = -RT\ln K$</td><td>relación con K</td><td>T en kelvin</td></tr><tr><td>$E = E^\circ - (0{,}0592/n)\log Q$</td><td>Nernst</td><td>25 °C</td></tr></tbody></table></div></div>
+</section>
+</section>
+
+</template>
+<script type="application/json" id="guide-data">{"units":[{"id":"u05","num":"QUI","title":"Química","sections":["u05-mapa","u05-t1","u05-t2","u05-t3","u05-t4","u05-t5","u05-ejemplos","u05-errores","u05-practica","u05-registro","u05-formulas"],"study":["u05-t1","u05-t2","u05-t3","u05-t4","u05-t5","u05-ejemplos","u05-errores","u05-practica","u05-registro","u05-formulas"]}],"ids":{"u05":"u05","u05-mapa":"u05","u05-t1":"u05","u05-t2":"u05","u05-t3":"u05","u05-t4":"u05","u05-t5":"u05","u05-ejemplos":"u05","u05-e1":"u05","u05-e2":"u05","u05-e3":"u05","u05-e4":"u05","u05-e5":"u05","u05-e6":"u05","u05-e7":"u05","u05-e8":"u05","u05-errores":"u05","u05-practica":"u05","u05-crono":"u05","u05-quiz-1":"u05","u05-registro":"u05","u05-formulas":"u05"}}</script>
+</main>
+</div>
+<script src="js/00-guide.js"></script>
+<script src="js/01-problemas-guiados.js"></script>
+<script src="js/guia.js"></script>
+<script src="js/06-simulacro.js"></script>
+<script src="js/08-nota-necesaria.js"></script>
+<script src="js/09-prompt-ia.js"></script>
+<script src="js/10-inmersivo.js"></script>
+</body>
+</html>
