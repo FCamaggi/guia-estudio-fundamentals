@@ -1,0 +1,257 @@
+<!-- Generado por scripts/gen_unit.py desde unidades/src/u06.py. Editar el .py, no este archivo. -->
+<section class="unit" id="u06" data-num="DIN" data-title="Dinámica">
+  <header class="unit-head"><span class="unit-num">DIN</span><h1>Dinámica</h1><span class="unit-weight">12 preguntas de 48 en el módulo 2 · unos 52 minutos</span></header>
+
+<section class="sec" id="u06-mapa" data-block="mapa" data-title="Mapa de la unidad">
+  <h2>Mapa de la unidad</h2>
+  <div class="key"><b>Idea central.</b> Las preguntas de Dinámica del Fundamentals se resuelven casi siempre con una de cuatro herramientas: una relación geométrica derivada en el tiempo (vínculos), un diagrama de cuerpo libre con la segunda ley, un balance de energía o una conservación de momentum. Lo difícil es elegir la herramienta en el primer minuto; los cálculos son cortos.</div>
+  <div class="goals"><div class="goals-t">Al terminar deberías poder</div><ul><li>Plantear un vínculo geométrico y derivarlo para relacionar velocidades o tasas de cambio.</li><li>Dibujar el diagrama de cuerpo libre de bloques, poleas y planos con roce y obtener aceleraciones y fuerzas.</li><li>Usar trabajo y energía (con resortes y roce) y la condición de contacto en curvas.</li><li>Aplicar impulso, conservación de momentum y choques.</li><li>Resolver rotación de cuerpo rígido en el plano: momento de inercia, torque, energía y rodadura.</li><li>Revisar dimensiones para descartar alternativas.</li></ul></div>
+  <div class="exam-map"><h3>Qué pregunta el examen</h3><ul><li>Cinemática y vínculos (unidades 2 y 5 del curso): cuerdas y poleas, ángulos que cambian, partícula en lanzamiento vertical. Aparece en todas las guías.</li><li>Leyes de Newton (unidad 3): bloques apilados con roce, planos inclinados, resortes. Suelen pedir una aceleración relativa o una fuerza de roce.</li><li>Trabajo y energía (unidad 4): teorema trabajo-energía con un gráfico de K, resorte con roce, fuerza normal en una curva.</li><li>Cuerpo rígido (unidad 6): placa o barra con fuerzas, reacción en un pivote, aceleración del centro de masa.</li><li>Dimensiones (unidad 7): identificar una magnitud por sus dimensiones o detectar una equivalencia de unidades incorrecta.</li><li>Para practicar con preguntas oficiales: Guía 1'2027 P16 a P21, Guía 2'2026 P16 a P21 y Guía 2'2025 P16 a P21.</li></ul></div>
+  <details class="prereq"><summary>Momentos de inercia que conviene saber de memoria</summary><p>Barra delgada de largo $L$: $mL^2/12$ por el centro y $mL^2/3$ por un extremo. Disco o cilindro macizo: $mR^2/2$. Aro o cilindro hueco delgado: $mR^2$. Esfera maciza: $\tfrac{2}{5}mR^2$. Placa rectangular $a\times b$ por el centro, eje perpendicular: $m(a^2+b^2)/12$. Teorema de Steiner: $I = I_{cm} + md^2$. Están en el Handbook (Dynamics, Mass Moment of Inertia, p. 123 y 124).</p></details>
+</section>
+
+<section class="sec" id="u06-t1" data-block="teoria" data-title="Cinemática y vínculos">
+  <h2>Cinemática y vínculos</h2>
+  <p>Velocidad y aceleración son derivadas de la posición: $v = dx/dt$, $a = dv/dt$. Con aceleración constante:</p><div class="eq key"><div class="lbl">Movimiento con aceleración constante</div>$$v = v_0 + at,\qquad x = x_0 + v_0 t + \tfrac12 a t^2,\qquad v^2 = v_0^2 + 2a\,\Delta x$$</div><p>En un lanzamiento vertical la aceleración es $g$ hacia abajo <b>en todo momento</b>, incluido el punto más alto (ahí la velocidad es cero, no la aceleración). En un proyectil, el movimiento horizontal tiene velocidad constante y el vertical aceleración $-g$.</p><div class="eq key"><div class="lbl">Movimiento circular</div>$$a_n = \frac{v^2}{R} = \omega^2 R \ \text{(hacia el centro)},\qquad a_t = \frac{dv}{dt}$$</div><p><b>Movimiento relativo:</b> $\vec v_{A} = \vec v_{B} + \vec v_{A/B}$. Dos cuerpos que se mueven en sentidos opuestos sobre guías paralelas se separan horizontalmente a $U+V$.</p>
+<p><b>Vínculos.</b> Cuando el enunciado da una cuerda, una barra apoyada o un ángulo que cambia, el método es siempre el mismo: (1) escribe la relación geométrica entre las variables (largo de cuerda constante, $\tan\theta = h/x$, Pitágoras), (2) deriva respecto del tiempo, (3) reemplaza los valores del instante. Ejemplo: si $\tan\theta = h/D$ con $h$ fijo, $\dot\theta = -\dfrac{h\,\dot D}{D^2 + h^2}$.</p>
+<p>En poleas: si un extremo de la cuerda está fijo al suelo y la cuerda pasa por una polea unida a un bloque, ese bloque se mueve a la mitad de la velocidad del extremo que se tira. Cuenta cuántos tramos de cuerda cambian de largo.</p>
+  <p class="hb"><b>FE Handbook 10.1:</b> Dynamics, Particle Kinematics (p. 114), Relative Motion (p. 115) y Plane Circular Motion (p. 116).</p>
+</section>
+<section class="sec" id="u06-t2" data-block="teoria" data-title="Leyes de Newton y roce">
+  <h2>Leyes de Newton y roce</h2>
+  <div class="eq key"><div class="lbl">Segunda ley</div>$$\sum \vec F = m\vec a$$<div class="note">Una ecuación por eje y por cuerpo. Elige ejes en la dirección de la aceleración (por ejemplo, a lo largo del plano inclinado).</div></div><p><b>Receta:</b> (1) diagrama de cuerpo libre de cada cuerpo, (2) segunda ley en cada eje, (3) ecuaciones de vínculo (misma aceleración si la cuerda es inextensible), (4) resolver.</p>
+<p><b>Roce.</b> Cinético: $f_k = \mu_k N$, opuesto al movimiento relativo entre las superficies. Estático: $f_s \le \mu_s N$; su valor es el que haga falta para que no haya deslizamiento, no necesariamente $\mu_s N$. Si un bloque está en reposo en un plano inclinado, el roce vale $mg\sin\theta$.</p>
+<p><b>Bloques apilados.</b> El roce entre ellos actúa sobre los dos con igual magnitud y sentidos opuestos (tercera ley). Para saber si deslizan, supón que se mueven juntos, calcula el roce necesario y compáralo con $\mu_s N$.</p>
+<p><b>Plano inclinado sin roce:</b> $a = g\sin\theta$. <b>Dos bloques por una polea en planos de ángulos θ y φ:</b> el sistema acelera hacia el lado de $m$ si $mg\sin\phi &gt; Mg\sin\theta$.</p>
+<p><b>Ascensor:</b> la normal sobre una persona es $N = m(g + a)$ si acelera hacia arriba y $m(g - a)$ si acelera hacia abajo.</p>
+  <p class="hb"><b>FE Handbook 10.1:</b> Dynamics, Particle Kinetics (p. 119) y Friction (p. 122).</p>
+</section>
+<section class="sec" id="u06-t3" data-block="teoria" data-title="Trabajo y energía">
+  <h2>Trabajo y energía</h2>
+  <div class="eq key"><div class="lbl">Teorema trabajo-energía</div>$$W_{\text{todas las fuerzas}} = \Delta K = \tfrac12 m v_f^2 - \tfrac12 m v_i^2$$<div class="note">Si te dan un gráfico de K contra t, el trabajo total entre dos instantes es la diferencia de K, sin importar lo que pase entremedio.</div></div><div class="eq key"><div class="lbl">Energía mecánica con fuerzas no conservativas</div>$$K_i + U_i + W_{\text{nc}} = K_f + U_f,\qquad U_g = mgh,\qquad U_e = \tfrac12 k\,\delta^2$$<div class="note">$\delta$ es la deformación del resorte respecto de su largo natural, no su largo. El trabajo del roce cinético es $W = -f_k\,d$ con $d$ la distancia recorrida.</div></div><div class="eq key"><div class="lbl">Potencia</div>$$P = \frac{dW}{dt} = \vec F\cdot\vec v$$</div><p><b>Normal en una curva.</b> En el punto más bajo de un tramo circular cóncavo: $N = mg + mv^2/R$ (mayor que el peso). En la cima de un tramo convexo: $N = mg - mv^2/R$ (menor que el peso; se pierde contacto si $v^2 &gt; gR$). En un tramo horizontal recto: $N = mg$.</p>
+<p><b>Péndulo:</b> la tensión en un ángulo θ con la vertical es $T = mg\cos\theta + mv^2/L$.</p>
+  <p class="hb"><b>FE Handbook 10.1:</b> Dynamics, Principle of Work and Energy, Kinetic and Potential Energy, Power and Efficiency (p. 119 y 120).</p>
+</section>
+<section class="sec" id="u06-t4" data-block="teoria" data-title="Impulso, momentum y choques">
+  <h2>Impulso, momentum y choques</h2>
+  <div class="eq key"><div class="lbl">Impulso y momentum</div>$$\vec J = \int \vec F\,dt = \Delta \vec p,\qquad \vec p = m\vec v$$<div class="note">El impulso es el área bajo el gráfico de fuerza contra tiempo.</div></div><p>Si la fuerza externa neta es cero (o despreciable durante un choque breve), el momentum total se conserva: $\sum m_i \vec v_i$ antes = después.</p><div class="eq key"><div class="lbl">Coeficiente de restitución</div>$$e = \frac{v_{2f} - v_{1f}}{v_{1i} - v_{2i}}$$<div class="note">$e = 1$ choque elástico (se conserva K), $e = 0$ plástico (quedan juntos, se pierde la máxima energía posible).</div></div><div class="eq key"><div class="lbl">Centro de masa</div>$$\vec r_{cm} = \frac{\sum m_i \vec r_i}{\sum m_i},\qquad \sum \vec F_{\text{ext}} = M\vec a_{cm}$$<div class="note">El centro de masa se mueve como una partícula con toda la masa y todas las fuerzas externas. Sirve para placas o sistemas con varias fuerzas.</div></div><p><b>Momentum angular</b> de una partícula respecto de O: $\vec L = \vec r \times m\vec v$; se conserva si el torque externo respecto de O es nulo (por ejemplo, una fuerza central).</p>
+  <p class="hb"><b>FE Handbook 10.1:</b> Dynamics, Impulse and Momentum, Impact (p. 121).</p>
+</section>
+<section class="sec" id="u06-t5" data-block="teoria" data-title="Cuerpo rígido en el plano">
+  <h2>Cuerpo rígido en el plano</h2>
+  <div class="eq key"><div class="lbl">Rotación respecto de un eje fijo o del centro de masa</div>$$\sum \tau = I\alpha,\qquad v = \omega r,\qquad a_t = \alpha r,\qquad a_n = \omega^2 r$$</div><div class="eq key"><div class="lbl">Energía cinética de un cuerpo rígido</div>$$K = \tfrac12 M v_{cm}^2 + \tfrac12 I_{cm}\omega^2 = \tfrac12 I_O\,\omega^2 \ \text{(si rota en torno a O fijo)}$$</div><p><b>Rodadura sin deslizar:</b> $v_{cm} = \omega R$. Bajando una altura $h$ desde el reposo: $v = \sqrt{\dfrac{2gh}{1 + I_{cm}/(MR^2)}}$. Gana la carrera el de menor $I_{cm}/(MR^2)$: esfera maciza (2/5), luego disco (1/2), luego aro (1).</p>
+<p><b>Barra articulada en un extremo</b>, soltada desde la horizontal: $\alpha = \dfrac{mg\,L/2}{mL^2/3} = \dfrac{3g}{2L}$. Al pasar por la vertical, $\omega = \sqrt{3g/L}$.</p>
+<p><b>Reacción en un pivote.</b> Aplica $\sum \vec F = M\vec a_{cm}$ al cuerpo. A lo largo de la barra, el centro de masa tiene aceleración centrípeta $\omega^2 L/2$ hacia el pivote: la reacción en esa dirección es la que suma con la componente del peso para dar $M\omega^2 L/2$.</p>
+  <p class="hb"><b>FE Handbook 10.1:</b> Dynamics, Plane Motion of a Rigid Body (p. 122), Mass Moment of Inertia y Parallel-Axis Theorem (p. 123 y 124), Kinetic Energy (p. 125).</p>
+</section>
+<section class="sec" id="u06-t6" data-block="teoria" data-title="Dimensiones y unidades">
+  <h2>Dimensiones y unidades</h2>
+  <p>Toda ecuación física tiene las mismas dimensiones a ambos lados. Úsalo para descartar alternativas en 30 segundos o para identificar una magnitud.</p>
+<ul><li>Fuerza: N = kg·m/s², dimensiones $MLT^{-2}$.</li>
+<li>Energía y trabajo: J = N·m = kg·m²/s², $ML^2T^{-2}$ (el torque tiene las mismas dimensiones).</li>
+<li>Potencia: W = J/s, $ML^2T^{-3}$.</li>
+<li>Momentum e impulso: kg·m/s = N·s, $MLT^{-1}$.</li></ul>
+<p>El área bajo una curva $y(x)$ tiene dimensiones $[y][x]$, y la pendiente $[y]/[x]$. Si el área bajo potencia contra $X$ da $ML^3T^{-5}$, entonces $[X] = ML^3T^{-5}/(ML^2T^{-3}) = LT^{-2}$: es una aceleración.</p>
+  <p class="hb"><b>FE Handbook 10.1:</b> Units and Conversion Factors (p. 1 y 2).</p>
+</section>
+
+<section class="sec" id="u06-ejemplos" data-block="ejemplos" data-title="Preguntas resueltas">
+  <h2>Preguntas resueltas</h2>
+  <p>Preguntas propias con el mismo formato y nivel que las del examen. Intenta cada una con cronómetro antes de abrir los pasos.</p>
+
+  <div class="prob" id="u06-e1" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 1</span><span class="ptitle">Bote tirado desde un muelle</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">Un bote es arrastrado hacia un muelle con una cuerda que pasa por una argolla 4,0 m sobre el nivel del bote. Desde el muelle se recoge la cuerda a 1,0 m/s. ¿Con qué rapidez se acerca el bote cuando está a 3,0 m (en horizontal) del muelle?</p>
+    <ol class="alts"><li><b>a)</b> 0,60 m/s</li><li><b>b)</b> 1,0 m/s</li><li><b>c)</b> 1,25 m/s</li><li><b>d)</b> 1,67 m/s</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> La cuerda va inclinada, así que el bote tiene que moverse más rápido que la cuerda que se recoge.</div>
+    <ol class="reveal">
+      <li class="hint">Relaciona el largo de la cuerda L con la distancia horizontal x y deriva.</li>
+      <li><span class="rl">Paso 1 · Geometría</span><p class="do"><b>Qué hago:</b> $L^2 = x^2 + 4^2$. Con $x = 3$: $L = 5$ m.</p><p><b>Por qué:</b> La cuerda, la altura y la distancia forman un triángulo rectángulo.</p></li><li><span class="rl">Paso 2 · Derivar</span><p class="do"><b>Qué hago:</b> $2L\dot L = 2x\dot x \Rightarrow \dot x = (L/x)\dot L$.</p><p><b>Por qué:</b> La altura es constante.</p></li><li><span class="rl">Paso 3 · Reemplazar</span><p class="do"><b>Qué hago:</b> $|\dot x| = (5/3)(1{,}0) = 1{,}67$ m/s.</p><p><b>Por qué:</b> Solo interesa la magnitud.</p></li>
+      <li class="final">Respuesta: <b>d)</b> 1,67 m/s.</li>
+      <li class="check"><b>Las otras alternativas:</b> a) usa x/L en vez de L/x. b) supone que el bote va a la velocidad de la cuerda. c) usa L/4 (la altura en vez de x).</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u06-e2" data-kind="ejemplo" data-diff="1">
+    <div class="prob-head"><span class="tag">Pregunta 2</span><span class="ptitle">Lanzamiento horizontal</span><span class="diff">dificultad 1/3</span></div>
+    <p class="stmt">Desde una azotea de 20 m de altura se lanza una pelota horizontalmente a 10 m/s. Con g = 10 m/s² y sin roce del aire, ¿a qué distancia horizontal del edificio cae?</p>
+    <ol class="alts"><li><b>a)</b> 10 m</li><li><b>b)</b> 20 m</li><li><b>c)</b> 28,3 m</li><li><b>d)</b> 40 m</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> El tiempo de vuelo depende solo de la altura.</div>
+    <ol class="reveal">
+      <li class="hint">Separa el movimiento en horizontal (velocidad constante) y vertical (caída libre).</li>
+      <li><span class="rl">Paso 1 · Tiempo de caída</span><p class="do"><b>Qué hago:</b> $20 = \tfrac12 (10) t^2 \Rightarrow t = 2$ s.</p><p><b>Por qué:</b> La velocidad inicial vertical es cero.</p></li><li><span class="rl">Paso 2 · Alcance</span><p class="do"><b>Qué hago:</b> $x = 10 \times 2 = 20$ m.</p><p><b>Por qué:</b> En horizontal no hay aceleración.</p></li>
+      <li class="final">Respuesta: <b>b)</b> 20 m.</li>
+      <li class="check"><b>Las otras alternativas:</b> a) usa t = 1 s. c) es la distancia en línea recta desde el punto de lanzamiento. d) usa $t = 4$ s (confunde $2h/g$ con $t$).</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u06-e3" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 3</span><span class="ptitle">Bloque en la mesa y bloque colgando</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">Un bloque de 3,0 kg sobre una mesa horizontal está unido por una cuerda, que pasa por una polea ideal en el borde, a un bloque de 2,0 kg que cuelga. El coeficiente de roce cinético entre la mesa y el bloque es 0,20. Con g = 10 m/s², ¿cuál es la aceleración del sistema?</p>
+    <ol class="alts"><li><b>a)</b> 4,0 m/s²</li><li><b>b)</b> 2,8 m/s²</li><li><b>c)</b> 1,6 m/s²</li><li><b>d)</b> 6,7 m/s²</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Sin roce sería 20/5 = 4 m/s². Con roce tiene que ser menos.</div>
+    <ol class="reveal">
+      <li class="hint">Trata los dos bloques como un sistema que se mueve junto.</li>
+      <li><span class="rl">Paso 1 · Fuerzas en la dirección del movimiento</span><p class="do"><b>Qué hago:</b> A favor: peso del bloque colgante, 20 N. En contra: roce, $0{,}20 \times 30 = 6$ N.</p><p><b>Por qué:</b> La tensión es interna al sistema y se cancela.</p></li><li><span class="rl">Paso 2 · Segunda ley</span><p class="do"><b>Qué hago:</b> $a = (20 - 6)/(3 + 2) = 2{,}8$ m/s².</p><p><b>Por qué:</b> La masa total es la que se acelera.</p></li>
+      <li class="final">Respuesta: <b>b)</b> 2,8 m/s².</li>
+      <li class="check"><b>Las otras alternativas:</b> a) olvida el roce. c) usa el roce con el peso total (0,2·50 = 10 N) o se equivoca en la masa. d) divide solo por la masa de 3 kg.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u06-e4" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 4</span><span class="ptitle">Auto en la cima de una loma</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">Un auto pasa por la cima de una loma que tiene forma de arco de circunferencia de radio 40 m. Con g = 10 m/s², ¿cuál es la máxima rapidez con la que puede pasar sin perder contacto con el camino?</p>
+    <ol class="alts"><li><b>a)</b> 14 m/s</li><li><b>b)</b> 20 m/s</li><li><b>c)</b> 28 m/s</li><li><b>d)</b> 40 m/s</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Mientras más rápido va, menor es la normal en la cima.</div>
+    <ol class="reveal">
+      <li class="hint">Escribe la segunda ley en la dirección radial y pon N = 0.</li>
+      <li><span class="rl">Paso 1 · Segunda ley radial</span><p class="do"><b>Qué hago:</b> $mg - N = mv^2/R$.</p><p><b>Por qué:</b> La aceleración centrípeta apunta hacia abajo, al centro del arco.</p></li><li><span class="rl">Paso 2 · Límite</span><p class="do"><b>Qué hago:</b> $N = 0 \Rightarrow v = \sqrt{gR} = \sqrt{400} = 20$ m/s.</p><p><b>Por qué:</b> Perder contacto es que la normal llegue a cero.</p></li>
+      <li class="final">Respuesta: <b>b)</b> 20 m/s.</li>
+      <li class="check"><b>Las otras alternativas:</b> a) usa $\sqrt{gR/2}$. c) usa $\sqrt{2gR}$. d) iguala v a R.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u06-e5" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 5</span><span class="ptitle">Resorte y roce</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">Un bloque de 2,0 kg comprime 10 cm un resorte de constante 800 N/m sobre una superficie horizontal. Se suelta desde el reposo; el bloque se separa del resorte y sigue deslizando. El coeficiente de roce cinético es 0,20 y g = 10 m/s². ¿Qué distancia total recorre desde que se suelta hasta detenerse?</p>
+    <ol class="alts"><li><b>a)</b> 0,10 m</li><li><b>b)</b> 0,50 m</li><li><b>c)</b> 1,0 m</li><li><b>d)</b> 2,0 m</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Toda la energía del resorte termina gastada por el roce.</div>
+    <ol class="reveal">
+      <li class="hint">Balance de energía entre el inicio y el final, con el trabajo del roce.</li>
+      <li><span class="rl">Paso 1 · Energía inicial</span><p class="do"><b>Qué hago:</b> $U_e = \tfrac12 (800)(0{,}10)^2 = 4{,}0$ J.</p><p><b>Por qué:</b> Deformación de 0,10 m.</p></li><li><span class="rl">Paso 2 · Roce</span><p class="do"><b>Qué hago:</b> $f_k = 0{,}20 \times 2{,}0 \times 10 = 4{,}0$ N.</p><p><b>Por qué:</b> La normal es el peso.</p></li><li><span class="rl">Paso 3 · Balance</span><p class="do"><b>Qué hago:</b> $4{,}0 - 4{,}0\,d = 0 \Rightarrow d = 1{,}0$ m.</p><p><b>Por qué:</b> K inicial y final son cero; el roce actúa en todo el recorrido, también mientras el resorte empuja.</p></li>
+      <li class="final">Respuesta: <b>c)</b> 1,0 m.</li>
+      <li class="check"><b>Las otras alternativas:</b> a) es solo la compresión. b) usa un roce del doble (8 N) o la mitad de la energía. d) olvida el ½ de la energía elástica.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u06-e6" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 6</span><span class="ptitle">Choque plástico</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">Un carro de 2,0 kg a 6,0 m/s choca con otro de 4,0 kg en reposo y quedan unidos. ¿Qué fracción de la energía cinética inicial se pierde en el choque?</p>
+    <ol class="alts"><li><b>a)</b> 0</li><li><b>b)</b> 1/3</li><li><b>c)</b> 1/2</li><li><b>d)</b> 2/3</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> En un choque plástico siempre se pierde energía, así que descarta 0.</div>
+    <ol class="reveal">
+      <li class="hint">Primero momentum para la velocidad final; después compara energías.</li>
+      <li><span class="rl">Paso 1 · Momentum</span><p class="do"><b>Qué hago:</b> $2(6) = 6\,v_f \Rightarrow v_f = 2{,}0$ m/s.</p><p><b>Por qué:</b> No hay fuerza externa horizontal durante el choque.</p></li><li><span class="rl">Paso 2 · Energías</span><p class="do"><b>Qué hago:</b> $K_i = \tfrac12(2)(36) = 36$ J, $K_f = \tfrac12(6)(4) = 12$ J.</p><p><b>Por qué:</b> Energía cinética antes y después.</p></li><li><span class="rl">Paso 3 · Fracción</span><p class="do"><b>Qué hago:</b> $(36 - 12)/36 = 2/3$.</p><p><b>Por qué:</b> Se pierden 24 J de 36 J.</p></li>
+      <li class="final">Respuesta: <b>d)</b> Se pierde 2/3 de la energía cinética.</li>
+      <li class="check"><b>Las otras alternativas:</b> a) supone choque elástico. b) es la fracción que se conserva. c) no corresponde a ningún cálculo correcto.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u06-e7" data-kind="ejemplo" data-diff="3">
+    <div class="prob-head"><span class="tag">Pregunta 7</span><span class="ptitle">Barra que se suelta desde la horizontal</span><span class="diff">dificultad 3/3</span></div>
+    <p class="stmt">Una barra homogénea de masa m y largo L está articulada sin roce en un extremo y se suelta desde el reposo en posición horizontal. ¿Cuál es su aceleración angular en el instante en que se suelta?</p>
+    <ol class="alts"><li><b>a)</b> $g/(2L)$</li><li><b>b)</b> $g/L$</li><li><b>c)</b> $3g/(2L)$</li><li><b>d)</b> $3g/L$</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Si fuera una masa puntual en el extremo sería g/L. La barra tiene la masa más cerca del eje.</div>
+    <ol class="reveal">
+      <li class="hint">Torque del peso respecto del pivote e inercia respecto del extremo.</li>
+      <li><span class="rl">Paso 1 · Torque</span><p class="do"><b>Qué hago:</b> $\tau = mg\,L/2$.</p><p><b>Por qué:</b> El peso actúa en el centro de la barra, a L/2 del pivote.</p></li><li><span class="rl">Paso 2 · Inercia</span><p class="do"><b>Qué hago:</b> $I_O = mL^2/3$.</p><p><b>Por qué:</b> Barra respecto de un extremo.</p></li><li><span class="rl">Paso 3 · Segunda ley de rotación</span><p class="do"><b>Qué hago:</b> $\alpha = \tau/I_O = \dfrac{mgL/2}{mL^2/3} = \dfrac{3g}{2L}$.</p><p><b>Por qué:</b> $\sum\tau = I\alpha$ respecto del eje fijo.</p></li>
+      <li class="final">Respuesta: <b>c)</b> $\alpha = 3g/(2L)$.</li>
+      <li class="check"><b>Las otras alternativas:</b> a) usa $I = mL^2$, como si toda la masa estuviera en el extremo, con el torque correcto. b) trata la barra como una masa puntual en el extremo (brazo L e inercia $mL^2$). d) olvida que el peso actúa a L/2.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u06-e8" data-kind="ejemplo" data-diff="3">
+    <div class="prob-head"><span class="tag">Pregunta 8</span><span class="ptitle">Disco que rueda por una rampa</span><span class="diff">dificultad 3/3</span></div>
+    <p class="stmt">Un disco macizo parte del reposo y rueda sin deslizar por una rampa, bajando una altura de 1,2 m. Con g = 9,8 m/s², ¿cuál es la rapidez de su centro al llegar abajo?</p>
+    <ol class="alts"><li><b>a)</b> 2,80 m/s</li><li><b>b)</b> 3,43 m/s</li><li><b>c)</b> 3,96 m/s</li><li><b>d)</b> 4,85 m/s</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Parte de la energía se va en hacer girar el disco, así que la rapidez queda bajo la de un bloque sin roce, $\sqrt{2gh} = 4{,}85$ m/s.</div>
+    <ol class="reveal">
+      <li class="hint">Conservación de energía con K de traslación y de rotación, y $v = \omega R$.</li>
+      <li><span class="rl">Paso 1 · Balance</span><p class="do"><b>Qué hago:</b> $Mgh = \tfrac12 Mv^2 + \tfrac12\left(\tfrac12 MR^2\right)(v/R)^2 = \tfrac34 Mv^2$.</p><p><b>Por qué:</b> Rodar sin deslizar no disipa energía.</p></li><li><span class="rl">Paso 2 · Despejar</span><p class="do"><b>Qué hago:</b> $v = \sqrt{4gh/3} = \sqrt{4(9{,}8)(1{,}2)/3} = 3{,}96$ m/s.</p></li>
+      <li class="final">Respuesta: <b>c)</b> 3,96 m/s.</li>
+      <li class="check"><b>Las otras alternativas:</b> d) ignora la rotación. b) es $\sqrt{gh}$, que correspondería a un aro. a) usa $\sqrt{2gh/3}$.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+</section>
+
+<section class="sec" id="u06-errores" data-block="errores" data-title="Trampas típicas">
+  <h2>Trampas típicas</h2>
+  <div class="trap"><b>Aceleración cero en el punto más alto.</b> En un lanzamiento vertical la velocidad es cero arriba, pero la aceleración sigue siendo g hacia abajo. Las alternativas que dicen que la aceleración es nula o cambia de magnitud son falsas.</div><div class="trap"><b>Usar μN para el roce estático.</b> Si el cuerpo no desliza, el roce estático vale lo que haga falta para el equilibrio (por ejemplo mg sen θ en un plano). μs N es solo el máximo posible.</div><div class="trap"><b>Confundir largo con deformación del resorte.</b> La energía elástica usa la deformación respecto del largo natural. Si el resorte mide 50 cm en un instante y su largo natural es 40 cm, la deformación es 10 cm.</div><div class="trap"><b>Olvidar la energía de rotación.</b> Un cuerpo que rueda reparte su energía entre traslación y rotación. La alternativa $\sqrt{2gh}$ es la trampa típica.</div><div class="trap"><b>Signo del roce entre bloques apilados.</b> El roce actúa en sentidos opuestos sobre cada bloque. Para la aceleración relativa, resta las aceleraciones de cada bloque con su signo.</div><div class="trap"><b>Momento de inercia respecto del eje equivocado.</b> $mL^2/12$ es por el centro y $mL^2/3$ por el extremo. Si el cuerpo gira en torno a un pivote, usa la inercia respecto de ese pivote o aplica Steiner.</div>
+</section>
+
+<section class="sec" id="u06-practica" data-block="practica" data-title="Práctica cronometrada">
+  <h2>Práctica cronometrada</h2>
+  <p>10 preguntas en 43 minutos, el ritmo del módulo 2 (4,3 minutos por pregunta). Usa solo la Casio fx-82MS y el FE Handbook. Inicia el reloj, responde todo y recién después mira la corrección de cada una.</p>
+  <div class="simulacro" id="u06-crono" data-minutes="43" data-total="10">
+    <div class="sim-bar"><div><span class="eb-lbl">Tiempo</span> <span class="sim-time"></span></div>
+      <div class="eb-btns"><button type="button" class="sim-start primary">Iniciar</button><button type="button" class="sim-reset">Reiniciar</button></div></div>
+  </div>
+  <div class="quiz" id="u06-quiz-1">
+    <div class="q" data-correct="b">
+      <p class="qt">1. Se lanza una piedra verticalmente hacia arriba a 20 m/s. Con g = 10 m/s², ¿qué altura máxima alcanza?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 10 m</button><button type="button" data-o="b"><b>b)</b> 20 m</button><button type="button" data-o="c"><b>c)</b> 40 m</button><button type="button" data-o="d"><b>d)</b> 2 m</button></div>
+      <p class="fb" data-o="a">Usa $v_0^2/(4g)$ o la mitad del valor correcto.</p><p class="fb" data-o="b">Correcta: $h = v_0^2/(2g) = 400/20 = 20$ m.</p><p class="fb" data-o="c">Olvida el 2 del denominador.</p><p class="fb" data-o="d">Calcula el tiempo de subida (2 s) y lo trata como altura.</p>
+    </div>
+    <div class="q" data-correct="c">
+      <p class="qt">2. Una pelota lanzada hacia arriba llega a su punto más alto. En ese instante, su aceleración:</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> Es cero.</button><button type="button" data-o="b"><b>b)</b> Vale g y apunta hacia arriba.</button><button type="button" data-o="c"><b>c)</b> Vale g y apunta hacia abajo.</button><button type="button" data-o="d"><b>d)</b> Es mayor que g porque la pelota cambia de sentido.</button></div>
+      <p class="fb" data-o="a">Lo que es cero es la velocidad.</p><p class="fb" data-o="b">La gravedad siempre apunta hacia abajo.</p><p class="fb" data-o="c">Correcta: sin roce del aire, la única fuerza es el peso.</p><p class="fb" data-o="d">La aceleración es constante durante todo el vuelo.</p>
+    </div>
+    <div class="q" data-correct="c">
+      <p class="qt">3. Un bloque desliza sin roce por un plano inclinado 30°. Con g = 9,8 m/s², ¿cuál es su aceleración?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 9,8 m/s²</button><button type="button" data-o="b"><b>b)</b> 8,5 m/s²</button><button type="button" data-o="c"><b>c)</b> 4,9 m/s²</button><button type="button" data-o="d"><b>d)</b> 0</button></div>
+      <p class="fb" data-o="a">Sería una caída libre.</p><p class="fb" data-o="b">Usa cos 30° en vez de sen 30°.</p><p class="fb" data-o="c">Correcta: $a = g\sin 30° = 4{,}9$ m/s².</p><p class="fb" data-o="d">Sin roce el bloque no puede quedar en reposo.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">4. Un bloque de 5,0 kg está en reposo sobre un plano inclinado 30°. El coeficiente de roce estático es 0,80 y g = 10 m/s². ¿Cuánto vale la fuerza de roce?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 25 N</button><button type="button" data-o="b"><b>b)</b> 35 N</button><button type="button" data-o="c"><b>c)</b> 40 N</button><button type="button" data-o="d"><b>d)</b> 43 N</button></div>
+      <p class="fb" data-o="a">Correcta: en reposo, el roce equilibra la componente del peso a lo largo del plano: $mg\sin 30° = 25$ N.</p><p class="fb" data-o="b">Es el máximo posible, $\mu_s mg\cos 30°$; no hace falta tanto.</p><p class="fb" data-o="c">Usa $\mu_s mg$ sin el coseno.</p><p class="fb" data-o="d">Es la normal, $mg\cos 30°$.</p>
+    </div>
+    <div class="q" data-correct="c">
+      <p class="qt">5. Una persona de 60 kg está de pie en un ascensor que acelera hacia arriba a 2,0 m/s². Con g = 10 m/s², ¿cuánto marca una balanza bajo sus pies (en newton)?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 480 N</button><button type="button" data-o="b"><b>b)</b> 600 N</button><button type="button" data-o="c"><b>c)</b> 720 N</button><button type="button" data-o="d"><b>d)</b> 120 N</button></div>
+      <p class="fb" data-o="a">Sería si acelerara hacia abajo.</p><p class="fb" data-o="b">Es el peso; sin aceleración.</p><p class="fb" data-o="c">Correcta: $N - mg = ma \Rightarrow N = 60(12) = 720$ N.</p><p class="fb" data-o="d">Es solo $ma$.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">6. La energía cinética de un cuerpo pasa de 50 J a 200 J entre t = 1 s y t = 5 s, después de subir y bajar varias veces. ¿Cuánto trabajo hicieron todas las fuerzas en ese intervalo?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 150 J</button><button type="button" data-o="b"><b>b)</b> 250 J</button><button type="button" data-o="c"><b>c)</b> −150 J</button><button type="button" data-o="d"><b>d)</b> No se puede saber sin el gráfico completo.</button></div>
+      <p class="fb" data-o="a">Correcta: el trabajo total es ΔK = 200 − 50 = 150 J, sin importar lo que pasó entremedio.</p><p class="fb" data-o="b">Suma las energías.</p><p class="fb" data-o="c">Signo invertido: la energía aumentó.</p><p class="fb" data-o="d">El teorema trabajo-energía solo necesita los extremos.</p>
+    </div>
+    <div class="q" data-correct="c">
+      <p class="qt">7. Un motor sube una carga de 100 kg con velocidad constante de 2,0 m/s. Con g = 10 m/s², ¿qué potencia entrega?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 200 W</button><button type="button" data-o="b"><b>b)</b> 1000 W</button><button type="button" data-o="c"><b>c)</b> 2000 W</button><button type="button" data-o="d"><b>d)</b> 4000 W</button></div>
+      <p class="fb" data-o="a">Olvida g.</p><p class="fb" data-o="b">Olvida la velocidad.</p><p class="fb" data-o="c">Correcta: con velocidad constante la fuerza iguala el peso, $P = Fv = 1000 \times 2 = 2000$ W.</p><p class="fb" data-o="d">Usa $v^2$.</p>
+    </div>
+    <div class="q" data-correct="b">
+      <p class="qt">8. Una pelota de 0,20 kg en reposo recibe un golpe cuya fuerza sube linealmente de 0 a 400 N y vuelve a 0 en un total de 0,050 s (gráfico triangular). ¿Con qué rapidez sale?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 25 m/s</button><button type="button" data-o="b"><b>b)</b> 50 m/s</button><button type="button" data-o="c"><b>c)</b> 100 m/s</button><button type="button" data-o="d"><b>d)</b> 10 m/s</button></div>
+      <p class="fb" data-o="a">Divide el área por 2 dos veces.</p><p class="fb" data-o="b">Correcta: $J = \tfrac12(0{,}050)(400) = 10$ N·s, $v = J/m = 50$ m/s.</p><p class="fb" data-o="c">Usa el rectángulo en vez del triángulo.</p><p class="fb" data-o="d">Es el impulso, no la velocidad.</p>
+    </div>
+    <div class="q" data-correct="c">
+      <p class="qt">9. Una esfera maciza, un disco macizo y un aro, de igual masa y radio, ruedan sin deslizar desde el reposo por la misma rampa. ¿En qué orden llegan abajo?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> Los tres al mismo tiempo.</button><button type="button" data-o="b"><b>b)</b> Aro, disco, esfera.</button><button type="button" data-o="c"><b>c)</b> Esfera, disco, aro.</button><button type="button" data-o="d"><b>d)</b> Disco, esfera, aro.</button></div>
+      <p class="fb" data-o="a">Llegarían juntos solo si deslizaran sin roce.</p><p class="fb" data-o="b">Es el orden inverso.</p><p class="fb" data-o="c">Correcta: gana el de menor $I/(MR^2)$: 2/5, 1/2 y 1.</p><p class="fb" data-o="d">La esfera tiene menor inercia relativa que el disco.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">10. ¿Cuál de estas combinaciones tiene dimensiones de potencia?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> Fuerza por velocidad</button><button type="button" data-o="b"><b>b)</b> Fuerza por tiempo</button><button type="button" data-o="c"><b>c)</b> Masa por velocidad al cuadrado</button><button type="button" data-o="d"><b>d)</b> Momentum dividido por tiempo</button></div>
+      <p class="fb" data-o="a">Correcta: $F v$ da $MLT^{-2}\cdot LT^{-1} = ML^2T^{-3}$, como J/s.</p><p class="fb" data-o="b">Es impulso.</p><p class="fb" data-o="c">Tiene dimensiones de energía.</p><p class="fb" data-o="d">Tiene dimensiones de fuerza.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="u06-registro" data-block="registro" data-title="Registro de errores">
+  <h2>Registro de errores</h2>
+  <p>Cada pregunta que falles (aquí, en la guía oficial o en un simulacro) va a una tabla en tu cuaderno con estas columnas. Repásala el día antes del módulo 2.</p>
+  <div class="formulas"><table><thead><tr><th>Columna</th><th>Qué anotar</th><th>Ejemplo</th></tr></thead>
+  <tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Tabla de errores</th></tr>
+   <tr><td>Fuente</td><td>Dónde estaba la pregunta</td><td>Guía 1'2027 P18</td></tr>
+   <tr><td>Tema</td><td>Sección de esta unidad</td><td>Leyes de Newton</td></tr>
+   <tr><td>Causa</td><td>Concepto, cálculo, lectura del enunciado o tiempo</td><td>Concepto: puse el roce en el mismo sentido para los dos bloques</td></tr>
+   <tr><td>Regla</td><td>La frase que te evita repetirlo</td><td>El roce se opone al movimiento relativo, con sentido contrario en cada bloque</td></tr></tbody></table></div>
+</section>
+
+<section class="sec" id="u06-formulas" data-block="formulas" data-title="Tarjeta de fórmulas">
+  <h2>Tarjeta de fórmulas</h2>
+  <div class="formulas"><table><thead><tr><th>Fórmula</th><th>Significado</th><th>Válida si</th></tr></thead>
+  <tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Cinemática</th></tr><tr><td>$v^2 = v_0^2 + 2a\Delta x$</td><td>aceleración constante</td><td>a constante</td></tr><tr><td>$x = x_0 + v_0t + \tfrac12at^2$</td><td>posición</td><td>a constante</td></tr><tr><td>$a_n = v^2/R$</td><td>aceleración centrípeta</td><td>trayectoria circular</td></tr><tr><td>$\vec v_A = \vec v_B + \vec v_{A/B}$</td><td>movimiento relativo</td><td>ejes que se trasladan</td></tr></tbody><tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Fuerzas</th></tr><tr><td>$\sum\vec F = m\vec a$</td><td>segunda ley</td><td>masa constante</td></tr><tr><td>$f_k = \mu_k N$</td><td>roce cinético</td><td>hay deslizamiento</td></tr><tr><td>$f_s \le \mu_s N$</td><td>roce estático</td><td>no hay deslizamiento</td></tr><tr><td>$N = mg \pm mv^2/R$</td><td>normal en curva</td><td>+ en un valle, − en una cima</td></tr></tbody><tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Energía y momentum</th></tr><tr><td>$W = \Delta K$</td><td>trabajo de todas las fuerzas</td><td>siempre</td></tr><tr><td>$U_e = \tfrac12k\delta^2$</td><td>energía elástica</td><td>δ desde el largo natural</td></tr><tr><td>$P = Fv$</td><td>potencia</td><td>F paralela a v</td></tr><tr><td>$J = \int F\,dt = \Delta p$</td><td>impulso</td><td>área bajo F(t)</td></tr><tr><td>$e = (v_{2f}-v_{1f})/(v_{1i}-v_{2i})$</td><td>restitución</td><td>choque en línea</td></tr></tbody><tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Cuerpo rígido</th></tr><tr><td>$\sum\tau = I\alpha$</td><td>segunda ley de rotación</td><td>eje fijo o centro de masa</td></tr><tr><td>$I = I_{cm} + md^2$</td><td>Steiner</td><td>ejes paralelos</td></tr><tr><td>$K = \tfrac12Mv_{cm}^2 + \tfrac12I_{cm}\omega^2$</td><td>energía de un rígido</td><td>movimiento plano</td></tr><tr><td>$v_{cm} = \omega R$</td><td>rodadura sin deslizar</td><td>contacto sin deslizar</td></tr></tbody></table></div>
+</section>
+</section>

@@ -71,7 +71,8 @@ def ejemplos(u: dict) -> str:
     for i, e in enumerate(u["ejemplos"], 1):
         steps = []
         for title, do, why in e["steps"]:
-            steps.append(f'<li><span class="rl">{title}</span><p class="do"><b>Qué hago:</b> {do}</p><p><b>Por qué:</b> {why}</p></li>')
+            why_p = f'<p><b>Por qué:</b> {why}</p>' if why else ""
+            steps.append(f'<li><span class="rl">{title}</span><p class="do"><b>Qué hago:</b> {do}</p>{why_p}</li>')
         wrong = e.get("wrong", "")
         wrong_li = f'<li class="check"><b>Las otras alternativas:</b> {wrong}</li>' if wrong else ""
         src = f'<span class="src">{e["src"]}</span>' if e.get("src") else ""
