@@ -11,7 +11,7 @@ Examen de Competencias Fundamentales (ET1), Ingeniería UC. Rendición 2027-1 pr
 
 ## Base técnica
 
-Copiada de `guia-estudio-examen-fis1533`: `js/00-guide.js` monta una unidad a la vez, `scripts/build.py` arma `index.html` y `dist/guia-examen.html`, `scripts/svg_primitives.py` genera figuras. `scripts/check_unit.py` todavía valida la estructura de la guía de FIS1533 y hay que adaptarlo a `SPEC-PEDAGOGICO.md`.
+Copiada de `guia-estudio-examen-fis1533`: `js/00-guide.js` monta una unidad a la vez, `scripts/build.py` arma `index.html` y `dist/guia-examen.html`, `scripts/svg_primitives.py` genera figuras. `scripts/gen_unit.py` genera cada unidad desde `unidades/src/uNN.py` (editar el .py, no el .html). `scripts/check_unit.py` todavía valida la estructura de la guía de FIS1533 y hay que adaptarlo a `SPEC-PEDAGOGICO.md`.
 
 ## Reglas
 

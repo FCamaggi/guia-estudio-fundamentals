@@ -1,0 +1,257 @@
+<!-- Generado por scripts/gen_unit.py desde unidades/src/u08.py. Editar el .py, no este archivo. -->
+<section class="unit" id="u08" data-num="EYM" data-title="Electricidad y Magnetismo">
+  <header class="unit-head"><span class="unit-num">EYM</span><h1>Electricidad y Magnetismo</h1><span class="unit-weight">12 preguntas de 48 en el módulo 2 · unos 52 minutos</span></header>
+
+<section class="sec" id="u08-mapa" data-block="mapa" data-title="Mapa de la unidad">
+  <h2>Mapa de la unidad</h2>
+  <div class="key"><b>Idea central.</b> Electricidad y Magnetismo en el Fundamentals premia entender el comportamiento más que calcular: conductores en equilibrio, líneas de campo, Gauss sin integrales, cómo cambia un capacitor o una resistencia al cambiar sus dimensiones, y la ley de Lenz. Ya aprobaste FIS1533, así que esta unidad es un repaso orientado a alternativas.</div>
+  <div class="goals"><div class="goals-t">Al terminar deberías poder</div><ul><li>Leer líneas de campo y aplicar Coulomb y Gauss en situaciones simétricas sin integrar.</li><li>Usar que un conductor en equilibrio tiene campo nulo adentro, es equipotencial y lleva su carga en la superficie.</li><li>Calcular capacitancias, energía almacenada y el efecto de un dieléctrico.</li><li>Resolver circuitos DC con resistencias, potencia, fem con resistencia interna y Kirchhoff.</li><li>Analizar circuitos RC y RL en el tiempo y su estado final.</li><li>Aplicar Faraday y Lenz a espiras que se mueven o campos que cambian.</li></ul></div>
+  <div class="exam-map"><h3>Qué pregunta el examen</h3><ul><li>Campo eléctrico y Gauss: líneas de campo de varias cargas, densidad de carga en un conductor, campo dentro de un cascarón conductor, flujo a través de una superficie.</li><li>Potencial: perfiles de V(r) de distribuciones esféricas y conductores.</li><li>Capacitores: cómo cambia C al cambiar dimensiones o permitividad, energía al final de la carga.</li><li>Corriente y circuitos: unidades, conductividad de un alambre, qué ampolleta disipa más, resistencia equivalente.</li><li>Inducción e inductancia: ley de Lenz, espira que cae a través de un campo, solenoide y espira en movimiento, inductancia que cambia en el tiempo.</li><li>Para practicar con preguntas oficiales: Guía 1'2027 P22 a P27, Guía 2'2026 P22 a P27 y Guía 2'2025 P22 a P27. Para más profundidad, tus guías de FIS1533 y el resuelto Fondedoc 2017 de EyM (repo privado).</li></ul></div>
+  <details class="prereq"><summary>Constantes</summary><p>$k = 1/(4\pi\varepsilon_0) = 8{,}99\cdot10^9$ N·m²/C², $\varepsilon_0 = 8{,}85\cdot10^{-12}$ F/m, $\mu_0 = 4\pi\cdot10^{-7}$ T·m/A, $e = 1{,}60\cdot10^{-19}$ C. Están en Electrical and Computer Engineering (p. 355) y en Units and Conversion Factors.</p></details>
+</section>
+
+<section class="sec" id="u08-t1" data-block="teoria" data-title="Carga, campo eléctrico y Gauss">
+  <h2>Carga, campo eléctrico y Gauss</h2>
+  <div class="eq key"><div class="lbl">Coulomb y campo de una carga puntual</div>$$F = k\frac{|q_1q_2|}{r^2},\qquad E = k\frac{|q|}{r^2}$$<div class="note">La fuerza es atractiva entre cargas de distinto signo. El campo apunta alejándose de una carga positiva.</div></div><p><b>Líneas de campo.</b> Salen de las cargas positivas y entran en las negativas; el número de líneas es proporcional a la carga y su densidad a la magnitud del campo. Nunca se cruzan. Si de dos cargas salen líneas y no hay ninguna que las reciba, ambas son del mismo signo.</p><div class="eq key"><div class="lbl">Ley de Gauss</div>$$\Phi_E = \oint \vec E\cdot d\vec A = \frac{Q_{\text{enc}}}{\varepsilon_0}$$<div class="note">El flujo depende solo de la carga encerrada: no cambia con el tamaño ni la forma de la superficie, ni con la posición de la carga dentro de ella.</div></div><ul><li>Esfera con carga total $Q$ (fuera de ella): $E = kQ/r^2$, como una carga puntual.</li>
+<li>Plano infinito: $E = \sigma/(2\varepsilon_0)$, uniforme. Dos placas con $+\sigma$ y $-\sigma$: $E = \sigma/\varepsilon_0$ entre ellas y cero afuera.</li>
+<li>Hilo infinito: $E = \lambda/(2\pi\varepsilon_0 r)$.</li></ul>
+<p><b>Conductor en equilibrio electrostático:</b> campo nulo en su interior; toda la carga neta está en la superficie; el campo justo afuera es perpendicular a la superficie y vale $\sigma/\varepsilon_0$. Si hay una carga $q$ en una cavidad, en la superficie interior se induce $-q$ y en la exterior $+q$ (más la carga propia del conductor). Una carga positiva frente a una lámina conductora atrae carga negativa, que se concentra en la zona más cercana a la carga.</p>
+  <p class="hb"><b>FE Handbook 10.1:</b> Electrical and Computer Engineering, Electrostatics (p. 355).</p>
+</section>
+<section class="sec" id="u08-t2" data-block="teoria" data-title="Potencial eléctrico">
+  <h2>Potencial eléctrico</h2>
+  <div class="eq key"><div class="lbl">Potencial y trabajo</div>$$V = k\frac{q}{r},\qquad \Delta U = q\,\Delta V,\qquad E_r = -\frac{dV}{dr}$$<div class="note">El potencial es escalar: se suman con signo. El trabajo del agente externo para llevar una carga de A a B a velocidad constante es $q(V_B - V_A)$.</div></div><ul><li>Un conductor es <b>equipotencial</b>: dentro de él V es constante (no cero) y igual al de su superficie. En un gráfico de V(r), el tramo plano corresponde al interior de un conductor o a una región sin campo.</li>
+<li>Donde V(r) tiene pendiente, hay campo; donde la pendiente es mayor, el campo es más intenso.</li>
+<li>Una carga positiva libre se mueve hacia menor potencial; una negativa, hacia mayor potencial.</li></ul>
+  <p class="hb"><b>FE Handbook 10.1:</b> Electrical and Computer Engineering, Voltage (p. 356).</p>
+</section>
+<section class="sec" id="u08-t3" data-block="teoria" data-title="Capacitores y dieléctricos">
+  <h2>Capacitores y dieléctricos</h2>
+  <div class="eq key"><div class="lbl">Capacitancia y energía</div>$$C = \frac{Q}{V},\qquad C_{\text{placas}} = \frac{\varepsilon A}{d} = \frac{\kappa\varepsilon_0 A}{d},\qquad U = \tfrac12 CV^2 = \frac{Q^2}{2C}$$</div><div class="eq key"><div class="lbl">Combinaciones</div>$$C_{\text{paralelo}} = C_1 + C_2,\qquad \frac{1}{C_{\text{serie}}} = \frac{1}{C_1} + \frac{1}{C_2}$$<div class="note">Al revés que las resistencias.</div></div><p><b>Escalamiento:</b> C crece con el área y la permitividad y disminuye con la separación. Duplicar el diámetro de unas placas circulares cuadruplica el área; si además la permitividad se reduce a la mitad, C se duplica.</p>
+<p><b>Dieléctrico:</b> multiplica C por $\kappa$. Si el capacitor sigue conectado a la batería, V queda fijo y Q y U se multiplican por $\kappa$. Si está aislado, Q queda fija, y V y U se dividen por $\kappa$.</p>
+<p>Al cargar un capacitor con una batería a través de una resistencia, la energía final almacenada es $\tfrac12 CV^2$, sin importar el valor de R (R solo cambia el tiempo de carga).</p>
+  <p class="hb"><b>FE Handbook 10.1:</b> Electrical and Computer Engineering, Capacitors and Inductors (p. 358 y 359).</p>
+</section>
+<section class="sec" id="u08-t4" data-block="teoria" data-title="Corriente, resistencia y circuitos DC">
+  <h2>Corriente, resistencia y circuitos DC</h2>
+  <div class="eq key"><div class="lbl">Corriente y resistencia</div>$$I = \frac{dq}{dt},\qquad V = IR,\qquad R = \frac{\rho L}{A} = \frac{L}{\sigma A},\qquad P = VI = I^2R = \frac{V^2}{R}$$<div class="note">La corriente se mide en ampere (A = C/s). $\rho$ es la resistividad (Ω·m) y $\sigma = 1/\rho$ la conductividad (Ω⁻¹·m⁻¹).</div></div><div class="eq key"><div class="lbl">Combinaciones</div>$$R_{\text{serie}} = R_1 + R_2,\qquad \frac{1}{R_{\text{paralelo}}} = \frac{1}{R_1} + \frac{1}{R_2}$$</div><p><b>Kirchhoff:</b> la suma de corrientes que entran a un nodo es cero; la suma de voltajes en una malla cerrada es cero. Una batería real con fem $\varepsilon$ y resistencia interna $r$ entrega $V_{\text{bornes}} = \varepsilon - Ir$.</p>
+<p><b>Ampolletas:</b> el dato nominal ($P_n$ a $V_n$) fija la resistencia, $R = V_n^2/P_n$. En paralelo todas reciben el mismo voltaje y disipa más la de menor R ($P = V^2/R$). En serie todas llevan la misma corriente y disipa más la de mayor R ($P = I^2R$). Una ampolleta de 24 V conectada a 12 V disipa la cuarta parte de su potencia nominal.</p>
+<p><b>Estirar un alambre</b> a volumen constante hasta $n$ veces su largo divide su área por $n$, así que R se multiplica por $n^2$.</p>
+  <p class="hb"><b>FE Handbook 10.1:</b> Electrical and Computer Engineering, Current y Resistivity (p. 356), Resistors in Series and Parallel y Power Absorbed (p. 357).</p>
+</section>
+<section class="sec" id="u08-t5" data-block="teoria" data-title="Circuitos RC, RL y LC">
+  <h2>Circuitos RC, RL y LC</h2>
+  <div class="eq key"><div class="lbl">Carga de un capacitor y crecimiento de corriente en un inductor</div>$$v_C(t) = V_0\left(1 - e^{-t/RC}\right),\qquad i_L(t) = \frac{V_0}{R}\left(1 - e^{-tR/L}\right)$$<div class="note">Constante de tiempo $\tau = RC$ o $\tau = L/R$. En una constante de tiempo se alcanza el 63 % del valor final; en 5τ, más del 99 %.</div></div><div class="eq key"><div class="lbl">Inductor</div>$$v_L = L\frac{di}{dt},\qquad U_L = \tfrac12 L i^2,\qquad \omega_{LC} = \frac{1}{\sqrt{LC}}$$</div><ul><li><b>Después de mucho tiempo en DC:</b> el capacitor se comporta como circuito abierto (no pasa corriente) y el inductor como un cable (voltaje cero).</li>
+<li><b>Justo al conectar:</b> un capacitor descargado se comporta como un cable y un inductor sin corriente como circuito abierto.</li>
+<li>Si la inductancia cambia en el tiempo con corriente constante, el voltaje es $v = \dfrac{d(Li)}{dt} = I\dfrac{dL}{dt}$: aparece voltaje aunque la corriente no cambie.</li>
+<li>En un LC ideal la energía oscila entre el capacitor y el inductor; en un RLC se va disipando en R.</li></ul>
+  <p class="hb"><b>FE Handbook 10.1:</b> Electrical and Computer Engineering, Capacitors and Inductors (p. 358) y DC Circuits, transitorios RC y RL (p. 361).</p>
+</section>
+<section class="sec" id="u08-t6" data-block="teoria" data-title="Magnetismo e inducción">
+  <h2>Magnetismo e inducción</h2>
+  <div class="eq key"><div class="lbl">Fuerzas y campos magnéticos</div>$$\vec F = q\vec v\times\vec B,\qquad \vec F = I\vec L\times\vec B,\qquad B_{\text{hilo}} = \frac{\mu_0 I}{2\pi r},\qquad B_{\text{solenoide}} = \mu_0 n I$$<div class="note">Regla de la mano derecha para el sentido. No existen monopolos magnéticos: las líneas de B son cerradas.</div></div><div class="eq key"><div class="lbl">Faraday y Lenz</div>$$\varepsilon = -\frac{d\Phi_B}{dt},\qquad \Phi_B = \int \vec B\cdot d\vec A,\qquad \varepsilon_{\text{mov}} = B\ell v$$<div class="note">El signo menos es la ley de Lenz: la corriente inducida genera un campo que se opone al cambio de flujo.</div></div><p><b>Cómo aplicar Lenz en tres preguntas:</b> (1) ¿hacia dónde apunta B a través de la espira? (2) ¿el flujo aumenta o disminuye? (3) la corriente inducida crea un campo en contra del aumento o a favor de lo que se pierde.</p>
+<p><b>Espira que atraviesa una región con campo:</b> hay fem solo mientras el flujo cambia, es decir, al entrar y al salir, y con signos opuestos en cada caso. Mientras está completamente dentro de un campo uniforme, el flujo es constante y la fem es cero. Si la espira cae acelerando, la fem al salir es mayor que al entrar porque va más rápido.</p>
+<p>Una espira que se acerca a un imán o a un solenoide ve aumentar el flujo: la corriente inducida la hace comportarse como un imán que repele al que se acerca.</p>
+  <p class="hb"><b>FE Handbook 10.1:</b> Electrical and Computer Engineering, Magnetic Fields e Induced Voltage (p. 356).</p>
+</section>
+
+<section class="sec" id="u08-ejemplos" data-block="ejemplos" data-title="Preguntas resueltas">
+  <h2>Preguntas resueltas</h2>
+  <p>Preguntas propias con el mismo formato y nivel que las del examen. Intenta cada una con cronómetro antes de abrir los pasos.</p>
+
+  <div class="prob" id="u08-e1" data-kind="ejemplo" data-diff="1">
+    <div class="prob-head"><span class="tag">Pregunta 1</span><span class="ptitle">Cómo cambia la fuerza de Coulomb</span><span class="diff">dificultad 1/3</span></div>
+    <p class="stmt">Dos cargas puntuales se atraen con una fuerza F. Si una de las cargas se triplica y la distancia entre ellas se duplica, la nueva fuerza es:</p>
+    <ol class="alts"><li><b>a)</b> $6F$</li><li><b>b)</b> $3F/2$</li><li><b>c)</b> $3F/4$</li><li><b>d)</b> $F/12$</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Triplicar la carga multiplica por 3; duplicar la distancia divide por 4.</div>
+    <ol class="reveal">
+      <li class="hint">F es proporcional a $q_1q_2/r^2$.</li>
+      <li><span class="rl">Paso 1 · Proporción</span><p class="do"><b>Qué hago:</b> $F'/F = 3/2^2 = 3/4$.</p><p><b>Por qué:</b> Ley de Coulomb.</p></li>
+      <li class="final">Respuesta: <b>c)</b> $3F/4$.</li>
+      <li class="check"><b>Las otras alternativas:</b> a) multiplica por la distancia. b) divide por 2 en vez de por 4. d) divide por 3 en vez de multiplicar.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u08-e2" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 2</span><span class="ptitle">Carga inducida en un cascarón conductor</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">Una carga puntual $+q$ está en el centro de un cascarón esférico conductor que tiene carga neta cero. ¿Qué carga hay en las superficies interior y exterior del cascarón?</p>
+    <ol class="alts"><li><b>a)</b> Interior 0 y exterior 0</li><li><b>b)</b> Interior $-q$ y exterior $+q$</li><li><b>c)</b> Interior $+q$ y exterior $-q$</li><li><b>d)</b> Interior $-q$ y exterior 0</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Dentro del metal el campo tiene que ser cero.</div>
+    <ol class="reveal">
+      <li class="hint">Usa una superficie de Gauss dentro del metal del cascarón.</li>
+      <li><span class="rl">Paso 1 · Gauss dentro del metal</span><p class="do"><b>Qué hago:</b> E = 0 ahí, así que la carga encerrada es cero: en la superficie interior hay $-q$.</p><p><b>Por qué:</b> Conductor en equilibrio.</p></li><li><span class="rl">Paso 2 · Carga neta</span><p class="do"><b>Qué hago:</b> El cascarón es neutro: $-q + Q_{ext} = 0 \Rightarrow Q_{ext} = +q$.</p><p><b>Por qué:</b> La carga se conserva.</p></li>
+      <li class="final">Respuesta: <b>b)</b> Interior −q, exterior +q.</li>
+      <li class="check"><b>Las otras alternativas:</b> a) ignora la inducción. c) invierte los signos. d) no conserva la carga neta del cascarón.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u08-e3" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 3</span><span class="ptitle">Trabajo para acercar una carga</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">Una carga fija de 4,0 nC está en el origen. ¿Cuánto trabajo debe hacer un agente externo para llevar lentamente una carga de 2,0 μC desde 2,0 m hasta 1,0 m del origen? Use $k = 9{,}0\cdot10^9$ N·m²/C².</p>
+    <ol class="alts"><li><b>a)</b> 36 μJ</li><li><b>b)</b> 18 μJ</li><li><b>c)</b> −36 μJ</li><li><b>d)</b> 72 μJ</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Acercar dos cargas del mismo signo requiere trabajo positivo.</div>
+    <ol class="reveal">
+      <li class="hint">$W = q(V_f - V_i)$.</li>
+      <li><span class="rl">Paso 1 · Diferencia de potencial</span><p class="do"><b>Qué hago:</b> $\Delta V = kQ(1/1 - 1/2) = 9\cdot10^9 \times 4\cdot10^{-9} \times 0{,}5 = 18$ V.</p><p><b>Por qué:</b> Potencial de una carga puntual.</p></li><li><span class="rl">Paso 2 · Trabajo</span><p class="do"><b>Qué hago:</b> $W = 2\cdot10^{-6} \times 18 = 3{,}6\cdot10^{-5}$ J $= 36$ μJ.</p><p><b>Por qué:</b> Trabajo del agente externo a velocidad constante.</p></li>
+      <li class="final">Respuesta: <b>a)</b> 36 μJ.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) olvida multiplicar ΔV = 18 V por 2 μC (usa q = 1 μC). c) es el trabajo del campo, no del agente. d) duplica el resultado (usa ΔV = 36 V).</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u08-e4" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 4</span><span class="ptitle">Dieléctrico en un capacitor aislado</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">Un capacitor de placas paralelas se carga y luego se desconecta de la batería. Después se llena el espacio entre placas con un dieléctrico de constante κ = 3. Si la energía almacenada era U, ¿cuánto vale ahora?</p>
+    <ol class="alts"><li><b>a)</b> $3U$</li><li><b>b)</b> $U$</li><li><b>c)</b> $U/3$</li><li><b>d)</b> $U/9$</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Desconectado, la carga no puede cambiar.</div>
+    <ol class="reveal">
+      <li class="hint">Usa $U = Q^2/(2C)$ con Q fija.</li>
+      <li><span class="rl">Paso 1 · Qué queda fijo</span><p class="do"><b>Qué hago:</b> Q constante y C pasa a 3C.</p><p><b>Por qué:</b> El capacitor está aislado.</p></li><li><span class="rl">Paso 2 · Energía</span><p class="do"><b>Qué hago:</b> $U' = Q^2/(2\cdot3C) = U/3$.</p><p><b>Por qué:</b> El dieléctrico es atraído hacia dentro: el campo hace trabajo y la energía baja.</p></li>
+      <li class="final">Respuesta: <b>c)</b> $U/3$.</li>
+      <li class="check"><b>Las otras alternativas:</b> a) sería con la batería conectada (V fijo). b) ignora el dieléctrico. d) divide por κ dos veces.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u08-e5" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 5</span><span class="ptitle">Alambre estirado</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">Un alambre de cobre de resistencia R se estira hasta el doble de su largo, sin cambiar su volumen ni su resistividad. ¿Cuál es su nueva resistencia?</p>
+    <ol class="alts"><li><b>a)</b> $R/2$</li><li><b>b)</b> $R$</li><li><b>c)</b> $2R$</li><li><b>d)</b> $4R$</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Más largo y más delgado: ambas cosas aumentan R.</div>
+    <ol class="reveal">
+      <li class="hint">Si el volumen $AL$ no cambia y L se duplica, ¿qué pasa con A?</li>
+      <li><span class="rl">Paso 1 · Área</span><p class="do"><b>Qué hago:</b> $A' = A/2$.</p><p><b>Por qué:</b> Volumen constante.</p></li><li><span class="rl">Paso 2 · Resistencia</span><p class="do"><b>Qué hago:</b> $R' = \rho(2L)/(A/2) = 4R$.</p><p><b>Por qué:</b> $R = \rho L/A$.</p></li>
+      <li class="final">Respuesta: <b>d)</b> $4R$.</li>
+      <li class="check"><b>Las otras alternativas:</b> c) olvida que el área también disminuye. a) y b) no aplican la fórmula.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u08-e6" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 6</span><span class="ptitle">Corriente en una rama</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">Una batería ideal de 12 V alimenta una resistencia de 4 Ω en serie con un paralelo de 6 Ω y 3 Ω. ¿Qué corriente pasa por la resistencia de 3 Ω?</p>
+    <ol class="alts"><li><b>a)</b> 0,67 A</li><li><b>b)</b> 1,33 A</li><li><b>c)</b> 2,0 A</li><li><b>d)</b> 4,0 A</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> La corriente total se reparte; por la de 3 Ω pasa más que por la de 6 Ω.</div>
+    <ol class="reveal">
+      <li class="hint">Resistencia equivalente, corriente total y luego voltaje del paralelo.</li>
+      <li><span class="rl">Paso 1 · Equivalente</span><p class="do"><b>Qué hago:</b> $6\parallel3 = 2$ Ω; total $2 + 4 = 6$ Ω.</p><p><b>Por qué:</b> Paralelo y serie.</p></li><li><span class="rl">Paso 2 · Corriente total</span><p class="do"><b>Qué hago:</b> $I = 12/6 = 2{,}0$ A.</p><p><b>Por qué:</b> Ley de Ohm.</p></li><li><span class="rl">Paso 3 · Rama</span><p class="do"><b>Qué hago:</b> $V_{\parallel} = 2 \times 2 = 4$ V, $I_3 = 4/3 = 1{,}33$ A.</p><p><b>Por qué:</b> Las ramas en paralelo tienen el mismo voltaje.</p></li>
+      <li class="final">Respuesta: <b>b)</b> 1,33 A.</li>
+      <li class="check"><b>Las otras alternativas:</b> a) es la corriente por la de 6 Ω. c) es la corriente total. d) aplica 12 V directo a la de 3 Ω.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u08-e7" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 7</span><span class="ptitle">Carga de un capacitor</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">Un capacitor de 10 μF descargado se conecta en serie con una resistencia de 100 kΩ y una batería de 50 V. ¿Qué voltaje tiene el capacitor 2,0 s después de conectarlo?</p>
+    <ol class="alts"><li><b>a)</b> 6,8 V</li><li><b>b)</b> 32 V</li><li><b>c)</b> 43 V</li><li><b>d)</b> 50 V</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Primero calcula τ y mira cuántas constantes de tiempo son 2 s.</div>
+    <ol class="reveal">
+      <li class="hint">$v_C = V_0(1 - e^{-t/RC})$.</li>
+      <li><span class="rl">Paso 1 · Constante de tiempo</span><p class="do"><b>Qué hago:</b> $\tau = 10^5 \times 10^{-5} = 1{,}0$ s.</p><p><b>Por qué:</b> $\tau = RC$.</p></li><li><span class="rl">Paso 2 · Voltaje</span><p class="do"><b>Qué hago:</b> $50(1 - e^{-2}) = 50 \times 0{,}865 = 43$ V.</p><p><b>Por qué:</b> Han pasado 2τ.</p></li>
+      <li class="final">Respuesta: <b>c)</b> 43 V.</li>
+      <li class="check"><b>Las otras alternativas:</b> a) es $50e^{-2}$, lo que quedaría en una descarga; aquí el capacitor se está cargando. b) es el valor a 1τ. d) es el valor final, que requiere unas 5τ.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u08-e8" data-kind="ejemplo" data-diff="3">
+    <div class="prob-head"><span class="tag">Pregunta 8</span><span class="ptitle">Corriente inducida por un campo que disminuye</span><span class="diff">dificultad 3/3</span></div>
+    <p class="stmt">Una espira cuadrada de 0,20 m de lado y resistencia 2,0 Ω está en un campo magnético uniforme de 0,50 T perpendicular a su plano. El campo disminuye uniformemente hasta cero en 0,10 s. ¿Cuál es la corriente inducida y su sentido?</p>
+    <ol class="alts"><li><b>a)</b> 0,10 A, en el sentido que crea un campo igual al original dentro de la espira.</li><li><b>b)</b> 0,10 A, en el sentido que crea un campo opuesto al original dentro de la espira.</li><li><b>c)</b> 0,20 A, en el sentido que refuerza el campo original.</li><li><b>d)</b> 0, porque el campo es uniforme.</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> El flujo disminuye: la espira trata de mantenerlo.</div>
+    <ol class="reveal">
+      <li class="hint">fem = ΔΦ/Δt, luego Ohm; el sentido sale de Lenz.</li>
+      <li><span class="rl">Paso 1 · Cambio de flujo</span><p class="do"><b>Qué hago:</b> $\Delta\Phi = 0{,}50 \times 0{,}04 = 0{,}020$ Wb.</p><p><b>Por qué:</b> Área $0{,}20^2 = 0{,}04$ m².</p></li><li><span class="rl">Paso 2 · Fem y corriente</span><p class="do"><b>Qué hago:</b> $\varepsilon = 0{,}020/0{,}10 = 0{,}20$ V, $I = 0{,}20/2{,}0 = 0{,}10$ A.</p><p><b>Por qué:</b> Faraday y Ohm.</p></li><li><span class="rl">Paso 3 · Sentido</span><p class="do"><b>Qué hago:</b> La corriente refuerza el campo que se está perdiendo.</p><p><b>Por qué:</b> Ley de Lenz.</p></li>
+      <li class="final">Respuesta: <b>a)</b> 0,10 A, reforzando el campo original.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) se opone al campo en vez de al cambio. c) da la fem en volt como si fuera la corriente. d) el campo es uniforme pero cambia en el tiempo, así que el flujo cambia.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+</section>
+
+<section class="sec" id="u08-errores" data-block="errores" data-title="Trampas típicas">
+  <h2>Trampas típicas</h2>
+  <div class="trap"><b>Campo dentro de un conductor.</b> En equilibrio el campo dentro del metal es cero, aunque haya cargas cerca o dentro de una cavidad. Pero el potencial dentro no es cero: es constante.</div><div class="trap"><b>Flujo que cambia con el tamaño de la superficie.</b> El flujo eléctrico solo depende de la carga encerrada. La alternativa 'baja porque las líneas están menos densas' es la trampa típica.</div><div class="trap"><b>Capacitor conectado contra aislado.</b> Con batería, V fijo; aislado, Q fijo. Decide eso antes de calcular cómo cambian Q, V y U.</div><div class="trap"><b>Ampolletas en serie.</b> En serie, la ampolleta de menor potencia nominal (mayor R) es la que brilla más. En paralelo es al revés.</div><div class="trap"><b>Fem en una espira completamente dentro del campo.</b> Si la espira entera está dentro de un campo uniforme y constante, el flujo no cambia y no hay fem, aunque la espira se mueva.</div><div class="trap"><b>Lenz al revés.</b> La corriente inducida se opone al cambio del flujo, no al campo. Si el flujo disminuye, la corriente refuerza el campo original.</div>
+</section>
+
+<section class="sec" id="u08-practica" data-block="practica" data-title="Práctica cronometrada">
+  <h2>Práctica cronometrada</h2>
+  <p>10 preguntas en 43 minutos, el ritmo del módulo 2 (4,3 minutos por pregunta). Usa solo la Casio fx-82MS y el FE Handbook. Inicia el reloj, responde todo y recién después mira la corrección de cada una.</p>
+  <div class="simulacro" id="u08-crono" data-minutes="43" data-total="10">
+    <div class="sim-bar"><div><span class="eb-lbl">Tiempo</span> <span class="sim-time"></span></div>
+      <div class="eb-btns"><button type="button" class="sim-start primary">Iniciar</button><button type="button" class="sim-reset">Reiniciar</button></div></div>
+  </div>
+  <div class="quiz" id="u08-quiz-1">
+    <div class="q" data-correct="a">
+      <p class="qt">1. ¿Cuál de estas unidades equivale a 1 farad?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> C/V</button><button type="button" data-o="b"><b>b)</b> V/C</button><button type="button" data-o="c"><b>c)</b> J/C</button><button type="button" data-o="d"><b>d)</b> C/s</button></div>
+      <p class="fb" data-o="a">Correcta: C = Q/V.</p><p class="fb" data-o="b">Es la inversa.</p><p class="fb" data-o="c">Es el volt.</p><p class="fb" data-o="d">Es el ampere.</p>
+    </div>
+    <div class="q" data-correct="b">
+      <p class="qt">2. En un dibujo de líneas de campo, de la carga A salen 8 líneas y en la carga B terminan 4, y no hay más cargas. ¿Cuál es la relación entre las cargas?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> $q_A = 2q_B$, ambas positivas</button><button type="button" data-o="b"><b>b)</b> $q_A = -2q_B$, con A positiva</button><button type="button" data-o="c"><b>c)</b> $q_A = -q_B/2$, con A negativa</button><button type="button" data-o="d"><b>d)</b> $q_A = q_B$</button></div>
+      <p class="fb" data-o="a">Las líneas que terminan en B indican que B es negativa.</p><p class="fb" data-o="b">Correcta: el número de líneas es proporcional a la magnitud; salen de A (positiva) y entran en B (negativa).</p><p class="fb" data-o="c">Las líneas salen de A, así que A es positiva.</p><p class="fb" data-o="d">El número de líneas es distinto.</p>
+    </div>
+    <div class="q" data-correct="c">
+      <p class="qt">3. Dos placas planas muy grandes y paralelas tienen densidades $+\sigma$ y $-\sigma$. ¿Cuánto vale el campo afuera de las placas?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> $\sigma/\varepsilon_0$</button><button type="button" data-o="b"><b>b)</b> $\sigma/(2\varepsilon_0)$</button><button type="button" data-o="c"><b>c)</b> 0</button><button type="button" data-o="d"><b>d)</b> Disminuye como $1/r^2$</button></div>
+      <p class="fb" data-o="a">Es el campo entre las placas.</p><p class="fb" data-o="b">Es el campo de una sola placa.</p><p class="fb" data-o="c">Correcta: afuera los campos de ambas placas tienen igual magnitud y sentidos opuestos.</p><p class="fb" data-o="d">Para planos infinitos el campo no decae con la distancia.</p>
+    </div>
+    <div class="q" data-correct="c">
+      <p class="qt">4. Una carga q está dentro de una caja cerrada. Si se mueve hacia una esquina sin salir de la caja, el flujo eléctrico total a través de la caja:</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> Aumenta.</button><button type="button" data-o="b"><b>b)</b> Disminuye.</button><button type="button" data-o="c"><b>c)</b> No cambia.</button><button type="button" data-o="d"><b>d)</b> Se hace cero.</button></div>
+      <p class="fb" data-o="a">El flujo total no depende de dónde esté la carga dentro.</p><p class="fb" data-o="b">Lo mismo: cambia la distribución del flujo entre las caras, no el total.</p><p class="fb" data-o="c">Correcta: $\Phi = q/\varepsilon_0$ mientras q esté encerrada.</p><p class="fb" data-o="d">Solo sería cero si la carga sale.</p>
+    </div>
+    <div class="q" data-correct="b">
+      <p class="qt">5. Dentro de una esfera conductora maciza cargada positivamente y en equilibrio:</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> E = 0 y V = 0.</button><button type="button" data-o="b"><b>b)</b> E = 0 y V es constante e igual al de la superficie.</button><button type="button" data-o="c"><b>c)</b> E es máximo en el centro.</button><button type="button" data-o="d"><b>d)</b> E disminuye como $1/r^2$ hacia el centro.</button></div>
+      <p class="fb" data-o="a">El potencial no es cero; es el de la superficie.</p><p class="fb" data-o="b">Correcta: conductor equipotencial con campo interior nulo.</p><p class="fb" data-o="c">Dentro del conductor no hay campo.</p><p class="fb" data-o="d">Eso pasa fuera de la esfera.</p>
+    </div>
+    <div class="q" data-correct="b">
+      <p class="qt">6. Dos capacitores de 2 μF y 3 μF se conectan en serie. ¿Cuál es la capacitancia equivalente?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 5 μF</button><button type="button" data-o="b"><b>b)</b> 1,2 μF</button><button type="button" data-o="c"><b>c)</b> 6 μF</button><button type="button" data-o="d"><b>d)</b> 0,83 μF</button></div>
+      <p class="fb" data-o="a">Es la regla de paralelo.</p><p class="fb" data-o="b">Correcta: $1/(1/2 + 1/3) = 1{,}2$ μF.</p><p class="fb" data-o="c">Multiplica las capacitancias.</p><p class="fb" data-o="d">Es $1/C$, olvida invertir.</p>
+    </div>
+    <div class="q" data-correct="b">
+      <p class="qt">7. Una ampolleta de 60 W/120 V y otra de 100 W/120 V se conectan en serie a 120 V. ¿Cuál disipa más potencia?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> La de 100 W</button><button type="button" data-o="b"><b>b)</b> La de 60 W</button><button type="button" data-o="c"><b>c)</b> Las dos igual</button><button type="button" data-o="d"><b>d)</b> Ninguna enciende</button></div>
+      <p class="fb" data-o="a">Eso pasa en paralelo.</p><p class="fb" data-o="b">Correcta: en serie la corriente es la misma y la de 60 W tiene mayor resistencia (240 Ω contra 144 Ω), así que $I^2R$ es mayor.</p><p class="fb" data-o="c">Tienen resistencias distintas.</p><p class="fb" data-o="d">Encienden, aunque con menos de su potencia nominal.</p>
+    </div>
+    <div class="q" data-correct="b">
+      <p class="qt">8. Una batería de fem 9,0 V y resistencia interna 1,0 Ω alimenta una resistencia de 2,0 Ω. ¿Cuál es el voltaje entre los bornes de la batería?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 9,0 V</button><button type="button" data-o="b"><b>b)</b> 6,0 V</button><button type="button" data-o="c"><b>c)</b> 3,0 V</button><button type="button" data-o="d"><b>d)</b> 4,5 V</button></div>
+      <p class="fb" data-o="a">Sería sin resistencia interna.</p><p class="fb" data-o="b">Correcta: I = 9/3 = 3 A y $V = 9 - 3(1) = 6$ V.</p><p class="fb" data-o="c">Es la caída en la resistencia interna, no el voltaje en bornes.</p><p class="fb" data-o="d">Divide la fem en partes iguales.</p>
+    </div>
+    <div class="q" data-correct="b">
+      <p class="qt">9. Una batería de 12 V se conecta en serie con una resistencia de 4 Ω y un inductor ideal. Después de mucho tiempo, ¿qué corriente circula?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 0</button><button type="button" data-o="b"><b>b)</b> 3 A</button><button type="button" data-o="c"><b>c)</b> Oscila sin detenerse</button><button type="button" data-o="d"><b>d)</b> Crece sin límite</button></div>
+      <p class="fb" data-o="a">Eso pasaría con un capacitor en serie.</p><p class="fb" data-o="b">Correcta: en estado estacionario el inductor se comporta como un cable, I = 12/4 = 3 A.</p><p class="fb" data-o="c">Sin capacitor no hay oscilación.</p><p class="fb" data-o="d">La resistencia limita la corriente.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">10. Una barra conductora de 0,50 m se mueve a 4,0 m/s perpendicular a un campo magnético de 0,20 T, sobre rieles que cierran un circuito. ¿Qué fem se induce?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 0,40 V</button><button type="button" data-o="b"><b>b)</b> 0,10 V</button><button type="button" data-o="c"><b>c)</b> 1,6 V</button><button type="button" data-o="d"><b>d)</b> 10 V</button></div>
+      <p class="fb" data-o="a">Correcta: $\varepsilon = B\ell v = 0{,}20 \times 0{,}50 \times 4{,}0 = 0{,}40$ V.</p><p class="fb" data-o="b">Divide en vez de multiplicar la velocidad.</p><p class="fb" data-o="c">Olvida el largo.</p><p class="fb" data-o="d">Invierte B.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="u08-registro" data-block="registro" data-title="Registro de errores">
+  <h2>Registro de errores</h2>
+  <p>Cada pregunta que falles (aquí, en la guía oficial o en un simulacro) va a una tabla en tu cuaderno con estas columnas. Repásala el día antes del módulo 2.</p>
+  <div class="formulas"><table><thead><tr><th>Columna</th><th>Qué anotar</th><th>Ejemplo</th></tr></thead>
+  <tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Tabla de errores</th></tr>
+   <tr><td>Fuente</td><td>Dónde estaba la pregunta</td><td>Guía 1'2027 P27</td></tr>
+   <tr><td>Tema</td><td>Sección de esta unidad</td><td>Inducción</td></tr>
+   <tr><td>Causa</td><td>Concepto, cálculo, lectura del enunciado o tiempo</td><td>Concepto: puse voltaje mientras la espira estaba entera dentro del campo</td></tr>
+   <tr><td>Regla</td><td>La frase que te evita repetirlo</td><td>Solo hay fem mientras el flujo cambia: al entrar y al salir, con signos opuestos</td></tr></tbody></table></div>
+</section>
+
+<section class="sec" id="u08-formulas" data-block="formulas" data-title="Tarjeta de fórmulas">
+  <h2>Tarjeta de fórmulas</h2>
+  <div class="formulas"><table><thead><tr><th>Fórmula</th><th>Significado</th><th>Válida si</th></tr></thead>
+  <tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Electrostática</th></tr><tr><td>$F = kq_1q_2/r^2$</td><td>Coulomb</td><td>cargas puntuales</td></tr><tr><td>$\Phi_E = Q_{enc}/\varepsilon_0$</td><td>Gauss</td><td>superficie cerrada</td></tr><tr><td>$E = \sigma/\varepsilon_0$</td><td>entre placas ±σ o junto a un conductor</td><td>placas grandes</td></tr><tr><td>$V = kq/r$</td><td>potencial</td><td>carga puntual, V(∞) = 0</td></tr><tr><td>$W = q\Delta V$</td><td>trabajo del agente externo</td><td>velocidad constante</td></tr></tbody><tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Capacitores</th></tr><tr><td>$C = \kappa\varepsilon_0A/d$</td><td>placas paralelas</td><td>d pequeña frente al tamaño</td></tr><tr><td>$U = \tfrac12CV^2 = Q^2/2C$</td><td>energía almacenada</td><td>siempre</td></tr><tr><td>$C_p = \sum C_i$, $1/C_s = \sum 1/C_i$</td><td>combinaciones</td><td>siempre</td></tr></tbody><tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Circuitos</th></tr><tr><td>$R = \rho L/A = L/(\sigma A)$</td><td>resistencia de un alambre</td><td>sección uniforme</td></tr><tr><td>$P = VI = I^2R = V^2/R$</td><td>potencia</td><td>elemento resistivo</td></tr><tr><td>$V = \varepsilon - Ir$</td><td>batería real</td><td>r interna</td></tr><tr><td>$v_C = V_0(1 - e^{-t/RC})$</td><td>carga RC</td><td>C inicialmente descargado</td></tr><tr><td>$\tau = L/R$, $v_L = L\,di/dt$</td><td>circuito RL</td><td>L constante</td></tr></tbody><tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Magnetismo</th></tr><tr><td>$\vec F = q\vec v\times\vec B$</td><td>fuerza de Lorentz</td><td>carga en movimiento</td></tr><tr><td>$B = \mu_0I/(2\pi r)$</td><td>hilo recto</td><td>hilo largo</td></tr><tr><td>$\varepsilon = -d\Phi_B/dt$</td><td>Faraday y Lenz</td><td>siempre</td></tr><tr><td>$\varepsilon = B\ell v$</td><td>fem de movimiento</td><td>barra perpendicular a B y v</td></tr></tbody></table></div>
+</section>
+</section>

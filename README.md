@@ -15,4 +15,15 @@ python3 scripts/build_figures.py        # figuras SVG desde figuras/src/
 python3 scripts/build.py                # index.html y dist/guia-examen.html
 ```
 
-Estado: estructura base copiada de la guía de FIS1533; todavía sin unidades escritas.
+Estado (27 dic 2026): unidades de M2 listas (Química, Dinámica, Termodinámica, Electricidad y Magnetismo). Faltan M1, M3 y los simulacros.
+
+## Escribir o editar una unidad
+
+Cada unidad se escribe como datos en `unidades/src/uNN.py` (teoría, preguntas resueltas, trampas, práctica y fórmulas) y se genera con:
+
+```sh
+python3 scripts/gen_unit.py unidades/src/u05.py   # escribe unidades/u05-quimica.html
+python3 scripts/build.py
+```
+
+Las preguntas son propias, con el formato y nivel del examen. Las preguntas oficiales para practicar se citan por guía y número (por ejemplo, Guía 1'2027 P28) y están en el repositorio privado.
