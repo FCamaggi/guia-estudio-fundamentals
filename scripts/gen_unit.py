@@ -2,7 +2,7 @@
 """Render a unit fragment (unidades/uNN-slug.html) from its data file (unidades/src/uNN.py).
 
 The data file defines a dict UNIT with: id, num, title, weight, file, mapa, teoria, ejemplos,
-trampas, practica, formulas. Text fields are HTML (MathJax with $...$). Contract: SPEC-PEDAGOGICO.md.
+trampas, practica, formulas, and optionally module (1, 2 or 3; default 2). Text fields are HTML (MathJax with $...$). Contract: SPEC-PEDAGOGICO.md.
 
     python3 scripts/gen_unit.py unidades/src/u05.py
 """
@@ -15,6 +15,12 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent.parent
 LETTERS = "abcd"
 DIFF = {1: "dificultad 1/3", 2: "dificultad 2/3", 3: "dificultad 3/3"}
+# Minutes per question in each module (SPEC-PEDAGOGICO.md, section 2).
+PACE = {1: 5, 2: 4.3, 3: 3.6}
+
+
+def num_es(x: float) -> str:
+    return f"{x:g}".replace(".", ",")
 
 
 def load(path: Path) -> dict:
@@ -106,7 +112,9 @@ def trampas(u: dict) -> str:
 def practica(u: dict) -> str:
     uid = u["id"]
     qs = u["practica"]
-    minutes = round(len(qs) * 4.3)
+    mod = u.get("module", 2)
+    pace = PACE[mod]
+    minutes = round(len(qs) * pace)
     rows = []
     for i, q in enumerate(qs, 1):
         btns = "".join(f'<button type="button" data-o="{LETTERS[j]}"><b>{LETTERS[j]})</b> {o}</button>' for j, o in enumerate(q["opts"]))
@@ -120,7 +128,7 @@ def practica(u: dict) -> str:
     return f"""
 <section class="sec" id="{uid}-practica" data-block="practica" data-title="Práctica cronometrada">
   <h2>Práctica cronometrada</h2>
-  <p>{len(qs)} preguntas en {minutes} minutos, el ritmo del módulo 2 (4,3 minutos por pregunta). Usa solo la Casio fx-82MS y el FE Handbook. Inicia el reloj, responde todo y recién después mira la corrección de cada una.</p>
+  <p>{len(qs)} preguntas en {minutes} minutos, el ritmo del módulo {mod} ({num_es(pace)} minutos por pregunta). Usa solo la Casio fx-82MS y el FE Handbook. Inicia el reloj, responde todo y recién después mira la corrección de cada una.</p>
   <div class="simulacro" id="{uid}-crono" data-minutes="{minutes}" data-total="{len(qs)}">
     <div class="sim-bar"><div><span class="eb-lbl">Tiempo</span> <span class="sim-time"></span></div>
       <div class="eb-btns"><button type="button" class="sim-start primary">Iniciar</button><button type="button" class="sim-reset">Reiniciar</button></div></div>
@@ -135,7 +143,7 @@ def registro(u: dict) -> str:
     return f"""
 <section class="sec" id="{u['id']}-registro" data-block="registro" data-title="Registro de errores">
   <h2>Registro de errores</h2>
-  <p>Cada pregunta que falles (aquí, en la guía oficial o en un simulacro) va a una tabla en tu cuaderno con estas columnas. Repásala el día antes del módulo 2.</p>
+  <p>Cada pregunta que falles (aquí, en la guía oficial o en un simulacro) va a una tabla en tu cuaderno con estas columnas. Repásala el día antes del módulo {u.get("module", 2)}.</p>
   <div class="formulas"><table><thead><tr><th>Columna</th><th>Qué anotar</th><th>Ejemplo</th></tr></thead>
   <tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Tabla de errores</th></tr>
    <tr><td>Fuente</td><td>Dónde estaba la pregunta</td><td>{u['registro_ej'][0]}</td></tr>

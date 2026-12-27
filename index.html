@@ -34,7 +34,22 @@ window.MathJax = {
 <span class="pending"><span class="n">C1-3</span>Cálculo I, II y III · pendiente</span>
 <span class="pending"><span class="n">EDO</span>Ecuaciones Diferenciales · pendiente</span>
 <span class="pending"><span class="n">AL</span>Álgebra Lineal · pendiente</span>
-<span class="pending"><span class="n">PE</span>Probabilidades y Estadística · pendiente</span>
+<div class="toc-unit" data-unit="u04">
+<a class="toc-u" href="#u04" data-unit="u04"><span class="n">PE</span>Probabilidades y Estadística <span class="up" data-unit-progress="u04"></span></a>
+<a class="sub" href="#u04-mapa">Mapa de la unidad</a>
+<a class="sub" href="#u04-t1">Reglas de probabilidad, probabilidad total y Bayes</a>
+<a class="sub" href="#u04-t2">Variables aleatorias, esperanza y varianza</a>
+<a class="sub" href="#u04-t3">Normal, Poisson y exponencial</a>
+<a class="sub" href="#u04-t4">Distribuciones conjuntas: marginal, condicional e independencia</a>
+<a class="sub" href="#u04-t5">Intervalos de confianza</a>
+<a class="sub" href="#u04-t6">Test chi cuadrado de bondad de ajuste</a>
+<a class="sub" href="#u04-t7">Regresión lineal y correlación</a>
+<a class="sub" href="#u04-ejemplos">Preguntas resueltas</a>
+<a class="sub" href="#u04-errores">Trampas típicas</a>
+<a class="sub" href="#u04-practica">Práctica cronometrada</a>
+<a class="sub" href="#u04-registro">Registro de errores</a>
+<a class="sub" href="#u04-formulas">Tarjeta de fórmulas</a>
+</div>
 <div class="toc-block">M2 · Ciencias</div>
 <div class="toc-unit" data-unit="u05">
 <a class="toc-u" href="#u05" data-unit="u05"><span class="n">QUI</span>Química <span class="up" data-unit-progress="u05"></span></a>
@@ -111,6 +126,266 @@ window.MathJax = {
 <div class="toc-scrim" hidden></div>
 <main id="top">
 <div id="unit-host" tabindex="-1"></div>
+<template id="tpl-u04" data-unit="u04">
+<!-- Generado por scripts/gen_unit.py desde unidades/src/u04.py. Editar el .py, no este archivo. -->
+<section class="unit" id="u04" data-num="PE" data-title="Probabilidades y Estadística">
+  <header class="unit-head"><span class="unit-num">PE</span><h1>Probabilidades y Estadística</h1><span class="unit-weight">12 preguntas de 30 en el módulo 1 · unos 60 minutos</span></header>
+
+<section class="sec" id="u04-mapa" data-block="mapa" data-title="Mapa de la unidad">
+  <h2>Mapa de la unidad</h2>
+  <div class="key"><b>Idea central.</b> Probabilidades y Estadística es el ramo que más pesa en el módulo 1: 12 de las 30 preguntas. Casi todas se resuelven con una fórmula y la calculadora, y el enunciado muchas veces entrega la fórmula. Lo que da puntos es reconocer el tipo de pregunta en el primer minuto (probabilidad total, normal, Poisson, densidad conjunta, intervalo, chi cuadrado o regresión) y saber dónde está la tabla en el Handbook.</div>
+  <div class="goals"><div class="goals-t">Al terminar deberías poder</div><ul><li>Calcular probabilidades con complemento, probabilidad condicional, probabilidad total y Bayes.</li><li>Usar una densidad para sacar probabilidades, esperanza y varianza; estandarizar una normal y leer la tabla.</li><li>Reconocer un proceso de Poisson y calcular la probabilidad de un conteo o de un tiempo de espera.</li><li>Obtener una densidad marginal o condicional desde una densidad conjunta.</li><li>Construir intervalos de confianza para una media y una proporción, y decidir un test chi cuadrado de bondad de ajuste.</li><li>Calcular la recta de regresión y el coeficiente de correlación desde las sumas.</li></ul></div>
+  <div class="exam-map"><h3>Qué pregunta el examen</h3><ul><li>Probabilidad total o condicional (indicador 1): un problema en dos etapas, como un control que detecta un porcentaje y otro que detecta lo que se escapó.</li><li>Variables aleatorias y distribuciones (indicador 1): normal con media y desviación dadas, Poisson o exponencial, esperanza de una densidad.</li><li>Densidad conjunta (indicador 2): marginal o condicional. El enunciado suele recordar la fórmula de la integral.</li><li>Estimación (indicador 3): intervalo de confianza para una media con σ conocida o para una proporción. Casi siempre preguntan por 90 % o 95 %.</li><li>Bondad de ajuste (indicador 3): tabla de frecuencias observadas y esperadas, y decidir con qué significancia se rechaza.</li><li>Regresión lineal (indicador 4): entregan las cinco sumas y piden la recta estimada.</li><li>Para practicar con preguntas oficiales: Guía 1'2027 P10 a P15 y Guía 2'2026 P10 a P15 (en tu repo privado).</li></ul></div>
+  <details class="prereq"><summary>Valores de z que conviene saber de memoria</summary><p>Intervalo de 90 %: $z = 1{,}645$. De 95 %: $z = 1{,}96$. De 99 %: $z = 2{,}576$. Para colas: $P(Z &gt; 1) \approx 0{,}159$, $P(Z &gt; 1{,}5) \approx 0{,}067$, $P(Z &gt; 2) \approx 0{,}023$. La tabla está en el Handbook (Unit Normal Distribution, p. 76), pero saberlos ahorra tiempo y te deja descartar alternativas al tiro.</p></details>
+</section>
+
+<section class="sec" id="u04-t1" data-block="teoria" data-title="Reglas de probabilidad, probabilidad total y Bayes">
+  <div class="sec-head"><h2>Reglas de probabilidad, probabilidad total y Bayes</h2><button type="button" class="master" data-sec="u04-t1" data-unit="u04" aria-pressed="false">Marcar como dominado</button></div>
+  <p>Las preguntas de probabilidad del Fundamentals son casi siempre un proceso en etapas: un pórtico y luego un control, una población dividida por edades, un proveedor y luego un defecto. Lo más rápido es dibujar un <b>árbol</b>: cada rama lleva su probabilidad condicional y la probabilidad de un camino es el producto de sus ramas.</p><div class="eq key"><div class="lbl">Complemento, unión y condicional</div>$$P(A^c) = 1 - P(A),\qquad P(A\cup B) = P(A) + P(B) - P(A\cap B),\qquad P(A\mid B) = \frac{P(A\cap B)}{P(B)}$$<div class="note">Si A y B son independientes, $P(A\cap B) = P(A)P(B)$. Excluyentes (no pueden ocurrir juntos) no es lo mismo que independientes.</div></div><div class="eq key"><div class="lbl">Probabilidad total y Bayes</div>$$P(A) = \sum_i P(A\mid B_i)\,P(B_i),\qquad P(B_j\mid A) = \frac{P(A\mid B_j)\,P(B_j)}{\sum_i P(A\mid B_i)\,P(B_i)}$$<div class="note">Los $B_i$ deben ser una partición: no se traslapan y cubren todos los casos (por ejemplo, tramos de edad que suman 100 %).</div></div><div class="why"><b>Atajo:</b> cuando preguntan por "que no ocurra nada", multiplica las probabilidades de que cada etapa falle. Si el primer control detecta 62 % y el segundo 35 % de lo que quedó, escapan $0{,}38 \times 0{,}65$.</div>
+  <p class="hb"><b>FE Handbook 10.1:</b> Engineering Probability and Statistics, Laws of Probability (p. 64) y Bayes' Theorem (p. 65).</p>
+</section>
+<section class="sec" id="u04-t2" data-block="teoria" data-title="Variables aleatorias, esperanza y varianza">
+  <div class="sec-head"><h2>Variables aleatorias, esperanza y varianza</h2><button type="button" class="master" data-sec="u04-t2" data-unit="u04" aria-pressed="false">Marcar como dominado</button></div>
+  <p>Una variable discreta tiene una función de probabilidad $p(x)$ que suma 1; una continua tiene una densidad $f(x)$ que integra 1, y la probabilidad es un área: $P(a&lt;X&lt;b) = \int_a^b f(x)\,dx$. En una continua, $P(X = a) = 0$, así que da lo mismo usar $&lt;$ o $\le$.</p><div class="eq key"><div class="lbl">Esperanza y varianza</div>$$E[X] = \sum x\,p(x) \ \text{ o } \int x f(x)\,dx,\qquad V(X) = E[X^2] - E[X]^2,\qquad \sigma = \sqrt{V(X)}$$<div class="note">Propiedades: $E[aX+b] = aE[X]+b$ y $V(aX+b) = a^2V(X)$. La esperanza siempre cae dentro del soporte: si $1 &lt; w &lt; 2$, $E[W]$ está entre 1 y 2.</div></div><p><b>Binomial</b> $(n, p)$: número de éxitos en $n$ ensayos independientes. $P(X=k) = \binom{n}{k}p^k(1-p)^{n-k}$, $E = np$, $V = np(1-p)$.</p>
+<p><b>Uniforme</b> en $(a, b)$: $f = 1/(b-a)$, $E = (a+b)/2$, $V = (b-a)^2/12$.</p>
+  <p class="hb"><b>FE Handbook 10.1:</b> Probability Density Function y Expected Values (p. 65 y 66), Binomial Distribution (p. 66) y la tabla Probability and Density Functions: Means and Variances (p. 84).</p>
+</section>
+<section class="sec" id="u04-t3" data-block="teoria" data-title="Normal, Poisson y exponencial">
+  <div class="sec-head"><h2>Normal, Poisson y exponencial</h2><button type="button" class="master" data-sec="u04-t3" data-unit="u04" aria-pressed="false">Marcar como dominado</button></div>
+  <p><b>Normal</b> $N(\mu, \sigma)$. Todo se lleva a la normal estándar $Z$ y se lee la tabla.</p><div class="eq key"><div class="lbl">Estandarizar</div>$$Z = \frac{X-\mu}{\sigma},\qquad P(X &gt; a) = 1 - \Phi\!\left(\frac{a-\mu}{\sigma}\right),\qquad x_p = \mu + z_p\,\sigma$$<div class="note">$\Phi$ es la acumulada de la normal estándar. En la tabla del Handbook, $F(x)$ es $\Phi$ y $R(x) = 1 - F(x)$ es la cola derecha.</div></div><p><b>Proceso de Poisson</b> con tasa $\lambda$ eventos por unidad de tiempo. Hay dos preguntas posibles:</p>
+<ul><li><b>Cuántos eventos en un tiempo $t$:</b> $N \sim \text{Poisson}(\lambda t)$, $P(N=k) = e^{-\lambda t}(\lambda t)^k/k!$, con media y varianza $\lambda t$.</li>
+<li><b>Cuánto esperar al próximo evento:</b> $T \sim \text{Exponencial}(\lambda)$, $P(T \le t) = 1 - e^{-\lambda t}$, con media $1/\lambda$. Da lo mismo si acaba de ocurrir un evento: la exponencial no tiene memoria.</li></ul><div class="why"><b>Cuidado con las unidades:</b> si la tasa es 8,2 por día y preguntan por 30 minutos, usa $t = 30/1440$ día o pasa la tasa a $8{,}2/48$ por media hora. El error más común es mezclar horas con días.</div>
+  <p class="hb"><b>FE Handbook 10.1:</b> The Central Limit Theorem y la normal (p. 67), Unit Normal Distribution (tabla, p. 76) y Poisson y exponencial en la tabla de la p. 84.</p>
+</section>
+<section class="sec" id="u04-t4" data-block="teoria" data-title="Distribuciones conjuntas: marginal, condicional e independencia">
+  <div class="sec-head"><h2>Distribuciones conjuntas: marginal, condicional e independencia</h2><button type="button" class="master" data-sec="u04-t4" data-unit="u04" aria-pressed="false">Marcar como dominado</button></div>
+  <p>Con dos variables continuas, la densidad conjunta $f(x,y)$ integra 1 sobre el soporte. De ella salen las demás:</p><div class="eq key"><div class="lbl">Marginal y condicional</div>$$f_X(x) = \int f(x,y)\,dy,\qquad f_Y(y) = \int f(x,y)\,dx,\qquad f_{Y\mid X=x}(y) = \frac{f(x,y)}{f_X(x)}$$<div class="note">Para la marginal de X se integra en $y$ (la variable que sobra). La condicional es una función de $y$ con $x$ fijo, y también integra 1.</div></div><p><b>Independencia:</b> X e Y son independientes si $f(x,y) = f_X(x)f_Y(y)$ para todo punto. En la práctica: la densidad se separa como producto de algo en $x$ por algo en $y$ y el soporte es un rectángulo. $f = 4xy$ en $(0,1)^2$ es independiente; $f = x + y$ no lo es.</p>
+<p><b>Covarianza:</b> $\text{Cov}(X,Y) = E[XY] - E[X]E[Y]$, y $V(X+Y) = V(X) + V(Y) + 2\,\text{Cov}(X,Y)$.</p>
+<div class="why"><b>Control de 10 segundos:</b> integra tu respuesta en su soporte. Una marginal o condicional que no integra 1 está mal, y eso elimina alternativas sin terminar el cálculo.</div>
+  <p class="hb"><b>FE Handbook 10.1:</b> Expected Values y Combinations of Random Variables (p. 65 y 66). La fórmula de la marginal suele venir en el enunciado.</p>
+</section>
+<section class="sec" id="u04-t5" data-block="teoria" data-title="Intervalos de confianza">
+  <div class="sec-head"><h2>Intervalos de confianza</h2><button type="button" class="master" data-sec="u04-t5" data-unit="u04" aria-pressed="false">Marcar como dominado</button></div>
+  <p>Un intervalo de confianza es <i>estimador ± (valor crítico) × (error estándar)</i>. El error estándar de una media es $\sigma/\sqrt{n}$, no $\sigma$.</p><div class="eq key"><div class="lbl">Media con σ conocida, media con σ desconocida y proporción</div>$$\bar x \pm z_{\alpha/2}\frac{\sigma}{\sqrt n},\qquad \bar x \pm t_{\alpha/2,\,n-1}\frac{s}{\sqrt n},\qquad \hat p \pm z_{\alpha/2}\sqrt{\frac{\hat p(1-\hat p)}{n}}$$<div class="note">Con σ poblacional conocida se usa $z$ aunque $n$ sea chico. Con $s$ muestral se usa $t$ con $n-1$ grados de libertad (tabla de la p. 77, columna $\alpha/2$).</div></div><ul><li>Más confianza da un intervalo <b>más ancho</b>; más datos lo hacen más angosto (el ancho baja como $1/\sqrt n$).</li>
+<li>El intervalo siempre está centrado en el estimador: si $\bar x = 2988{,}1$, el punto medio de la alternativa correcta es 2988,1.</li></ul>
+<div class="why"><b>Atajo:</b> calcula solo la semiamplitud $z\sigma/\sqrt n$ y compárala con las alternativas. Las incorrectas suelen ser la misma cuenta con otro $z$ (1,645, 1,96, 2,576) o sin la raíz de $n$.</div>
+  <p class="hb"><b>FE Handbook 10.1:</b> Confidence Intervals, Sample Distributions and Sample Size (p. 74 y 75), con las tablas normal (p. 76) y t de Student (p. 77).</p>
+</section>
+<section class="sec" id="u04-t6" data-block="teoria" data-title="Test chi cuadrado de bondad de ajuste">
+  <div class="sec-head"><h2>Test chi cuadrado de bondad de ajuste</h2><button type="button" class="master" data-sec="u04-t6" data-unit="u04" aria-pressed="false">Marcar como dominado</button></div>
+  <p>Sirve para decidir si unos datos siguen una distribución propuesta (uniforme, binomial, la que diga $H_0$). Se compara lo observado $O_i$ con lo esperado $E_i = n\,p_i$ en cada categoría.</p><div class="eq key"><div class="lbl">Estadístico y regla de decisión</div>$$\chi^2 = \sum_{i=1}^{k}\frac{(O_i - E_i)^2}{E_i},\qquad \text{rechazo } H_0 \text{ si } \chi^2 &gt; \chi^2_{\alpha,\;k-1-m}$$<div class="note">$k$ categorías y $m$ parámetros estimados con los mismos datos (0 si la distribución viene totalmente dada). Para la uniforme en 4 valores, $k - 1 = 3$ grados de libertad.</div></div><ul><li>Lógica de cualquier test: se rechaza $H_0$ cuando el estadístico cae más allá del valor crítico, o cuando el valor p es menor que $\alpha$.</li>
+<li>Si no se rechaza al 10 %, tampoco se rechaza al 5 % ni al 1 % (los valores críticos crecen al bajar $\alpha$). Si se rechaza al 1 %, también al 5 % y al 10 %.</li></ul>
+<div class="why"><b>Valores críticos que más salen:</b> con 3 grados de libertad, 6,25 (10 %), 7,81 (5 %) y 11,34 (1 %). Con 2, 4,61, 5,99 y 9,21.</div>
+  <p class="hb"><b>FE Handbook 10.1:</b> Hypothesis Testing (p. 70) y Critical Values of χ² Distribution (tabla, p. 79).</p>
+</section>
+<section class="sec" id="u04-t7" data-block="teoria" data-title="Regresión lineal y correlación">
+  <div class="sec-head"><h2>Regresión lineal y correlación</h2><button type="button" class="master" data-sec="u04-t7" data-unit="u04" aria-pressed="false">Marcar como dominado</button></div>
+  <p>El examen entrega $n$ y las sumas $\sum x$, $\sum y$, $\sum x^2$, $\sum y^2$ y $\sum xy$, y pide la recta $\hat y = \hat a + \hat b x$ por mínimos cuadrados.</p><div class="eq key"><div class="lbl">Mínimos cuadrados</div>$$S_{xx} = \sum x^2 - \frac{(\sum x)^2}{n},\quad S_{xy} = \sum xy - \frac{\sum x\sum y}{n},\quad \hat b = \frac{S_{xy}}{S_{xx}},\quad \hat a = \bar y - \hat b\,\bar x$$<div class="note">Primero la pendiente, después el intercepto. $S_{yy}$ se calcula igual que $S_{xx}$ y solo hace falta para la correlación.</div></div><div class="eq key"><div class="lbl">Correlación y R²</div>$$r = \frac{S_{xy}}{\sqrt{S_{xx}S_{yy}}},\qquad -1 \le r \le 1,\qquad R^2 = r^2$$<div class="note">$r$ tiene el signo de la pendiente. $R^2$ es la fracción de la variabilidad de $y$ que explica la recta.</div></div><div class="why"><b>Control rápido:</b> la recta pasa por $(\bar x, \bar y)$. Reemplaza $\bar x$ en cada alternativa: la que da $\bar y$ es la correcta. Con la Casio también puedes cargar los datos en modo REG si te dan la tabla completa, pero con sumas es más rápido a mano.</div>
+  <p class="hb"><b>FE Handbook 10.1:</b> Linear Regression and Goodness of Fit, Least Squares (p. 69 y 70).</p>
+</section>
+
+<section class="sec" id="u04-ejemplos" data-block="ejemplos" data-title="Preguntas resueltas">
+  <div class="sec-head"><h2>Preguntas resueltas</h2><button type="button" class="master" data-sec="u04-ejemplos" data-unit="u04" aria-pressed="false">Marcar como dominado</button></div>
+  <p>Preguntas propias con el mismo formato y nivel que las del examen. Intenta cada una con cronómetro antes de abrir los pasos.</p>
+
+  <div class="prob" id="u04-e1" data-kind="ejemplo" data-diff="1">
+    <div class="prob-head"><span class="tag">Pregunta 1</span><span class="ptitle">Dos controles en serie</span><span class="diff">dificultad 1/3</span></div>
+    <p class="stmt">En una línea de producción, el control visual detecta el 70 % de las piezas defectuosas. Las defectuosas que no detecta pasan a un control por rayos X, que detecta el 40 % de ellas. ¿Cuál es la probabilidad de que una pieza defectuosa no sea detectada por ninguno de los dos controles?</p>
+    <ol class="alts"><li><b>a)</b> 0,18</li><li><b>b)</b> 0,12</li><li><b>c)</b> 0,28</li><li><b>d)</b> 0,82</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Tiene que ser menor que 0,30, que es lo que se escapa del primer control.</div>
+    <ol class="reveal">
+      <li class="hint">Para escapar tiene que fallar el primer control y, después, el segundo.</li>
+      <li><span class="rl">Paso 1 · Escapa del primero</span><p class="do"><b>Qué hago:</b> $1 - 0{,}70 = 0{,}30$.</p><p><b>Por qué:</b> Complemento.</p></li><li><span class="rl">Paso 2 · Escapa del segundo dado que llegó</span><p class="do"><b>Qué hago:</b> $1 - 0{,}40 = 0{,}60$.</p><p><b>Por qué:</b> El 40 % es condicional: se aplica solo a las que llegaron al segundo control.</p></li><li><span class="rl">Paso 3 · Camino completo</span><p class="do"><b>Qué hago:</b> $0{,}30 \times 0{,}60 = 0{,}18$.</p><p><b>Por qué:</b> Se multiplican las ramas del árbol.</p></li>
+      <li class="final">Respuesta: <b>a)</b> 0,18.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) multiplica 0,30 por 0,40: es la probabilidad de que la detecte el segundo control. c) multiplica 0,70 por 0,40, como si los dos controles revisaran todas las piezas y hubiera que pasar por ambos. d) es la probabilidad de que sí sea detectada.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u04-e2" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 2</span><span class="ptitle">Bayes con tres proveedores</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">Una empresa compra un repuesto a tres proveedores: A entrega el 50 %, B el 30 % y C el 20 %. Las tasas de defectuosos son 2 % en A, 3 % en B y 5 % en C. Se elige un repuesto al azar y resulta defectuoso. ¿Cuál es el valor más cercano a la probabilidad de que venga de C?</p>
+    <ol class="alts"><li><b>a)</b> 0,345</li><li><b>b)</b> 0,050</li><li><b>c)</b> 0,200</li><li><b>d)</b> 0,029</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> C es el que más falla, así que su probabilidad debería subir sobre su 20 % original.</div>
+    <ol class="reveal">
+      <li class="hint">Calcula primero la probabilidad total de defectuoso y después divide la rama de C.</li>
+      <li><span class="rl">Paso 1 · Probabilidad total</span><p class="do"><b>Qué hago:</b> $P(D) = 0{,}5(0{,}02) + 0{,}3(0{,}03) + 0{,}2(0{,}05) = 0{,}010 + 0{,}009 + 0{,}010 = 0{,}029$.</p><p><b>Por qué:</b> Los tres proveedores forman una partición.</p></li><li><span class="rl">Paso 2 · Bayes</span><p class="do"><b>Qué hago:</b> $P(C \mid D) = 0{,}010/0{,}029 = 0{,}345$.</p><p><b>Por qué:</b> Rama de C sobre el total.</p></li>
+      <li class="final">Respuesta: <b>a)</b> Aproximadamente 0,345.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) es $P(D\mid C)$, la condicional al revés. c) es la probabilidad sin la información del defecto. d) es $P(D)$, la probabilidad total.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u04-e3" data-kind="ejemplo" data-diff="1">
+    <div class="prob-head"><span class="tag">Pregunta 3</span><span class="ptitle">Cola de una normal</span><span class="diff">dificultad 1/3</span></div>
+    <p class="stmt">El peso neto de un paquete de café es una variable normal con media 500 g y desviación estándar 20 g. ¿Cuál es el valor más cercano a la probabilidad de que un paquete pese menos de 470 g?</p>
+    <ol class="alts"><li><b>a)</b> 0,067</li><li><b>b)</b> 0,433</li><li><b>c)</b> 0,933</li><li><b>d)</b> 0,159</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> 470 g está por debajo de la media, así que la probabilidad es menor que 0,5.</div>
+    <ol class="reveal">
+      <li class="hint">Estandariza y busca la cola izquierda.</li>
+      <li><span class="rl">Paso 1 · Estandarizar</span><p class="do"><b>Qué hago:</b> $z = (470 - 500)/20 = -1{,}5$.</p></li><li><span class="rl">Paso 2 · Tabla</span><p class="do"><b>Qué hago:</b> $P(Z &lt; -1{,}5) = P(Z &gt; 1{,}5) = R(1{,}5) = 0{,}0668$.</p><p><b>Por qué:</b> Por simetría, la cola izquierda de −1,5 es igual a la cola derecha de 1,5.</p></li>
+      <li class="final">Respuesta: <b>a)</b> Aproximadamente 0,067.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) es el área entre la media y z = 1,5 (0,5 − 0,067). c) es $P(X &gt; 470)$. d) usa z = −1, como si la desviación fuera 30 g.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u04-e4" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 4</span><span class="ptitle">Tiempo de espera en un proceso de Poisson</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">A una estación de carga llegan autos eléctricos según un proceso de Poisson con tasa 6 por hora. Acaba de llegar un auto. ¿Cuál es el valor más cercano a la probabilidad de que el próximo llegue dentro de los siguientes 15 minutos?</p>
+    <ol class="alts"><li><b>a)</b> 0,777</li><li><b>b)</b> 0,223</li><li><b>c)</b> 0,250</li><li><b>d)</b> 0,950</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> En promedio llega uno cada 10 minutos, así que en 15 minutos lo más probable es que sí llegue: más de 0,5.</div>
+    <ol class="reveal">
+      <li class="hint">El tiempo hasta la próxima llegada es exponencial. Pasa todo a la misma unidad de tiempo.</li>
+      <li><span class="rl">Paso 1 · Unidades</span><p class="do"><b>Qué hago:</b> 15 min = 0,25 h, así que $\lambda t = 6 \times 0{,}25 = 1{,}5$.</p></li><li><span class="rl">Paso 2 · Exponencial</span><p class="do"><b>Qué hago:</b> $P(T \le 0{,}25) = 1 - e^{-1{,}5} = 1 - 0{,}223 = 0{,}777$.</p><p><b>Por qué:</b> Que acabe de llegar uno no cambia nada: la exponencial no tiene memoria.</p></li>
+      <li class="final">Respuesta: <b>a)</b> Aproximadamente 0,777.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) es $e^{-1{,}5}$, la probabilidad de que no llegue nadie. c) trata 15 min como un cuarto de probabilidad. d) usa 30 minutos ($1 - e^{-3}$).</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u04-e5" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 5</span><span class="ptitle">Marginal desde una conjunta</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">Las variables X e Y tienen densidad conjunta $f(x,y) = x + y$ para $0 &lt; x &lt; 1$ y $0 &lt; y &lt; 1$. ¿Cuál es la densidad marginal de X?</p>
+    <ol class="alts"><li><b>a)</b> $f_X(x) = x + \tfrac12$, $0 &lt; x &lt; 1$</li><li><b>b)</b> $f_X(x) = x + y$, $0 &lt; x &lt; 1$</li><li><b>c)</b> $f_X(x) = x$, $0 &lt; x &lt; 1$</li><li><b>d)</b> $f_X(x) = 2x + \tfrac12$, $0 &lt; x &lt; 1$</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> La marginal de X no puede depender de y. Eso descarta una alternativa sin calcular.</div>
+    <ol class="reveal">
+      <li class="hint">Integra la conjunta en y entre 0 y 1.</li>
+      <li><span class="rl">Paso 1 · Integrar en y</span><p class="do"><b>Qué hago:</b> $\int_0^1 (x + y)\,dy = x + \tfrac12$.</p><p><b>Por qué:</b> La variable que sobra es la que se integra.</p></li><li><span class="rl">Paso 2 · Control</span><p class="do"><b>Qué hago:</b> $\int_0^1 (x + \tfrac12)\,dx = \tfrac12 + \tfrac12 = 1$.</p><p><b>Por qué:</b> Una densidad integra 1.</p></li>
+      <li class="final">Respuesta: <b>a)</b> $f_X(x) = x + 1/2$.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) no integró nada. c) olvida el aporte de y. d) integra 2 y no 1: no es densidad.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u04-e6" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 6</span><span class="ptitle">Intervalo para una proporción</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">En una muestra de 400 hogares, 140 tienen paneles solares. ¿Cuál es el intervalo más cercano al de 95 % de confianza para la proporción poblacional de hogares con paneles?</p>
+    <ol class="alts"><li><b>a)</b> [0,311 ; 0,389]</li><li><b>b)</b> [0,303 ; 0,397]</li><li><b>c)</b> [0,289 ; 0,411]</li><li><b>d)</b> [0,326 ; 0,374]</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Todos los intervalos están centrados en 0,35. Lo que cambia es la semiamplitud.</div>
+    <ol class="reveal">
+      <li class="hint">Semiamplitud = 1,96 por el error estándar de la proporción.</li>
+      <li><span class="rl">Paso 1 · Estimador</span><p class="do"><b>Qué hago:</b> $\hat p = 140/400 = 0{,}35$.</p></li><li><span class="rl">Paso 2 · Error estándar</span><p class="do"><b>Qué hago:</b> $\sqrt{0{,}35 \times 0{,}65/400} = 0{,}0238$.</p></li><li><span class="rl">Paso 3 · Semiamplitud</span><p class="do"><b>Qué hago:</b> $1{,}96 \times 0{,}0238 = 0{,}047$, intervalo $[0{,}303 ; 0{,}397]$.</p><p><b>Por qué:</b> 95 % usa $z = 1{,}96$.</p></li>
+      <li class="final">Respuesta: <b>b)</b> [0,303 ; 0,397].</li>
+      <li class="check"><b>Las otras alternativas:</b> a) usa z = 1,645 (90 %). c) usa z = 2,576 (99 %). d) usa z = 1.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u04-e7" data-kind="ejemplo" data-diff="3">
+    <div class="prob-head"><span class="tag">Pregunta 7</span><span class="ptitle">Chi cuadrado con tres categorías</span><span class="diff">dificultad 3/3</span></div>
+    <p class="stmt">Se pregunta a 90 personas cuál de tres sabores prefieren, y responden 40, 28 y 22. Se quiere testear la hipótesis nula de que los tres sabores son igual de preferidos. Con $\chi^2_{0{,}10;2} = 4{,}61$, $\chi^2_{0{,}05;2} = 5{,}99$ y $\chi^2_{0{,}01;2} = 9{,}21$, ¿qué se concluye?</p>
+    <ol class="alts"><li><b>a)</b> No se rechaza con 10 % de significancia.</li><li><b>b)</b> Se rechaza con 10 % pero no con 5 %.</li><li><b>c)</b> Se rechaza con 5 % pero no con 1 %.</li><li><b>d)</b> Se rechaza con 1 %.</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Las diferencias con 30 no son enormes: el estadístico debería quedar cerca de los valores críticos chicos.</div>
+    <ol class="reveal">
+      <li class="hint">Esperado 30 en cada categoría. Calcula el estadístico y compáralo con los tres valores.</li>
+      <li><span class="rl">Paso 1 · Esperados</span><p class="do"><b>Qué hago:</b> $E_i = 90/3 = 30$.</p><p><b>Por qué:</b> Bajo $H_0$ las tres son igual de probables.</p></li><li><span class="rl">Paso 2 · Estadístico</span><p class="do"><b>Qué hago:</b> $\chi^2 = (100 + 4 + 64)/30 = 5{,}6$.</p><p><b>Por qué:</b> $(40-30)^2 = 100$, $(28-30)^2 = 4$, $(22-30)^2 = 64$.</p></li><li><span class="rl">Paso 3 · Comparar</span><p class="do"><b>Qué hago:</b> $4{,}61 &lt; 5{,}6 &lt; 5{,}99$.</p><p><b>Por qué:</b> Grados de libertad: 3 categorías − 1 = 2.</p></li>
+      <li class="final">Respuesta: <b>b)</b> Se rechaza con 10 % pero no con 5 %.</li>
+      <li class="check"><b>Las otras alternativas:</b> a) el estadístico sí supera 4,61. c) y d) exigirían superar 5,99 o 9,21.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u04-e8" data-kind="ejemplo" data-diff="3">
+    <div class="prob-head"><span class="tag">Pregunta 8</span><span class="ptitle">Recta de regresión desde las sumas</span><span class="diff">dificultad 3/3</span></div>
+    <p class="stmt">Para 10 locales se registró la inversión en publicidad $x$ (millones) y las ventas $y$ (millones): $\sum x = 50$, $\sum y = 120$, $\sum x^2 = 290$, $\sum xy = 660$. ¿Cuál es la recta de regresión estimada?</p>
+    <ol class="alts"><li><b>a)</b> $\hat y = 4{,}5 + 1{,}5x$</li><li><b>b)</b> $\hat y = 1{,}5 + 4{,}5x$</li><li><b>c)</b> $\hat y = 12 + 1{,}5x$</li><li><b>d)</b> $\hat y = 0{,}62 + 2{,}28x$</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> La recta pasa por $(\bar x, \bar y) = (5, 12)$: puedes probar cada alternativa.</div>
+    <ol class="reveal">
+      <li class="hint">Calcula $S_{xx}$ y $S_{xy}$, luego la pendiente y al final el intercepto.</li>
+      <li><span class="rl">Paso 1 · Sumas corregidas</span><p class="do"><b>Qué hago:</b> $S_{xx} = 290 - 50^2/10 = 40$, $S_{xy} = 660 - 50 \cdot 120/10 = 60$.</p></li><li><span class="rl">Paso 2 · Pendiente</span><p class="do"><b>Qué hago:</b> $\hat b = 60/40 = 1{,}5$.</p></li><li><span class="rl">Paso 3 · Intercepto</span><p class="do"><b>Qué hago:</b> $\hat a = 12 - 1{,}5 \times 5 = 4{,}5$.</p><p><b>Por qué:</b> $\hat a = \bar y - \hat b\bar x$.</p></li>
+      <li class="final">Respuesta: <b>a)</b> $\hat y = 4{,}5 + 1{,}5x$.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) intercambia intercepto y pendiente. c) usa $\bar y$ como intercepto sin restar $\hat b\bar x$. d) usa $\sum xy/\sum x^2$ como pendiente, sin corregir por las medias.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+</section>
+
+<section class="sec" id="u04-errores" data-block="errores" data-title="Trampas típicas">
+  <div class="sec-head"><h2>Trampas típicas</h2><button type="button" class="master" data-sec="u04-errores" data-unit="u04" aria-pressed="false">Marcar como dominado</button></div>
+  <div class="trap"><b>Confundir P(A|B) con P(B|A).</b> Si te dan la tasa de defectos de cada proveedor y preguntan de qué proveedor viene un defectuoso, eso es Bayes. La alternativa trampa es la tasa de defectos de ese proveedor.</div><div class="trap"><b>Olvidar la raíz de n.</b> El error estándar de una media es $\sigma/\sqrt n$. Un intervalo que usa $\sigma$ sola sale varias veces más ancho y casi siempre está entre las alternativas.</div><div class="trap"><b>Usar el z equivocado.</b> 90 % es 1,645, 95 % es 1,96 y 99 % es 2,576. Las alternativas suelen ser la misma cuenta con los tres valores, así que un z mal recordado te lleva directo a una incorrecta.</div><div class="trap"><b>Mezclar unidades de tiempo en Poisson.</b> La tasa y el tiempo tienen que estar en la misma unidad. 8,2 por día durante 30 minutos es $\lambda t = 8{,}2/48$, no $8{,}2 \times 30$.</div><div class="trap"><b>Integrar en la variable equivocada.</b> La marginal de X se obtiene integrando en y. Si tu respuesta todavía tiene y, o no integra 1 en su soporte, está mal.</div><div class="trap"><b>Grados de libertad del chi cuadrado.</b> Son categorías menos 1 (menos los parámetros estimados). Con 4 categorías y distribución uniforme dada, son 3, no 4.</div><div class="trap"><b>Intercepto antes que pendiente.</b> En regresión, $\hat a$ depende de $\hat b$. Usar $\bar y$ como intercepto es la trampa más común.</div>
+</section>
+
+<section class="sec" id="u04-practica" data-block="practica" data-title="Práctica cronometrada">
+  <div class="sec-head"><h2>Práctica cronometrada</h2><button type="button" class="master" data-sec="u04-practica" data-unit="u04" aria-pressed="false">Marcar como dominado</button></div>
+  <p>10 preguntas en 50 minutos, el ritmo del módulo 1 (5 minutos por pregunta). Usa solo la Casio fx-82MS y el FE Handbook. Inicia el reloj, responde todo y recién después mira la corrección de cada una.</p>
+  <div class="simulacro" id="u04-crono" data-minutes="50" data-total="10">
+    <div class="sim-bar"><div><span class="eb-lbl">Tiempo</span> <span class="sim-time"></span></div>
+      <div class="eb-btns"><button type="button" class="sim-start primary">Iniciar</button><button type="button" class="sim-reset">Reiniciar</button></div></div>
+  </div>
+  <div class="quiz" id="u04-quiz-1">
+    <div class="q" data-correct="a">
+      <p class="qt">1. Una variable continua W tiene densidad $f(w) = 3w^2$ para $0 &lt; w &lt; 1$. ¿Cuál es $E[W]$?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 0,75</button><button type="button" data-o="b"><b>b)</b> 0,50</button><button type="button" data-o="c"><b>c)</b> 1,00</button><button type="button" data-o="d"><b>d)</b> 0,33</button></div>
+      <p class="fb" data-o="a">Correcta: $\int_0^1 3w^3\,dw = 3/4$.</p><p class="fb" data-o="b">Es el punto medio del soporte, que sería la esperanza de una uniforme.</p><p class="fb" data-o="c">Es la integral de la densidad, no de $w f(w)$.</p><p class="fb" data-o="d">Es $\int_0^1 w^2\,dw$, sin el 3.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">2. Una variable discreta toma los valores 0, 1 y 2 con probabilidades 0,2, 0,5 y 0,3. ¿Cuál es su varianza?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 0,49</button><button type="button" data-o="b"><b>b)</b> 1,70</button><button type="button" data-o="c"><b>c)</b> 0,70</button><button type="button" data-o="d"><b>d)</b> 1,10</button></div>
+      <p class="fb" data-o="a">Correcta: $E = 1{,}1$, $E[X^2] = 1{,}7$, $V = 1{,}7 - 1{,}21 = 0{,}49$.</p><p class="fb" data-o="b">Es $E[X^2]$, falta restar $E[X]^2$.</p><p class="fb" data-o="c">Es la desviación estándar.</p><p class="fb" data-o="d">Es la esperanza.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">3. El 20 % de los clientes de una tienda paga con efectivo. Si llegan 5 clientes independientes, ¿cuál es la probabilidad de que exactamente uno pague con efectivo?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 0,410</button><button type="button" data-o="b"><b>b)</b> 0,200</button><button type="button" data-o="c"><b>c)</b> 0,328</button><button type="button" data-o="d"><b>d)</b> 0,737</button></div>
+      <p class="fb" data-o="a">Correcta: $5 \times 0{,}2 \times 0{,}8^4 = 0{,}4096$.</p><p class="fb" data-o="b">Es p, sin el modelo binomial.</p><p class="fb" data-o="c">Es la probabilidad de que ninguno pague con efectivo.</p><p class="fb" data-o="d">Es la probabilidad de que a lo más uno pague con efectivo.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">4. El tiempo de un trámite es normal con media 70 min y desviación estándar 8 min. ¿Qué tiempo es superado solo por el 5 % de los trámites?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 83,2 min</button><button type="button" data-o="b"><b>b)</b> 85,7 min</button><button type="button" data-o="c"><b>c)</b> 78,0 min</button><button type="button" data-o="d"><b>d)</b> 56,8 min</button></div>
+      <p class="fb" data-o="a">Correcta: $70 + 1{,}645 \times 8 = 83{,}2$.</p><p class="fb" data-o="b">Usa 1,96, que deja 2,5 % en cada cola.</p><p class="fb" data-o="c">Usa z = 1.</p><p class="fb" data-o="d">Es el percentil 5, en la cola izquierda.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">5. Con $n = 25$ datos de una normal con $\sigma = 10$ conocida, la media muestral es 40. ¿Cuál es el intervalo de 95 % de confianza para $\mu$?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> [36,1 ; 43,9]</button><button type="button" data-o="b"><b>b)</b> [20,4 ; 59,6]</button><button type="button" data-o="c"><b>c)</b> [36,7 ; 43,3]</button><button type="button" data-o="d"><b>d)</b> [35,9 ; 44,1]</button></div>
+      <p class="fb" data-o="a">Correcta: $40 \pm 1{,}96 \times 10/5$.</p><p class="fb" data-o="b">Olvida dividir por $\sqrt{25}$.</p><p class="fb" data-o="c">Usa 1,645, que es 90 %.</p><p class="fb" data-o="d">Usa t con 24 grados de libertad, pero σ es conocida.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">6. Una muestra de 16 datos de una normal da $\bar x = 12$ y $s = 4$. ¿Cuál es el intervalo de 95 % de confianza para la media, con $t_{0{,}025;15} = 2{,}131$?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> [9,87 ; 14,13]</button><button type="button" data-o="b"><b>b)</b> [10,04 ; 13,96]</button><button type="button" data-o="c"><b>c)</b> [11,47 ; 12,53]</button><button type="button" data-o="d"><b>d)</b> [3,47 ; 20,53]</button></div>
+      <p class="fb" data-o="a">Correcta: $12 \pm 2{,}131 \times 4/4$.</p><p class="fb" data-o="b">Usa z = 1,96 aunque σ es desconocida.</p><p class="fb" data-o="c">Divide s por n en vez de $\sqrt n$.</p><p class="fb" data-o="d">Olvida dividir por $\sqrt n$.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">7. La densidad conjunta de X e Y es $f(x,y) = 4xy$ en $0 &lt; x &lt; 1$, $0 &lt; y &lt; 1$. ¿Son independientes?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> Sí, porque $f$ es $2x$ por $2y$ y el soporte es un cuadrado.</button><button type="button" data-o="b"><b>b)</b> No, porque $f$ depende de x y de y.</button><button type="button" data-o="c"><b>c)</b> No, porque la covarianza es $E[XY]$.</button><button type="button" data-o="d"><b>d)</b> No se puede saber sin calcular $P(X &lt; Y)$.</button></div>
+      <p class="fb" data-o="a">Correcta: las marginales son $2x$ y $2y$ y su producto es la conjunta.</p><p class="fb" data-o="b">Toda conjunta depende de las dos; lo que importa es si se separa en un producto.</p><p class="fb" data-o="c">La covarianza es $E[XY] - E[X]E[Y]$, y aquí vale 0.</p><p class="fb" data-o="d">La independencia se ve en la forma de la densidad.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">8. Con la densidad $f(x,y) = x + y$ en $(0,1)^2$, ¿cuál es la densidad condicional de Y dado $X = 0{,}5$?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> $0{,}5 + y$, $0 &lt; y &lt; 1$</button><button type="button" data-o="b"><b>b)</b> $(0{,}5 + y)/2$, $0 &lt; y &lt; 1$</button><button type="button" data-o="c"><b>c)</b> $y + \tfrac12 x$, $0 &lt; y &lt; 1$</button><button type="button" data-o="d"><b>d)</b> $2(0{,}5 + y)$, $0 &lt; y &lt; 1$</button></div>
+      <p class="fb" data-o="a">Correcta: $f_X(0{,}5) = 0{,}5 + 0{,}5 = 1$, así que la condicional es la conjunta con x = 0,5.</p><p class="fb" data-o="b">Divide por 2 sin calcular la marginal; no integra 1.</p><p class="fb" data-o="c">Mezcla x e y y no fija x.</p><p class="fb" data-o="d">Multiplica en vez de dividir; integra 2.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">9. Entre la temperatura máxima diaria y el consumo de calefacción de una ciudad se obtiene $r = -0{,}95$. ¿Qué se puede afirmar?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> Hay una relación lineal fuerte: a más temperatura, menos consumo.</button><button type="button" data-o="b"><b>b)</b> La relación es débil porque r es negativo.</button><button type="button" data-o="c"><b>c)</b> La recta explica el 95 % de la variabilidad del consumo.</button><button type="button" data-o="d"><b>d)</b> La temperatura causa la baja del consumo.</button></div>
+      <p class="fb" data-o="a">Correcta: |r| cerca de 1 es relación lineal fuerte y el signo da la dirección.</p><p class="fb" data-o="b">El signo indica dirección, no fuerza.</p><p class="fb" data-o="c">Eso lo dice $R^2 = 0{,}9025$, no r.</p><p class="fb" data-o="d">La correlación no prueba causalidad.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">10. Las fallas de un servidor siguen un proceso de Poisson con tasa 3 por día. ¿Cuál es el valor más cercano a la probabilidad de que en un día haya exactamente 2 fallas?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 0,224</button><button type="button" data-o="b"><b>b)</b> 0,050</button><button type="button" data-o="c"><b>c)</b> 0,423</button><button type="button" data-o="d"><b>d)</b> 0,149</button></div>
+      <p class="fb" data-o="a">Correcta: $e^{-3}\,3^2/2! = 0{,}224$.</p><p class="fb" data-o="b">Es la probabilidad de 0 fallas.</p><p class="fb" data-o="c">Es la probabilidad de a lo más 2 fallas.</p><p class="fb" data-o="d">Es la probabilidad de exactamente 1 falla.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="u04-registro" data-block="registro" data-title="Registro de errores">
+  <div class="sec-head"><h2>Registro de errores</h2><button type="button" class="master" data-sec="u04-registro" data-unit="u04" aria-pressed="false">Marcar como dominado</button></div>
+  <p>Cada pregunta que falles (aquí, en la guía oficial o en un simulacro) va a una tabla en tu cuaderno con estas columnas. Repásala el día antes del módulo 1.</p>
+  <div class="formulas"><div class="tbl-scroll"><table><thead><tr><th>Columna</th><th>Qué anotar</th><th>Ejemplo</th></tr></thead>
+  <tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Tabla de errores</th></tr>
+   <tr><td>Fuente</td><td>Dónde estaba la pregunta</td><td>Guía 2'2026 P14</td></tr>
+   <tr><td>Tema</td><td>Sección de esta unidad</td><td>Intervalos de confianza</td></tr>
+   <tr><td>Causa</td><td>Concepto, cálculo, lectura del enunciado o tiempo</td><td>Cálculo: usé z = 1,96 en un intervalo de 90 %</td></tr>
+   <tr><td>Regla</td><td>La frase que te evita repetirlo</td><td>90 % usa 1,645; 95 % usa 1,96; 99 % usa 2,576</td></tr></tbody></table></div></div>
+</section>
+
+<section class="sec" id="u04-formulas" data-block="formulas" data-title="Tarjeta de fórmulas">
+  <div class="sec-head"><h2>Tarjeta de fórmulas</h2><button type="button" class="master" data-sec="u04-formulas" data-unit="u04" aria-pressed="false">Marcar como dominado</button></div>
+  <div class="formulas"><div class="tbl-scroll"><table><thead><tr><th>Fórmula</th><th>Significado</th><th>Válida si</th></tr></thead>
+  <tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Probabilidad</th></tr><tr><td>$P(A^c) = 1 - P(A)$</td><td>complemento</td><td>siempre</td></tr><tr><td>$P(A\mid B) = P(A\cap B)/P(B)$</td><td>condicional</td><td>$P(B) &gt; 0$</td></tr><tr><td>$P(A) = \sum P(A\mid B_i)P(B_i)$</td><td>probabilidad total</td><td>los $B_i$ son una partición</td></tr><tr><td>$P(B_j\mid A) = P(A\mid B_j)P(B_j)/P(A)$</td><td>Bayes</td><td>los $B_i$ son una partición</td></tr></tbody><tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Variables aleatorias</th></tr><tr><td>$E[X] = \int x f(x)\,dx$</td><td>esperanza</td><td>variable continua</td></tr><tr><td>$V(X) = E[X^2] - E[X]^2$</td><td>varianza</td><td>siempre</td></tr><tr><td>$\binom{n}{k}p^k(1-p)^{n-k}$</td><td>binomial; media $np$, varianza $np(1-p)$</td><td>ensayos independientes</td></tr><tr><td>$Z = (X - \mu)/\sigma$</td><td>estandarizar una normal</td><td>X normal</td></tr><tr><td>$e^{-\lambda t}(\lambda t)^k/k!$</td><td>Poisson: k eventos en un tiempo t</td><td>proceso de Poisson</td></tr><tr><td>$1 - e^{-\lambda t}$</td><td>exponencial: próximo evento antes de t</td><td>proceso de Poisson</td></tr></tbody><tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Conjuntas</th></tr><tr><td>$f_X(x) = \int f(x,y)\,dy$</td><td>marginal</td><td>se integra la otra variable</td></tr><tr><td>$f(y\mid x) = f(x,y)/f_X(x)$</td><td>condicional</td><td>$f_X(x) &gt; 0$</td></tr><tr><td>$\text{Cov} = E[XY] - E[X]E[Y]$</td><td>covarianza</td><td>siempre; 0 si son independientes</td></tr></tbody><tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Inferencia</th></tr><tr><td>$\bar x \pm z\,\sigma/\sqrt n$</td><td>IC media</td><td>σ conocida</td></tr><tr><td>$\bar x \pm t_{n-1}\,s/\sqrt n$</td><td>IC media</td><td>σ desconocida, datos normales</td></tr><tr><td>$\hat p \pm z\sqrt{\hat p(1-\hat p)/n}$</td><td>IC proporción</td><td>n grande</td></tr><tr><td>$\chi^2 = \sum (O - E)^2/E$</td><td>bondad de ajuste, $k - 1 - m$ g.l.</td><td>esperados de 5 o más</td></tr></tbody><tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Regresión</th></tr><tr><td>$\hat b = S_{xy}/S_{xx}$</td><td>pendiente</td><td>mínimos cuadrados</td></tr><tr><td>$\hat a = \bar y - \hat b\bar x$</td><td>intercepto</td><td>después de la pendiente</td></tr><tr><td>$r = S_{xy}/\sqrt{S_{xx}S_{yy}}$</td><td>correlación, entre −1 y 1</td><td>relación lineal</td></tr></tbody></table></div></div>
+</section>
+</section>
+
+</template>
 <template id="tpl-u05" data-unit="u05">
 <!-- Generado por scripts/gen_unit.py desde unidades/src/u05.py. Editar el .py, no este archivo. -->
 <section class="unit" id="u05" data-num="QUI" data-title="Química">
@@ -1160,7 +1435,7 @@ window.MathJax = {
 </section>
 
 </template>
-<script type="application/json" id="guide-data">{"units":[{"id":"u05","num":"QUI","title":"Química","sections":["u05-mapa","u05-t1","u05-t2","u05-t3","u05-t4","u05-t5","u05-ejemplos","u05-errores","u05-practica","u05-registro","u05-formulas"],"study":["u05-t1","u05-t2","u05-t3","u05-t4","u05-t5","u05-ejemplos","u05-errores","u05-practica","u05-registro","u05-formulas"]},{"id":"u06","num":"DIN","title":"Dinámica","sections":["u06-mapa","u06-t1","u06-t2","u06-t3","u06-t4","u06-t5","u06-t6","u06-ejemplos","u06-errores","u06-practica","u06-registro","u06-formulas"],"study":["u06-t1","u06-t2","u06-t3","u06-t4","u06-t5","u06-t6","u06-ejemplos","u06-errores","u06-practica","u06-registro","u06-formulas"]},{"id":"u07","num":"TER","title":"Termodinámica","sections":["u07-mapa","u07-t1","u07-t2","u07-t3","u07-t4","u07-t5","u07-t6","u07-ejemplos","u07-errores","u07-practica","u07-registro","u07-formulas"],"study":["u07-t1","u07-t2","u07-t3","u07-t4","u07-t5","u07-t6","u07-ejemplos","u07-errores","u07-practica","u07-registro","u07-formulas"]},{"id":"u08","num":"EYM","title":"Electricidad y Magnetismo","sections":["u08-mapa","u08-t1","u08-t2","u08-t3","u08-t4","u08-t5","u08-t6","u08-ejemplos","u08-errores","u08-practica","u08-registro","u08-formulas"],"study":["u08-t1","u08-t2","u08-t3","u08-t4","u08-t5","u08-t6","u08-ejemplos","u08-errores","u08-practica","u08-registro","u08-formulas"]}],"ids":{"u05":"u05","u05-mapa":"u05","u05-t1":"u05","u05-t2":"u05","u05-t3":"u05","u05-t4":"u05","u05-t5":"u05","u05-ejemplos":"u05","u05-e1":"u05","u05-e2":"u05","u05-e3":"u05","u05-e4":"u05","u05-e5":"u05","u05-e6":"u05","u05-e7":"u05","u05-e8":"u05","u05-errores":"u05","u05-practica":"u05","u05-crono":"u05","u05-quiz-1":"u05","u05-registro":"u05","u05-formulas":"u05","u06":"u06","u06-mapa":"u06","u06-t1":"u06","u06-t2":"u06","u06-t3":"u06","u06-t4":"u06","u06-t5":"u06","u06-t6":"u06","u06-ejemplos":"u06","u06-e1":"u06","u06-e2":"u06","u06-e3":"u06","u06-e4":"u06","u06-e5":"u06","u06-e6":"u06","u06-e7":"u06","u06-e8":"u06","u06-errores":"u06","u06-practica":"u06","u06-crono":"u06","u06-quiz-1":"u06","u06-registro":"u06","u06-formulas":"u06","u07":"u07","u07-mapa":"u07","u07-t1":"u07","u07-t2":"u07","u07-t3":"u07","u07-t4":"u07","u07-t5":"u07","u07-t6":"u07","u07-ejemplos":"u07","u07-e1":"u07","u07-e2":"u07","u07-e3":"u07","u07-e4":"u07","u07-e5":"u07","u07-e6":"u07","u07-e7":"u07","u07-e8":"u07","u07-errores":"u07","u07-practica":"u07","u07-crono":"u07","u07-quiz-1":"u07","u07-registro":"u07","u07-formulas":"u07","u08":"u08","u08-mapa":"u08","u08-t1":"u08","u08-t2":"u08","u08-t3":"u08","u08-t4":"u08","u08-t5":"u08","u08-t6":"u08","u08-ejemplos":"u08","u08-e1":"u08","u08-e2":"u08","u08-e3":"u08","u08-e4":"u08","u08-e5":"u08","u08-e6":"u08","u08-e7":"u08","u08-e8":"u08","u08-errores":"u08","u08-practica":"u08","u08-crono":"u08","u08-quiz-1":"u08","u08-registro":"u08","u08-formulas":"u08"}}</script>
+<script type="application/json" id="guide-data">{"units":[{"id":"u04","num":"PE","title":"Probabilidades y Estadística","sections":["u04-mapa","u04-t1","u04-t2","u04-t3","u04-t4","u04-t5","u04-t6","u04-t7","u04-ejemplos","u04-errores","u04-practica","u04-registro","u04-formulas"],"study":["u04-t1","u04-t2","u04-t3","u04-t4","u04-t5","u04-t6","u04-t7","u04-ejemplos","u04-errores","u04-practica","u04-registro","u04-formulas"]},{"id":"u05","num":"QUI","title":"Química","sections":["u05-mapa","u05-t1","u05-t2","u05-t3","u05-t4","u05-t5","u05-ejemplos","u05-errores","u05-practica","u05-registro","u05-formulas"],"study":["u05-t1","u05-t2","u05-t3","u05-t4","u05-t5","u05-ejemplos","u05-errores","u05-practica","u05-registro","u05-formulas"]},{"id":"u06","num":"DIN","title":"Dinámica","sections":["u06-mapa","u06-t1","u06-t2","u06-t3","u06-t4","u06-t5","u06-t6","u06-ejemplos","u06-errores","u06-practica","u06-registro","u06-formulas"],"study":["u06-t1","u06-t2","u06-t3","u06-t4","u06-t5","u06-t6","u06-ejemplos","u06-errores","u06-practica","u06-registro","u06-formulas"]},{"id":"u07","num":"TER","title":"Termodinámica","sections":["u07-mapa","u07-t1","u07-t2","u07-t3","u07-t4","u07-t5","u07-t6","u07-ejemplos","u07-errores","u07-practica","u07-registro","u07-formulas"],"study":["u07-t1","u07-t2","u07-t3","u07-t4","u07-t5","u07-t6","u07-ejemplos","u07-errores","u07-practica","u07-registro","u07-formulas"]},{"id":"u08","num":"EYM","title":"Electricidad y Magnetismo","sections":["u08-mapa","u08-t1","u08-t2","u08-t3","u08-t4","u08-t5","u08-t6","u08-ejemplos","u08-errores","u08-practica","u08-registro","u08-formulas"],"study":["u08-t1","u08-t2","u08-t3","u08-t4","u08-t5","u08-t6","u08-ejemplos","u08-errores","u08-practica","u08-registro","u08-formulas"]}],"ids":{"u04":"u04","u04-mapa":"u04","u04-t1":"u04","u04-t2":"u04","u04-t3":"u04","u04-t4":"u04","u04-t5":"u04","u04-t6":"u04","u04-t7":"u04","u04-ejemplos":"u04","u04-e1":"u04","u04-e2":"u04","u04-e3":"u04","u04-e4":"u04","u04-e5":"u04","u04-e6":"u04","u04-e7":"u04","u04-e8":"u04","u04-errores":"u04","u04-practica":"u04","u04-crono":"u04","u04-quiz-1":"u04","u04-registro":"u04","u04-formulas":"u04","u05":"u05","u05-mapa":"u05","u05-t1":"u05","u05-t2":"u05","u05-t3":"u05","u05-t4":"u05","u05-t5":"u05","u05-ejemplos":"u05","u05-e1":"u05","u05-e2":"u05","u05-e3":"u05","u05-e4":"u05","u05-e5":"u05","u05-e6":"u05","u05-e7":"u05","u05-e8":"u05","u05-errores":"u05","u05-practica":"u05","u05-crono":"u05","u05-quiz-1":"u05","u05-registro":"u05","u05-formulas":"u05","u06":"u06","u06-mapa":"u06","u06-t1":"u06","u06-t2":"u06","u06-t3":"u06","u06-t4":"u06","u06-t5":"u06","u06-t6":"u06","u06-ejemplos":"u06","u06-e1":"u06","u06-e2":"u06","u06-e3":"u06","u06-e4":"u06","u06-e5":"u06","u06-e6":"u06","u06-e7":"u06","u06-e8":"u06","u06-errores":"u06","u06-practica":"u06","u06-crono":"u06","u06-quiz-1":"u06","u06-registro":"u06","u06-formulas":"u06","u07":"u07","u07-mapa":"u07","u07-t1":"u07","u07-t2":"u07","u07-t3":"u07","u07-t4":"u07","u07-t5":"u07","u07-t6":"u07","u07-ejemplos":"u07","u07-e1":"u07","u07-e2":"u07","u07-e3":"u07","u07-e4":"u07","u07-e5":"u07","u07-e6":"u07","u07-e7":"u07","u07-e8":"u07","u07-errores":"u07","u07-practica":"u07","u07-crono":"u07","u07-quiz-1":"u07","u07-registro":"u07","u07-formulas":"u07","u08":"u08","u08-mapa":"u08","u08-t1":"u08","u08-t2":"u08","u08-t3":"u08","u08-t4":"u08","u08-t5":"u08","u08-t6":"u08","u08-ejemplos":"u08","u08-e1":"u08","u08-e2":"u08","u08-e3":"u08","u08-e4":"u08","u08-e5":"u08","u08-e6":"u08","u08-e7":"u08","u08-e8":"u08","u08-errores":"u08","u08-practica":"u08","u08-crono":"u08","u08-quiz-1":"u08","u08-registro":"u08","u08-formulas":"u08"}}</script>
 </main>
 </div>
 <script src="js/00-guide.js"></script>
