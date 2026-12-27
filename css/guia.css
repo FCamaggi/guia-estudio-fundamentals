@@ -299,3 +299,39 @@ code.cb { display: block; white-space: pre; overflow-x: auto; margin: 8px 0; pad
 .pr-acts button { min-height: 44px; padding: 8px 16px; font: 600 0.9375rem var(--font-body); color: var(--surface); background: var(--ink); border: 1px solid var(--ink); border-radius: 0; cursor: pointer; }
 .pr-acts button:focus-visible, .pr-pick select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .pr-acts span { color: var(--ok); font-weight: 600; font-size: 0.875rem; }
+
+/* ---------- Plan, error log and Saturday review (js/13 to js/15) ---------- */
+.hoy-main { padding: 14px 16px; background: var(--accent-soft); }
+.hoy-day { font: 600 0.8125rem var(--font-mono); color: var(--muted); }
+.hoy-what { margin: 4px 0 8px; font: 700 1.25rem/1.3 var(--font-display); }
+.hoy-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 4px 0; }
+.hoy-links:empty { display: none; }
+.hoy-check { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; cursor: pointer; }
+.hoy-check input { width: 20px; height: 20px; }
+.hoy-list { margin-top: 12px; }
+.hoy-list summary { padding: 10px 0; cursor: pointer; font-weight: 600; }
+.err summary { min-height: 44px; display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600; }
+.err summary::before { content: "\25B8"; color: var(--muted); }
+.err[open] > summary::before { content: "\25BE"; }
+.hoy-row { display: grid; grid-template-columns: 11rem 1fr auto; gap: 4px 16px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); }
+.hoy-date { color: var(--muted); font-size: 0.875rem; }
+.err { border-top: 1px solid var(--line); }
+.err-state { margin-left: auto; color: var(--copper); font-size: 0.875rem; }
+.err-ok .err-state { color: var(--ok); }
+.err-body { padding: 0 0 16px; }
+.err-form { display: grid; gap: 10px; margin: 12px 0; }
+.err-form label { display: grid; gap: 4px; font-weight: 600; font-size: 0.875rem; }
+.err-form select, .err-form input { min-height: 44px; padding: 6px 8px; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--ink); border-radius: 0; }
+.err-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.err-acts button, .ens-new { min-height: 44px; padding: 8px 16px; font: 600 0.9375rem var(--font-body); color: var(--ink); background: var(--surface); border: 1px solid var(--ink); border-radius: 0; cursor: pointer; }
+@media (max-width: 640px) { .hoy-row { grid-template-columns: 1fr auto; } .hoy-date { grid-column: 1 / -1; } }
+.exq { overflow-x: clip; } /* the hidden MathML copy of a formula would widen the page */
+.exq mjx-container > svg { max-width: 100%; height: auto; } /* long inline formulas shrink to fit on phones */
+
+/* ---------- Sync account (js/16-sync.js) ---------- */
+.sync { margin-top: 16px; }
+.sync form { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-top: 8px; }
+.sync label { display: grid; gap: 4px; font-weight: 600; font-size: 0.875rem; }
+.sync input { min-height: 44px; padding: 6px 8px; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--ink); border-radius: 0; }
+.sync button { min-height: 44px; padding: 8px 16px; font: 600 0.9375rem var(--font-body); color: var(--ink); background: var(--surface); border: 1px solid var(--ink); border-radius: 0; cursor: pointer; }
+.sync summary { padding: 10px 0; cursor: pointer; font-weight: 600; }

@@ -17,6 +17,7 @@
      Answers persist per quiz (state.quizAns[quizId][questionIndex] = option) and are restored
      on mount. Each answered question offers its own retry; the bar on top resets the quiz. */
   state.quizAns = state.quizAns || {};
+  window.Guide.live(KEY, state);
 
   function tag(fb, text) {
     var t = fb.querySelector(".fb-tag");
@@ -32,7 +33,7 @@
     var qid = quiz.id;
     var qs = Array.prototype.slice.call(quiz.querySelectorAll(".q"));
     if (!qs.length) return;
-    var saved = (qid && state.quizAns[qid]) || {};
+    var saved = qid ? (state.quizAns[qid] = state.quizAns[qid] || {}) : {};
     var score = document.createElement("div");
     score.className = "quiz-score";
     score.setAttribute("aria-live", "polite");
@@ -104,6 +105,7 @@
           if (q.classList.contains("answered")) return;
           var pick = btn.getAttribute("data-o");
           answer(q, i, pick);
+          if (q.id) window.Errores.record(q.id, pick, pick === q.getAttribute("data-correct"));
           saved[i] = pick;
           persist();
           paint();

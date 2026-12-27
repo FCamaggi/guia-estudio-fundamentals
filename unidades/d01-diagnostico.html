@@ -1,0 +1,352 @@
+<!-- Generado por scripts/gen_diag.py desde unidades/src/d01.py. Editar el .py, no este archivo. -->
+<section class="unit" id="d01" data-num="D" data-title="Diagnóstico inicial">
+  <header class="unit-head"><span class="unit-num">D</span><h1>Diagnóstico inicial</h1><span class="unit-weight">55 preguntas · 5 por ramo · 3 partes</span></header>
+
+<section class="sec" id="d01-instr" data-title="Cómo rendirlo">
+  <h2>Cómo rendirlo</h2>
+  <div class="key"><b>Para qué sirve.</b> Mide con qué llegas a cada ramo antes de estudiar, para decidir dónde poner más tiempo en las semanas 2 a 6. No es una nota: equivocarse aquí es información.</div>
+  <ul>
+    <li>Son tres partes independientes. Rinde una por bloque, sin repasar antes, solo con la Casio y el FE Handbook.</li>
+    <li>Si no sabes una, déjala en blanco. En el examen real conviene marcar algo siempre; aquí acertar por azar esconde lo que falta.</li>
+    <li>Pulsa <b>Corregir</b> al final de cada parte. Lo que falles queda anotado en tu <a href="#e01">registro de errores</a>.</li>
+  </ul>
+</section>
+
+<section class="sec" id="d01m1" data-title="Parte M1 Matemáticas">
+  <h2>Parte M1 Matemáticas</h2>
+  <p>20 preguntas en 1 h 40 min.</p>
+  <div class="simulacro" id="d01m1-crono" data-minutes="100" data-total="20">
+    <div class="sim-bar"><div><span class="eb-lbl">Tiempo</span> <span class="sim-time"></span></div><div class="eb-btns"><button type="button" class="sim-start primary">Iniciar</button><button type="button" class="sim-reset">Reiniciar</button></div><div class="eb-score"><span class="ex-count"></span></div></div>
+  <div class="examen" id="d01m1-ex" data-kind="diagnostico" data-sim="d01m1" data-module="1" data-n="20">
+  <h3>Cálculo I, II y III</h3>
+    <div class="q exq" id="d01m1-q1" data-correct="b" data-ramo="Cálculo I, II y III" data-sec="u01-t2">
+      <p class="qt">1. ¿En qué intervalo es creciente la función $f(x) = \dfrac{x}{x^2+1}$?</p>
+      <div class="opts"><button type="button" data-o="a">$(-\infty, -1)$</button><button type="button" data-o="b">$(-1, 1)$</button><button type="button" data-o="c">$(0, \infty)$</button><button type="button" data-o="d">En todos los reales</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>$f'(x) = \dfrac{(x^2+1) - 2x^2}{(x^2+1)^2} = \dfrac{1-x^2}{(x^2+1)^2}$. El denominador es positivo, así que $f' &gt; 0$ cuando $x^2 &lt; 1$: entre −1 y 1.</p><p>c) confunde que la función sea positiva con que crezca.</p><p class="ex-rev">Repasar: <a href="#u01-t2">U01, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m1-q2" data-correct="a" data-ramo="Cálculo I, II y III" data-sec="u01-t1">
+      <p class="qt">2. El gráfico de una función pasa por el origen, tiene asíntota vertical $x = -1$ y asíntota horizontal $y = 2$. ¿Cuál puede ser?</p>
+      <div class="opts"><button type="button" data-o="a">$f(x) = \dfrac{2x}{x+1}$</button><button type="button" data-o="b">$f(x) = \dfrac{2x}{x-1}$</button><button type="button" data-o="c">$f(x) = \dfrac{2x^2}{x+1}$</button><button type="button" data-o="d">$f(x) = \dfrac{2}{x+1}$</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p>El denominador se anula en $x=-1$, el cociente de los coeficientes de $x$ es 2 y $f(0)=0$.</p><p>b) tiene la asíntota en $x = 1$; c) no tiene asíntota horizontal porque el grado de arriba es mayor; d) tiende a 0 y no pasa por el origen.</p><p class="ex-rev">Repasar: <a href="#u01-t1">U01, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m1-q3" data-correct="c" data-ramo="Cálculo I, II y III" data-sec="u01-t4">
+      <p class="qt">3. ¿Cuál de estas integrales converge?</p>
+      <div class="opts"><button type="button" data-o="a">$\displaystyle\int_1^\infty \frac{dx}{x}$</button><button type="button" data-o="b">$\displaystyle\int_1^\infty \frac{dx}{\sqrt{x}}$</button><button type="button" data-o="c">$\displaystyle\int_0^1 \frac{dx}{\sqrt{x}}$</button><button type="button" data-o="d">$\displaystyle\int_0^1 \frac{dx}{x^2}$</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>$\int_1^\infty x^{-p}dx$ converge si $p$ es mayor que 1, y $\int_0^1 x^{-p}dx$ converge si $p$ es menor que 1. Solo c) cumple: $\int_0^1 x^{-1/2}dx = [2\sqrt x]_0^1 = 2$.</p><p>La trampa es usar la regla del infinito en una integral cuyo problema está en 0.</p><p class="ex-rev">Repasar: <a href="#u01-t4">U01, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m1-q4" data-correct="d" data-ramo="Cálculo I, II y III" data-sec="u01-t6">
+      <p class="qt">4. ¿Cuál es el volumen del sólido limitado por los planos coordenados y el plano $x + y + z = 2$?</p>
+      <div class="opts"><button type="button" data-o="a">4</button><button type="button" data-o="b">$\dfrac{8}{3}$</button><button type="button" data-o="c">2</button><button type="button" data-o="d">$\dfrac{4}{3}$</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>$V = \int_0^2\int_0^{2-x}(2-x-y)\,dy\,dx = \int_0^2 \dfrac{(2-x)^2}{2}dx = \dfrac{8}{6} = \dfrac43$.</p><p>Chequeo: es una pirámide de base 2 (triángulo de catetos 2 y 2) y altura 2, $\frac13\cdot2\cdot2 = \frac43$. a) es base por altura sin el tercio.</p><p class="ex-rev">Repasar: <a href="#u01-t6">U01, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m1-q5" data-correct="c" data-ramo="Cálculo I, II y III" data-sec="u01-t7">
+      <p class="qt">5. La temperatura de una placa es $T(x,y) = 100 - x^2 - 2y^2$. En el punto (2, 1), ¿cuál es la máxima rapidez de cambio de T por unidad de distancia?</p>
+      <div class="opts"><button type="button" data-o="a">4</button><button type="button" data-o="b">8</button><button type="button" data-o="c">$4\sqrt{2}$</button><button type="button" data-o="d">$2\sqrt{2}$</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>Es el módulo del gradiente: $\nabla T = (-2x, -4y) = (-4, -4)$, con $|\nabla T| = \sqrt{32} = 4\sqrt2$.</p><p>b) suma las componentes en vez de usar Pitágoras; a) toma solo una.</p><p class="ex-rev">Repasar: <a href="#u01-t7">U01, sección de la guía</a></p></div>
+    </div>
+  <h3>Ecuaciones Diferenciales</h3>
+    <div class="q exq" id="d01m1-q6" data-correct="b" data-ramo="Ecuaciones Diferenciales" data-sec="u02-t1">
+      <p class="qt">6. Un estanque tiene 100 L de agua. Entra salmuera con 20 g/L a 5 L/min y sale mezcla a 5 L/min. Si $A(t)$ son los gramos de sal, ¿qué ecuación la describe?</p>
+      <div class="opts"><button type="button" data-o="a">$A' = 100 - 5A$</button><button type="button" data-o="b">$A' = 100 - \dfrac{A}{20}$</button><button type="button" data-o="c">$A' = 20 - \dfrac{A}{20}$</button><button type="button" data-o="d">$A' = 100 + \dfrac{A}{20}$</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>Entra $20\times5 = 100$ g/min. Sale la concentración $A/100$ por 5 L/min, es decir $A/20$. Entonces $A' = 100 - A/20$.</p><p>a) olvida dividir por el volumen; c) usa la concentración de entrada sin multiplicar por el caudal; d) suma lo que sale.</p><p class="ex-rev">Repasar: <a href="#u02-t1">U02, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m1-q7" data-correct="a" data-ramo="Ecuaciones Diferenciales" data-sec="u02-t2">
+      <p class="qt">7. ¿Cuál de estas ecuaciones es separable pero no lineal?</p>
+      <div class="opts"><button type="button" data-o="a">$y' = x\,y^2$</button><button type="button" data-o="b">$y' = x + y$</button><button type="button" data-o="c">$y' = x^2 y$</button><button type="button" data-o="d">$y'' + y = 0$</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p>$y' = xy^2$ se separa como $dy/y^2 = x\,dx$ y no es lineal por el $y^2$.</p><p>b) es lineal y no separable; c) es separable, pero también lineal; d) es lineal de segundo orden.</p><p class="ex-rev">Repasar: <a href="#u02-t2">U02, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m1-q8" data-correct="c" data-ramo="Ecuaciones Diferenciales" data-sec="u02-t3">
+      <p class="qt">8. ¿Cuál es la solución de $y' + 3y = 6$ con $y(0) = 5$?</p>
+      <div class="opts"><button type="button" data-o="a">$y = 5e^{-3t}$</button><button type="button" data-o="b">$y = 6 - e^{-3t}$</button><button type="button" data-o="c">$y = 2 + 3e^{-3t}$</button><button type="button" data-o="d">$y = 2 + 3e^{3t}$</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>El equilibrio es $y = 6/3 = 2$ y la parte homogénea es $Ce^{-3t}$. Con $y(0) = 2 + C = 5$ resulta $C = 3$.</p><p>b) cumple la condición inicial, pero tiende a 6 y no a 2; d) tiene el signo del exponente al revés.</p><p class="ex-rev">Repasar: <a href="#u02-t3">U02, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m1-q9" data-correct="d" data-ramo="Ecuaciones Diferenciales" data-sec="u02-t4">
+      <p class="qt">9. ¿Cuál es la solución general de $y'' + 2y' + 5y = 0$?</p>
+      <div class="opts"><button type="button" data-o="a">$C_1e^{-t} + C_2e^{-5t}$</button><button type="button" data-o="b">$e^{t}(C_1\cos 2t + C_2 \operatorname{sen} 2t)$</button><button type="button" data-o="c">$C_1\cos 2t + C_2 \operatorname{sen} 2t$</button><button type="button" data-o="d">$e^{-t}(C_1\cos 2t + C_2 \operatorname{sen} 2t)$</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>$r^2 + 2r + 5 = 0$ da $r = \dfrac{-2 \pm\sqrt{4-20}}{2} = -1 \pm 2i$. La parte real va en la exponencial y la imaginaria en el seno y el coseno.</p><p>c) olvida el amortiguamiento; b) cambia su signo.</p><p class="ex-rev">Repasar: <a href="#u02-t4">U02, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m1-q10" data-correct="b" data-ramo="Ecuaciones Diferenciales" data-sec="u02-t5">
+      <p class="qt">10. El sistema $\mathbf{x}' = \begin{pmatrix} -2 &amp; 1 \\ 1 &amp; -2 \end{pmatrix}\mathbf{x}$ tiene en el origen:</p>
+      <div class="opts"><button type="button" data-o="a">Un punto silla</button><button type="button" data-o="b">Un nodo estable</button><button type="button" data-o="c">Un nodo inestable</button><button type="button" data-o="d">Un centro</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>Valores propios: $(\lambda+2)^2 = 1$, es decir $\lambda = -1$ y $\lambda = -3$. Los dos son reales y negativos: todas las soluciones van al origen.</p><p>a) requiere signos distintos; d) requiere valores imaginarios puros.</p><p class="ex-rev">Repasar: <a href="#u02-t5">U02, sección de la guía</a></p></div>
+    </div>
+  <h3>Álgebra Lineal</h3>
+    <div class="q exq" id="d01m1-q11" data-correct="c" data-ramo="Álgebra Lineal" data-sec="u03-t1">
+      <p class="qt">11. Un sistema lineal homogéneo tiene 3 ecuaciones y 5 incógnitas. ¿Qué se puede asegurar?</p>
+      <div class="opts"><button type="button" data-o="a">No tiene solución</button><button type="button" data-o="b">Tiene solución única</button><button type="button" data-o="c">Tiene infinitas soluciones</button><button type="button" data-o="d">Depende de los coeficientes</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>Un sistema homogéneo siempre tiene la solución cero. El rango es a lo más 3, así que quedan al menos 5 − 3 = 2 variables libres: infinitas soluciones.</p><p class="ex-rev">Repasar: <a href="#u03-t1">U03, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m1-q12" data-correct="a" data-ramo="Álgebra Lineal" data-sec="u03-t2">
+      <p class="qt">12. Una matriz A de 3×3 tiene determinante 2. Se intercambian dos filas y luego se multiplica una fila por 3. ¿Cuál es el nuevo determinante?</p>
+      <div class="opts"><button type="button" data-o="a">−6</button><button type="button" data-o="b">6</button><button type="button" data-o="c">−54</button><button type="button" data-o="d">54</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p>Intercambiar filas cambia el signo y multiplicar <b>una</b> fila por 3 multiplica el determinante por 3: $2\cdot(-1)\cdot3 = -6$.</p><p>c) usa $3^3$, que corresponde a multiplicar toda la matriz.</p><p class="ex-rev">Repasar: <a href="#u03-t2">U03, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m1-q13" data-correct="b" data-ramo="Álgebra Lineal" data-sec="u03-t3">
+      <p class="qt">13. ¿Cuál es la dimensión del subespacio de $\mathbb{R}^4$ formado por los vectores $(x, y, z, w)$ con $x + y = 0$ y $z = w$?</p>
+      <div class="opts"><button type="button" data-o="a">1</button><button type="button" data-o="b">2</button><button type="button" data-o="c">3</button><button type="button" data-o="d">4</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>Hay 4 variables y 2 condiciones independientes: 4 − 2 = 2. Una base es $(1,-1,0,0)$ y $(0,0,1,1)$.</p><p class="ex-rev">Repasar: <a href="#u03-t3">U03, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m1-q14" data-correct="d" data-ramo="Álgebra Lineal" data-sec="u03-t4">
+      <p class="qt">14. $T$ es lineal, con $T(1,0) = (2,1)$ y $T(1,1) = (0,3)$. ¿Cuánto vale $T(3,1)$?</p>
+      <div class="opts"><button type="button" data-o="a">(6, 4)</button><button type="button" data-o="b">(2, 4)</button><button type="button" data-o="c">(6, 6)</button><button type="button" data-o="d">(4, 5)</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>$(3,1) = 2(1,0) + 1(1,1)$. Entonces $T(3,1) = 2(2,1) + (0,3) = (4,5)$.</p><p>c) usa los coeficientes 3 y 1 como si $(1,1)$ fuera $(0,1)$.</p><p class="ex-rev">Repasar: <a href="#u03-t4">U03, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m1-q15" data-correct="c" data-ramo="Álgebra Lineal" data-sec="u03-t5">
+      <p class="qt">15. ¿Cuál de estas matrices <b>no</b> es diagonalizable?</p>
+      <div class="opts"><button type="button" data-o="a">$\begin{pmatrix} 2 &amp; 0 \\ 0 &amp; 2 \end{pmatrix}$</button><button type="button" data-o="b">$\begin{pmatrix} 1 &amp; 2 \\ 2 &amp; 1 \end{pmatrix}$</button><button type="button" data-o="c">$\begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{pmatrix}$</button><button type="button" data-o="d">$\begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 3 \end{pmatrix}$</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>c) tiene el valor propio 1 repetido y un solo vector propio independiente, $(1,0)$: le falta uno.</p><p>a) ya es diagonal, aunque repita valor propio; b) es simétrica; d) tiene dos valores propios distintos.</p><p class="ex-rev">Repasar: <a href="#u03-t5">U03, sección de la guía</a></p></div>
+    </div>
+  <h3>Probabilidades y Estadística</h3>
+    <div class="q exq" id="d01m1-q16" data-correct="c" data-ramo="Probabilidades y Estadística" data-sec="u04-t1">
+      <p class="qt">16. Se sabe que $P(A) = 0{,}6$, $P(B) = 0{,}5$ y $P(A \cup B) = 0{,}8$. ¿Cuánto vale $P(A\,|\,B)$?</p>
+      <div class="opts"><button type="button" data-o="a">0,30</button><button type="button" data-o="b">0,50</button><button type="button" data-o="c">0,60</button><button type="button" data-o="d">0,75</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>$P(A\cap B) = 0{,}6 + 0{,}5 - 0{,}8 = 0{,}3$ y $P(A|B) = 0{,}3/0{,}5 = 0{,}6$.</p><p>a) es la intersección sin dividir; b) divide por $P(A)$: es $P(B|A)$.</p><p class="ex-rev">Repasar: <a href="#u04-t1">U04, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m1-q17" data-correct="b" data-ramo="Probabilidades y Estadística" data-sec="u04-t3">
+      <p class="qt">17. Las llamadas a una central siguen un proceso de Poisson con media 2 por hora. ¿Cuál es la probabilidad de recibir al menos una llamada en 30 minutos?</p>
+      <div class="opts"><button type="button" data-o="a">0,368</button><button type="button" data-o="b">0,632</button><button type="button" data-o="c">0,865</button><button type="button" data-o="d">0,135</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>En media hora la media es 1. $P(\text{al menos una}) = 1 - e^{-1} = 0{,}632$.</p><p>a) es la de no recibir ninguna; c) usa la media de una hora completa.</p><p class="ex-rev">Repasar: <a href="#u04-t3">U04, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m1-q18" data-correct="a" data-ramo="Probabilidades y Estadística" data-sec="u04-t4">
+      <p class="qt">18. La densidad conjunta de X e Y es $f(x,y) = 2$ para $0 &lt; y &lt; x &lt; 1$ y cero fuera. ¿Cuál es la densidad marginal de X en $(0, 1)$?</p>
+      <div class="opts"><button type="button" data-o="a">$2x$</button><button type="button" data-o="b">$2(1-x)$</button><button type="button" data-o="c">1</button><button type="button" data-o="d">2</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p>Se integra sobre y, que va de 0 a x: $f_X(x) = \int_0^x 2\,dy = 2x$. Chequeo: su integral entre 0 y 1 es 1.</p><p>b) es la marginal de Y; d) olvida integrar.</p><p class="ex-rev">Repasar: <a href="#u04-t4">U04, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m1-q19" data-correct="d" data-ramo="Probabilidades y Estadística" data-sec="u04-t5">
+      <p class="qt">19. Un intervalo de confianza de 95 % para una media, con σ conocida, resulta muy ancho. Para reducir su ancho a la mitad con la misma confianza, el tamaño de la muestra debe:</p>
+      <div class="opts"><button type="button" data-o="a">Duplicarse</button><button type="button" data-o="b">Reducirse a la mitad</button><button type="button" data-o="c">Aumentar en 50 %</button><button type="button" data-o="d">Cuadruplicarse</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>El ancho es $2z\sigma/\sqrt n$. Para dividirlo por 2, $\sqrt n$ debe duplicarse y $n$ multiplicarse por 4.</p><p class="ex-rev">Repasar: <a href="#u04-t5">U04, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m1-q20" data-correct="b" data-ramo="Probabilidades y Estadística" data-sec="u04-t7">
+      <p class="qt">20. En una regresión se tiene $\bar x = 4$, $\bar y = 10$, $S_{xx} = 50$ y $S_{xy} = 100$. ¿Cuál es la recta estimada?</p>
+      <div class="opts"><button type="button" data-o="a">$\hat y = 10 + 2x$</button><button type="button" data-o="b">$\hat y = 2 + 2x$</button><button type="button" data-o="c">$\hat y = 8 + 0{,}5x$</button><button type="button" data-o="d">$\hat y = -2 + 2x$</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>Pendiente: $S_{xy}/S_{xx} = 2$. Intercepto: $\bar y - 2\bar x = 10 - 8 = 2$.</p><p>a) usa $\bar y$ como intercepto; c) invierte la pendiente.</p><p class="ex-rev">Repasar: <a href="#u04-t7">U04, sección de la guía</a></p></div>
+    </div>
+  <div class="ex-bar"><button type="button" class="ex-grade primary">Corregir</button><button type="button" class="ex-clear">Borrar respuestas</button></div>
+  <div class="ex-result" aria-live="polite"></div>
+  </div>
+  </div>
+</section>
+
+<section class="sec" id="d01m2" data-title="Parte M2 Ciencias">
+  <h2>Parte M2 Ciencias</h2>
+  <p>20 preguntas en 1 h 28 min.</p>
+  <div class="simulacro" id="d01m2-crono" data-minutes="88" data-total="20">
+    <div class="sim-bar"><div><span class="eb-lbl">Tiempo</span> <span class="sim-time"></span></div><div class="eb-btns"><button type="button" class="sim-start primary">Iniciar</button><button type="button" class="sim-reset">Reiniciar</button></div><div class="eb-score"><span class="ex-count"></span></div></div>
+  <div class="examen" id="d01m2-ex" data-kind="diagnostico" data-sim="d01m2" data-module="2" data-n="20">
+  <h3>Química</h3>
+    <div class="q exq" id="d01m2-q1" data-correct="c" data-ramo="Química" data-sec="u05-t1">
+      <p class="qt">1. ¿Qué masa de NaCl (M = 58,5 g/mol) se necesita para preparar 500 mL de solución 0,20 mol/L?</p>
+      <div class="opts"><button type="button" data-o="a">2,93 g</button><button type="button" data-o="b">11,7 g</button><button type="button" data-o="c">5,85 g</button><button type="button" data-o="d">58,5 g</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>$n = 0{,}20\times0{,}500 = 0{,}10$ mol y $m = 0{,}10\times58{,}5 = 5{,}85$ g.</p><p>b) olvida que es medio litro.</p><p class="ex-rev">Repasar: <a href="#u05-t1">U05, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m2-q2" data-correct="a" data-ramo="Química" data-sec="u05-t2">
+      <p class="qt">2. En el diagrama de fases del agua, la curva sólido-líquido tiene pendiente negativa. ¿Qué le puede pasar al hielo a −1 °C si se aumenta mucho la presión sin cambiar la temperatura?</p>
+      <div class="opts"><button type="button" data-o="a">Se puede fundir</button><button type="button" data-o="b">Se sublima</button><button type="button" data-o="c">Sigue sólido a cualquier presión</button><button type="button" data-o="d">Pasa directamente a gas</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p>Subir la presión es moverse hacia arriba en el diagrama. Con pendiente negativa, desde el sólido cerca de 0 °C se cruza la curva y se llega al líquido. Es una rareza del agua: el líquido es más denso que el hielo.</p><p>b) y d) ocurren al bajar la presión, no al subirla.</p><p class="ex-rev">Repasar: <a href="#u05-t2">U05, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m2-q3" data-correct="b" data-ramo="Química" data-sec="u05-t3">
+      <p class="qt">3. Para $\mathrm{A(g) \rightleftharpoons 2\,B(g)}$, en el equilibrio $[A] = 0{,}20$ M y $[B] = 0{,}40$ M. ¿Cuánto vale $K_c$?</p>
+      <div class="opts"><button type="button" data-o="a">2,0</button><button type="button" data-o="b">0,80</button><button type="button" data-o="c">1,25</button><button type="button" data-o="d">4,0</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>$K_c = [B]^2/[A] = 0{,}16/0{,}20 = 0{,}80$.</p><p>a) olvida el cuadrado; c) invierte la expresión; d) multiplica por 2 en vez de elevar al cuadrado.</p><p class="ex-rev">Repasar: <a href="#u05-t3">U05, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m2-q4" data-correct="d" data-ramo="Química" data-sec="u05-t4">
+      <p class="qt">4. Una solución 0,10 M de un ácido débil HA tiene pH 3,0. ¿Cuál es aproximadamente su $K_a$?</p>
+      <div class="opts"><button type="button" data-o="a">$1{,}0\times10^{-3}$</button><button type="button" data-o="b">$1{,}0\times10^{-4}$</button><button type="button" data-o="c">$1{,}0\times10^{-2}$</button><button type="button" data-o="d">$1{,}0\times10^{-5}$</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>$[\mathrm{H^+}] = 10^{-3}$ M. $K_a \approx (10^{-3})^2/0{,}10 = 10^{-5}$.</p><p>a) confunde $K_a$ con $[\mathrm{H^+}]$; c) es la fracción disociada, 1 %.</p><p class="ex-rev">Repasar: <a href="#u05-t4">U05, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m2-q5" data-correct="c" data-ramo="Química" data-sec="u05-t5">
+      <p class="qt">5. En una celda galvánica, ¿qué ocurre en el ánodo?</p>
+      <div class="opts"><button type="button" data-o="a">Hay reducción y llegan electrones por el circuito</button><button type="button" data-o="b">Hay reducción y salen electrones hacia el circuito</button><button type="button" data-o="c">Hay oxidación y salen electrones hacia el circuito</button><button type="button" data-o="d">Hay oxidación y llegan electrones por el circuito</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>En el ánodo siempre hay oxidación: la especie pierde electrones, que salen por el circuito hacia el cátodo, donde ocurre la reducción.</p><p class="ex-rev">Repasar: <a href="#u05-t5">U05, sección de la guía</a></p></div>
+    </div>
+  <h3>Dinámica</h3>
+    <div class="q exq" id="d01m2-q6" data-correct="b" data-ramo="Dinámica" data-sec="u06-t1">
+      <p class="qt">6. La velocidad de una partícula es $v(t) = 3t^2 - 6t$ (m/s, con t en s). Parte del reposo en $t = 0$. ¿Cuál es su aceleración cuando vuelve a estar en reposo?</p>
+      <div class="opts"><button type="button" data-o="a">0</button><button type="button" data-o="b">6 m/s²</button><button type="button" data-o="c">−6 m/s²</button><button type="button" data-o="d">12 m/s²</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>$v = 3t(t-2) = 0$ en $t = 2$ s. $a = 6t - 6 = 6$ m/s².</p><p>a) supone que velocidad cero implica aceleración cero; c) es la aceleración en $t = 0$.</p><p class="ex-rev">Repasar: <a href="#u06-t1">U06, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m2-q7" data-correct="a" data-ramo="Dinámica" data-sec="u06-t2">
+      <p class="qt">7. Una caja de 10 kg se arrastra con una fuerza horizontal de 60 N sobre un piso con roce cinético $\mu_k = 0{,}30$. Con g = 10 m/s², ¿cuál es su aceleración?</p>
+      <div class="opts"><button type="button" data-o="a">3,0 m/s²</button><button type="button" data-o="b">6,0 m/s²</button><button type="button" data-o="c">5,7 m/s²</button><button type="button" data-o="d">9,0 m/s²</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p>Roce: $0{,}30\times100 = 30$ N. $a = (60-30)/10 = 3{,}0$ m/s².</p><p>b) olvida el roce; c) resta 0,30 × 10 = 3 N, sin la gravedad en la normal; d) suma el roce.</p><p class="ex-rev">Repasar: <a href="#u06-t2">U06, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m2-q8" data-correct="d" data-ramo="Dinámica" data-sec="u06-t3">
+      <p class="qt">8. Una masa de 2,0 kg cuelga de una cuerda y se suelta desde la posición horizontal. Con g = 10 m/s², ¿cuál es la tensión de la cuerda en el punto más bajo?</p>
+      <div class="opts"><button type="button" data-o="a">20 N</button><button type="button" data-o="b">40 N</button><button type="button" data-o="c">50 N</button><button type="button" data-o="d">60 N</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>Energía: $v^2 = 2gL$. En el punto más bajo $T - mg = mv^2/L = 2mg$, así que $T = 3mg = 60$ N, sin importar el largo.</p><p>a) es solo el peso; b) es solo la fuerza centrípeta.</p><p class="ex-rev">Repasar: <a href="#u06-t3">U06, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m2-q9" data-correct="c" data-ramo="Dinámica" data-sec="u06-t4">
+      <p class="qt">9. Un cuerpo de 6,0 kg en reposo estalla en dos trozos. Uno, de 2,0 kg, sale a 6,0 m/s. ¿Cuánta energía cinética total tienen los trozos?</p>
+      <div class="opts"><button type="button" data-o="a">18 J</button><button type="button" data-o="b">36 J</button><button type="button" data-o="c">54 J</button><button type="button" data-o="d">108 J</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>Momentum total cero: el de 4,0 kg sale a $2\times6/4 = 3{,}0$ m/s. $K = \frac12(2)(36) + \frac12(4)(9) = 36 + 18 = 54$ J.</p><p>a) y b) cuentan un solo trozo; d) olvida el ½.</p><p class="ex-rev">Repasar: <a href="#u06-t4">U06, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m2-q10" data-correct="b" data-ramo="Dinámica" data-sec="u06-t5">
+      <p class="qt">10. Un bloque de 2,0 kg cuelga de una cuerda enrollada en una polea que es un disco macizo de 4,0 kg y gira sin roce. Con g = 10 m/s², ¿con qué aceleración baja el bloque? ($I = \frac12MR^2$)</p>
+      <div class="opts"><button type="button" data-o="a">10 m/s²</button><button type="button" data-o="b">5,0 m/s²</button><button type="button" data-o="c">3,3 m/s²</button><button type="button" data-o="d">6,7 m/s²</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>$mg - T = ma$ y $TR = \frac12MR^2\cdot\frac{a}{R}$, de donde $T = \frac12Ma$. Entonces $a = \dfrac{mg}{m + M/2} = \dfrac{20}{4} = 5{,}0$ m/s².</p><p>a) ignora la inercia de la polea; c) usa $I = MR^2$, la de un aro.</p><p class="ex-rev">Repasar: <a href="#u06-t5">U06, sección de la guía</a></p></div>
+    </div>
+  <h3>Termodinámica</h3>
+    <div class="q exq" id="d01m2-q11" data-correct="b" data-ramo="Termodinámica" data-sec="u07-t1">
+      <p class="qt">11. La temperatura de un cuerpo sube 45 °F. ¿Cuántos kelvin sube?</p>
+      <div class="opts"><button type="button" data-o="a">7,2 K</button><button type="button" data-o="b">25 K</button><button type="button" data-o="c">45 K</button><button type="button" data-o="d">280 K</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>Una <b>diferencia</b> no lleva el 32: $45\times5/9 = 25$ °C = 25 K.</p><p>a) resta 32 como si fuera una temperatura; d) además suma 273.</p><p class="ex-rev">Repasar: <a href="#u07-t1">U07, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m2-q12" data-correct="a" data-ramo="Termodinámica" data-sec="u07-t2">
+      <p class="qt">12. Un calentador de 500 W calienta 1,0 kg de agua desde 20 °C hasta 70 °C sin pérdidas. Con $c = 4{,}2$ kJ/(kg·K), ¿cuánto demora?</p>
+      <div class="opts"><button type="button" data-o="a">7 minutos</button><button type="button" data-o="b">42 segundos</button><button type="button" data-o="c">10 minutos</button><button type="button" data-o="d">14 minutos</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p>$Q = 1{,}0\times4{,}2\times50 = 210$ kJ. $t = 210\,000/500 = 420$ s = 7 min.</p><p>b) pierde un factor 10; c) usa 70 °C en vez de la diferencia de 50 °C.</p><p class="ex-rev">Repasar: <a href="#u07-t2">U07, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m2-q13" data-correct="d" data-ramo="Termodinámica" data-sec="u07-t3">
+      <p class="qt">13. Un gas ideal se expande isotérmicamente y absorbe 400 J de calor. ¿Qué se puede afirmar?</p>
+      <div class="opts"><button type="button" data-o="a">Su energía interna aumenta 400 J</button><button type="button" data-o="b">Hace 200 J de trabajo y su energía interna aumenta 200 J</button><button type="button" data-o="c">No hace trabajo</button><button type="button" data-o="d">Hace 400 J de trabajo y su energía interna no cambia</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>En un gas ideal U depende solo de T: si es isotérmico, $\Delta U = 0$. Por la primera ley, $W = Q = 400$ J.</p><p>a) sería a volumen constante.</p><p class="ex-rev">Repasar: <a href="#u07-t3">U07, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m2-q14" data-correct="c" data-ramo="Termodinámica" data-sec="u07-t4">
+      <p class="qt">14. ¿Cuál de estos dispositivos cíclicos es imposible según la segunda ley?</p>
+      <div class="opts"><button type="button" data-o="a">Uno que usa trabajo para llevar calor de un lugar frío a uno caliente</button><button type="button" data-o="b">Uno que toma calor de un foco caliente, entrega trabajo y bota calor a uno frío</button><button type="button" data-o="c">Uno que toma calor de un solo foco y lo convierte todo en trabajo</button><button type="button" data-o="d">Uno que convierte todo el trabajo que recibe en calor</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>Es el enunciado de Kelvin-Planck: ningún ciclo puede convertir en trabajo todo el calor de un solo foco. No viola la primera ley, por eso engaña.</p><p>a) es un refrigerador; b) es una máquina térmica; d) es una estufa eléctrica: trabajo a calor sí puede ser completo.</p><p class="ex-rev">Repasar: <a href="#u07-t4">U07, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m2-q15" data-correct="b" data-ramo="Termodinámica" data-sec="u07-t5">
+      <p class="qt">15. En cada ciclo, una máquina térmica absorbe 900 J del foco caliente y entrega 540 J al foco frío. ¿Cuál es su eficiencia?</p>
+      <div class="opts"><button type="button" data-o="a">60 %</button><button type="button" data-o="b">40 %</button><button type="button" data-o="c">67 %</button><button type="button" data-o="d">36 %</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>$W = 900 - 540 = 360$ J y $\eta = 360/900 = 0{,}40$.</p><p>a) divide el calor botado por el absorbido; c) divide el trabajo por el calor botado.</p><p class="ex-rev">Repasar: <a href="#u07-t5">U07, sección de la guía</a></p></div>
+    </div>
+  <h3>Electricidad y Magnetismo</h3>
+    <div class="q exq" id="d01m2-q16" data-correct="c" data-ramo="Electricidad y Magnetismo" data-sec="u08-t1">
+      <p class="qt">16. Una superficie cerrada encierra cargas de +3,0 nC y −1,0 nC. Afuera hay otra de +5,0 nC. ¿Cuál es el flujo eléctrico neto a través de ella? ($\varepsilon_0 = 8{,}85\times10^{-12}$ C²/(N·m²))</p>
+      <div class="opts"><button type="button" data-o="a">790 N·m²/C</button><button type="button" data-o="b">452 N·m²/C</button><button type="button" data-o="c">226 N·m²/C</button><button type="button" data-o="d">0</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>Solo cuenta la carga encerrada: $2{,}0\times10^{-9}/8{,}85\times10^{-12} = 226$ N·m²/C.</p><p>a) incluye la carga de afuera; b) suma los módulos, 4,0 nC.</p><p class="ex-rev">Repasar: <a href="#u08-t1">U08, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m2-q17" data-correct="b" data-ramo="Electricidad y Magnetismo" data-sec="u08-t2">
+      <p class="qt">17. Se suelta un electrón en reposo dentro de un campo eléctrico. ¿Hacia dónde se mueve?</p>
+      <div class="opts"><button type="button" data-o="a">En el sentido del campo, hacia menor potencial</button><button type="button" data-o="b">Contra el campo, hacia mayor potencial</button><button type="button" data-o="c">Contra el campo, hacia menor potencial</button><button type="button" data-o="d">Sobre una superficie equipotencial</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>Por su carga negativa la fuerza es opuesta a $\vec E$. El campo apunta hacia donde baja el potencial, así que el electrón va hacia mayor potencial, y su energía potencial disminuye.</p><p>a) describe a un protón.</p><p class="ex-rev">Repasar: <a href="#u08-t2">U08, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m2-q18" data-correct="d" data-ramo="Electricidad y Magnetismo" data-sec="u08-t3">
+      <p class="qt">18. Si se duplica el voltaje aplicado a un capacitor, la energía que almacena:</p>
+      <div class="opts"><button type="button" data-o="a">No cambia</button><button type="button" data-o="b">Se duplica</button><button type="button" data-o="c">Se reduce a la mitad</button><button type="button" data-o="d">Se cuadruplica</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>$U = \frac12CV^2$ y C depende solo de la geometría y el material, no del voltaje. Al duplicar V, la energía se multiplica por 4.</p><p class="ex-rev">Repasar: <a href="#u08-t3">U08, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m2-q19" data-correct="a" data-ramo="Electricidad y Magnetismo" data-sec="u08-t4">
+      <p class="qt">19. Dos resistencias iguales se conectan primero en serie y después en paralelo a la misma batería ideal. ¿Cuánta más potencia total entrega la batería en paralelo?</p>
+      <div class="opts"><button type="button" data-o="a">4 veces</button><button type="button" data-o="b">2 veces</button><button type="button" data-o="c">La misma</button><button type="button" data-o="d">La mitad</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p>$P = V^2/R_{eq}$. En serie $R_{eq} = 2R$ y en paralelo $R/2$: la resistencia baja 4 veces y la potencia sube 4 veces.</p><p class="ex-rev">Repasar: <a href="#u08-t4">U08, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m2-q20" data-correct="c" data-ramo="Electricidad y Magnetismo" data-sec="u08-t6">
+      <p class="qt">20. Se acerca el polo norte de un imán a una espira conductora, a lo largo de su eje. ¿Qué ocurre?</p>
+      <div class="opts"><button type="button" data-o="a">La espira atrae al imán</button><button type="button" data-o="b">No hay corriente porque la espira está quieta</button><button type="button" data-o="c">La corriente inducida crea un polo norte frente al imán y lo repele</button><button type="button" data-o="d">La corriente inducida crea un polo sur frente al imán y lo repele</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>Ley de Lenz: el flujo aumenta y la corriente se opone a ese aumento, con un polo norte enfrentado al imán. Los polos iguales se repelen, por eso hay que hacer trabajo para acercarlo.</p><p>b) lo que importa es que cambie el flujo, no que se mueva la espira.</p><p class="ex-rev">Repasar: <a href="#u08-t6">U08, sección de la guía</a></p></div>
+    </div>
+  <div class="ex-bar"><button type="button" class="ex-grade primary">Corregir</button><button type="button" class="ex-clear">Borrar respuestas</button></div>
+  <div class="ex-result" aria-live="polite"></div>
+  </div>
+  </div>
+</section>
+
+<section class="sec" id="d01m3" data-title="Parte M3 Ingeniería">
+  <h2>Parte M3 Ingeniería</h2>
+  <p>15 preguntas en 0 h 54 min.</p>
+  <div class="simulacro" id="d01m3-crono" data-minutes="54" data-total="15">
+    <div class="sim-bar"><div><span class="eb-lbl">Tiempo</span> <span class="sim-time"></span></div><div class="eb-btns"><button type="button" class="sim-start primary">Iniciar</button><button type="button" class="sim-reset">Reiniciar</button></div><div class="eb-score"><span class="ex-count"></span></div></div>
+  <div class="examen" id="d01m3-ex" data-kind="diagnostico" data-sim="d01m3" data-module="3" data-n="15">
+  <h3>Economía</h3>
+    <div class="q exq" id="d01m3-q1" data-correct="a" data-ramo="Economía" data-sec="u09-t2">
+      <p class="qt">1. Una helada destruye parte de la cosecha de paltas. Si la demanda no cambia, en el nuevo equilibrio:</p>
+      <div class="opts"><button type="button" data-o="a">Sube el precio y baja la cantidad</button><button type="button" data-o="b">Suben el precio y la cantidad</button><button type="button" data-o="c">Baja el precio y sube la cantidad</button><button type="button" data-o="d">Bajan el precio y la cantidad</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p>La oferta se desplaza hacia la izquierda y el equilibrio se mueve a lo largo de la demanda: precio mayor y cantidad menor.</p><p>b) sería un aumento de la demanda.</p><p class="ex-rev">Repasar: <a href="#u09-t2">U09, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m3-q2" data-correct="b" data-ramo="Economía" data-sec="u09-t3">
+      <p class="qt">2. Al subir el precio de 100 a 110, la cantidad demandada baja de 200 a 190. Usando los valores iniciales como base, ¿cuál es la elasticidad precio?</p>
+      <div class="opts"><button type="button" data-o="a">−2,0</button><button type="button" data-o="b">−0,5</button><button type="button" data-o="c">−1,0</button><button type="button" data-o="d">−0,05</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>La cantidad cae 5 % y el precio sube 10 %: $-5/10 = -0{,}5$, demanda inelástica.</p><p>a) invierte el cociente; c) divide los cambios absolutos.</p><p class="ex-rev">Repasar: <a href="#u09-t3">U09, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m3-q3" data-correct="c" data-ramo="Economía" data-sec="u09-t4">
+      <p class="qt">3. La demanda es $P = 50 - Q$ y el precio de mercado es 20. ¿Cuál es el excedente del consumidor?</p>
+      <div class="opts"><button type="button" data-o="a">900</button><button type="button" data-o="b">600</button><button type="button" data-o="c">450</button><button type="button" data-o="d">1050</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>A ese precio se compran $Q = 30$. El excedente es el triángulo entre la demanda y el precio: $\frac12(50-20)(30) = 450$.</p><p>a) olvida el ½; b) es el gasto, 20 × 30; d) suma el gasto y el excedente.</p><p class="ex-rev">Repasar: <a href="#u09-t4">U09, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m3-q4" data-correct="d" data-ramo="Economía" data-sec="u09-t5">
+      <p class="qt">4. Un monopolio enfrenta la demanda $P = 80 - 2Q$ y tiene costo marginal constante de 20. ¿Qué precio cobra?</p>
+      <div class="opts"><button type="button" data-o="a">20</button><button type="button" data-o="b">30</button><button type="button" data-o="c">65</button><button type="button" data-o="d">50</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>$IM = 80 - 4Q = 20$ da $Q = 15$, y en la demanda $P = 80 - 30 = 50$.</p><p>a) es el precio competitivo.</p><p class="ex-rev">Repasar: <a href="#u09-t5">U09, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m3-q5" data-correct="b" data-ramo="Economía" data-sec="u09-t6">
+      <p class="qt">5. Un proyecto cuesta 500 hoy y entrega 300 en un año y 330 en dos años. Con una tasa de 10 % anual, ¿cuál es su VAN?</p>
+      <div class="opts"><button type="button" data-o="a">130</button><button type="button" data-o="b">45</button><button type="button" data-o="c">73</button><button type="button" data-o="d">−45</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>$-500 + 300/1{,}1 + 330/1{,}21 = -500 + 272{,}7 + 272{,}7 = 45{,}5$.</p><p>a) suma sin descontar; c) descuenta los dos flujos un solo año.</p><p class="ex-rev">Repasar: <a href="#u09-t6">U09, sección de la guía</a></p></div>
+    </div>
+  <h3>Computación</h3>
+    <div class="q exq" id="d01m3-q6" data-correct="b" data-ramo="Computación" data-sec="u10-t1">
+      <p class="qt">6. ¿Qué imprime <code>print(17 % 5, 17 // 5)</code>?</p>
+      <div class="opts"><button type="button" data-o="a">3 2</button><button type="button" data-o="b">2 3</button><button type="button" data-o="c">2 3.4</button><button type="button" data-o="d">3.4 2</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p><code>%</code> es el resto y <code>//</code> la división entera: 17 = 5 × 3 + 2. Imprime <code>2 3</code>.</p><p class="ex-rev">Repasar: <a href="#u10-t1">U10, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m3-q7" data-correct="c" data-ramo="Computación" data-sec="u10-t2">
+      <p class="qt">7. ¿Qué imprime el siguiente código?<code class="cb">s = 0
+for i in range(1, 6):
+    if i == 4:
+        break
+    s += i
+print(s)</code></p>
+      <div class="opts"><button type="button" data-o="a">15</button><button type="button" data-o="b">10</button><button type="button" data-o="c">6</button><button type="button" data-o="d">11</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>Suma 1 + 2 + 3 y al llegar a 4 el <code>break</code> termina el ciclo antes de sumarlo: 6.</p><p>b) suma el 4 antes de salir; d) es lo que daría <code>continue</code>.</p><p class="ex-rev">Repasar: <a href="#u10-t2">U10, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m3-q8" data-correct="a" data-ramo="Computación" data-sec="u10-t3">
+      <p class="qt">8. ¿Qué imprime el siguiente código?<code class="cb">x = [3, 1, 2]
+y = x.sort()
+print(y)</code></p>
+      <div class="opts"><button type="button" data-o="a">None</button><button type="button" data-o="b">[1, 2, 3]</button><button type="button" data-o="c">[3, 1, 2]</button><button type="button" data-o="d">Un error</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p><code>sort()</code> ordena la lista <code>x</code> en el lugar y no devuelve nada, así que <code>y</code> queda en <code>None</code>. Para obtener una lista nueva se usa <code>sorted(x)</code>.</p><p class="ex-rev">Repasar: <a href="#u10-t3">U10, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m3-q9" data-correct="d" data-ramo="Computación" data-sec="u10-t4">
+      <p class="qt">9. ¿Qué imprime el siguiente código?<code class="cb">def f(n):
+    if n == 0:
+        return 1
+    return n + f(n - 1)
+print(f(4))</code></p>
+      <div class="opts"><button type="button" data-o="a">10</button><button type="button" data-o="b">24</button><button type="button" data-o="c">9</button><button type="button" data-o="d">11</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>$4 + 3 + 2 + 1 + f(0)$, y el caso base vale 1: 11.</p><p>a) supone que el caso base vale 0; b) multiplica en vez de sumar.</p><p class="ex-rev">Repasar: <a href="#u10-t4">U10, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m3-q10" data-correct="b" data-ramo="Computación" data-sec="u10-t5">
+      <p class="qt">10. En una hoja, A1:A4 contiene 5, 12, 20 y 10, y B1:B4 contiene 1, 2, 3 y 4. ¿Qué entrega <code>=SUMAR.SI(A1:A4;"&gt;10";B1:B4)</code>?</p>
+      <div class="opts"><button type="button" data-o="a">32</button><button type="button" data-o="b">5</button><button type="button" data-o="c">9</button><button type="button" data-o="d">2</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>Las filas con A mayor que 10 son la segunda y la tercera: suma B2 + B3 = 2 + 3 = 5.</p><p>a) suma la columna A; c) incluye el 10, que no es mayor que 10; d) cuenta las filas en vez de sumarlas.</p><p class="ex-rev">Repasar: <a href="#u10-t5">U10, sección de la guía</a></p></div>
+    </div>
+  <h3>Ética</h3>
+    <div class="q exq" id="d01m3-q11" data-correct="b" data-ramo="Ética" data-sec="u11-t1">
+      <p class="qt">11. ¿Qué sostiene el relativismo moral cultural?</p>
+      <div class="opts"><button type="button" data-o="a">Que ninguna persona puede actuar bien</button><button type="button" data-o="b">Que lo correcto depende de cada cultura y no hay un criterio válido para todas</button><button type="button" data-o="c">Que las costumbres distintas demuestran que hay una moral universal</button><button type="button" data-o="d">Que lo correcto es lo que produce más bienestar</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>El relativismo pasa de un hecho (las culturas tienen normas distintas) a una tesis (no hay criterio para compararlas). Una crítica clásica es que el hecho no prueba la tesis.</p><p>d) es el utilitarismo.</p><p class="ex-rev">Repasar: <a href="#u11-t1">U11, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m3-q12" data-correct="c" data-ramo="Ética" data-sec="u11-t2">
+      <p class="qt">12. Para Aristóteles, ¿cómo se adquieren las virtudes morales?</p>
+      <div class="opts"><button type="button" data-o="a">Se nace con ellas</button><button type="button" data-o="b">Se aprenden solo estudiando teoría</button><button type="button" data-o="c">Con la práctica repetida, hasta que se vuelven hábito</button><button type="button" data-o="d">Obedeciendo la ley por temor</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>Nos hacemos justos practicando la justicia. La virtud moral es un hábito, un término medio entre dos excesos, elegido con prudencia.</p><p>b) corresponde más a las virtudes intelectuales.</p><p class="ex-rev">Repasar: <a href="#u11-t2">U11, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m3-q13" data-correct="a" data-ramo="Ética" data-sec="u11-t3">
+      <p class="qt">13. Alguien pide dinero prestado y promete devolverlo sabiendo que no lo hará. ¿Por qué lo condena Kant?</p>
+      <div class="opts"><button type="button" data-o="a">Porque la máxima no se puede universalizar: si todos lo hicieran, nadie creería en promesas</button><button type="button" data-o="b">Porque el daño total supera al beneficio total</button><button type="button" data-o="c">Porque una persona virtuosa no lo haría</button><button type="button" data-o="d">Porque es contrario a la ley del país</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p>Es un ejemplo del propio Kant: la máxima se destruye a sí misma al volverse ley universal. Además usa al otro solo como medio.</p><p>b) es el argumento utilitarista; c) es el de la ética de la virtud.</p><p class="ex-rev">Repasar: <a href="#u11-t3">U11, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m3-q14" data-correct="d" data-ramo="Ética" data-sec="u11-t4">
+      <p class="qt">14. ¿Cuál es la idea central del principio de responsabilidad de Hans Jonas?</p>
+      <div class="opts"><button type="button" data-o="a">La empresa responde solo ante sus dueños</button><button type="button" data-o="b">La técnica es neutral y no requiere ética</button><button type="button" data-o="c">Cada generación decide sin considerar a las demás</button><button type="button" data-o="d">Actuar de modo que los efectos permitan que siga habiendo una vida humana auténtica en el futuro</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>Jonas sostiene que el poder de la técnica moderna alcanza a quienes aún no nacen, y por eso extiende la responsabilidad a las generaciones futuras.</p><p class="ex-rev">Repasar: <a href="#u11-t4">U11, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="d01m3-q15" data-correct="c" data-ramo="Ética" data-sec="u11-t5">
+      <p class="qt">15. Un ingeniero evalúa ofertas para una licitación y descubre que una es de la empresa de su hermana. ¿Qué corresponde hacer?</p>
+      <div class="opts"><button type="button" data-o="a">Evaluarla con más exigencia para compensar</button><button type="button" data-o="b">Seguir sin decir nada si cree ser imparcial</button><button type="button" data-o="c">Informar el conflicto de interés y dejar que otro evalúe</button><button type="button" data-o="d">Descartar la oferta sin explicar el motivo</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>El conflicto de interés existe aunque se actúe de buena fe. Lo profesional es declararlo a quien encargó el trabajo y abstenerse de decidir.</p><p>a) y d) perjudican a un oferente por razones ajenas a su propuesta.</p><p class="ex-rev">Repasar: <a href="#u11-t5">U11, sección de la guía</a></p></div>
+    </div>
+  <div class="ex-bar"><button type="button" class="ex-grade primary">Corregir</button><button type="button" class="ex-clear">Borrar respuestas</button></div>
+  <div class="ex-result" aria-live="polite"></div>
+  </div>
+  </div>
+</section>
+
+<section class="sec" id="d01-resultado" data-title="Resultado y orden sugerido">
+  <h2>Resultado y orden sugerido</h2>
+  <div class="diag-result" aria-live="polite"></div>
+</section>
+</section>

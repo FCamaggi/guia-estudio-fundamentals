@@ -120,7 +120,7 @@ def practica(u: dict) -> str:
     for i, q in enumerate(qs, 1):
         btns = "".join(f'<button type="button" data-o="{LETTERS[j]}"><b>{LETTERS[j]})</b> {o}</button>' for j, o in enumerate(q["opts"]))
         fbs = "".join(f'<p class="fb" data-o="{LETTERS[j]}">{f}</p>' for j, f in enumerate(q["fb"]))
-        rows.append(f"""    <div class="q" data-correct="{q['ans']}">
+        rows.append(f"""    <div class="q" id="{uid}-p{i}" data-correct="{q['ans']}">
       <p class="qt">{i}. {q['q']}</p>
       <div class="opts">{btns}</div>
       {fbs}
@@ -144,13 +144,8 @@ def registro(u: dict) -> str:
     return f"""
 <section class="sec" id="{u['id']}-registro" data-block="registro" data-title="Registro de errores">
   <h2>Registro de errores</h2>
-  <p>Cada pregunta que falles (aquí, en la guía oficial o en un simulacro) va a una tabla en tu cuaderno con estas columnas. Repásala el día antes del módulo {u.get("module", 2)}.</p>
-  <div class="formulas"><table><thead><tr><th>Columna</th><th>Qué anotar</th><th>Ejemplo</th></tr></thead>
-  <tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Tabla de errores</th></tr>
-   <tr><td>Fuente</td><td>Dónde estaba la pregunta</td><td>{u['registro_ej'][0]}</td></tr>
-   <tr><td>Tema</td><td>Sección de esta unidad</td><td>{u['registro_ej'][1]}</td></tr>
-   <tr><td>Causa</td><td>Concepto, cálculo, lectura del enunciado o tiempo</td><td>{u['registro_ej'][2]}</td></tr>
-   <tr><td>Regla</td><td>La frase que te evita repetirlo</td><td>{u['registro_ej'][3]}</td></tr></tbody></table></div>
+  <p>Lo que falles en este ramo, aquí o en el diagnóstico y los simulacros, se anota solo. Agrégale la causa y una regla corta que te evite repetirlo. Las preguntas de guías oficiales se anotan en tu cuaderno. Todos los ramos juntos están en el <a href="#e01">registro completo</a>.</p>
+  <div class="err-log" data-unit="{u['id']}"></div>
 </section>"""
 
 

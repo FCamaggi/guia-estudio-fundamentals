@@ -6,6 +6,7 @@
   var steps = {};
   try { steps = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { steps = {}; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(steps)); } catch (e) { /* storage blocked */ } }
+  window.Guide.live(KEY, steps);
   window.Guide.onMount(function (root, first) {
     if (first) init(root);
   });

@@ -184,52 +184,52 @@
       <div class="eb-btns"><button type="button" class="sim-start primary">Iniciar</button><button type="button" class="sim-reset">Reiniciar</button></div></div>
   </div>
   <div class="quiz" id="u03-quiz-1">
-    <div class="q" data-correct="a">
+    <div class="q" id="u03-p1" data-correct="a">
       <p class="qt">1. ¿Cuál es el rango de $\begin{pmatrix}1 & 2 & 3\\ 2 & 4 & 6\\ 1 & 0 & 1\end{pmatrix}$?</p>
       <div class="opts"><button type="button" data-o="a"><b>a)</b> 2</button><button type="button" data-o="b"><b>b)</b> 3</button><button type="button" data-o="c"><b>c)</b> 1</button><button type="button" data-o="d"><b>d)</b> 0</button></div>
       <p class="fb" data-o="a">Correcta: la segunda fila es el doble de la primera y la tercera no es múltiplo de la primera.</p><p class="fb" data-o="b">Las dos primeras filas son dependientes.</p><p class="fb" data-o="c">Las filas 1 y 3 no son proporcionales.</p><p class="fb" data-o="d">Solo la matriz nula tiene rango 0.</p>
     </div>
-    <div class="q" data-correct="a">
+    <div class="q" id="u03-p2" data-correct="a">
       <p class="qt">2. El sistema $x + 2y = 3$, $2x + 4y = k$ no tiene solución cuando:</p>
       <div class="opts"><button type="button" data-o="a"><b>a)</b> k ≠ 6</button><button type="button" data-o="b"><b>b)</b> k = 6</button><button type="button" data-o="c"><b>c)</b> k = 0</button><button type="button" data-o="d"><b>d)</b> nunca</button></div>
       <p class="fb" data-o="a">Correcta: las rectas son paralelas y solo coinciden si k = 6.</p><p class="fb" data-o="b">Con k = 6 son la misma recta: infinitas soluciones.</p><p class="fb" data-o="c">Con k = 0 tampoco hay solución, pero no es el único caso.</p><p class="fb" data-o="d">Para k distinto de 6 no hay solución.</p>
     </div>
-    <div class="q" data-correct="a">
+    <div class="q" id="u03-p3" data-correct="a">
       <p class="qt">3. ¿Cuánto vale el determinante de $\begin{pmatrix}2 & 5 & 7\\ 0 & -1 & 4\\ 0 & 0 & 3\end{pmatrix}$?</p>
       <div class="opts"><button type="button" data-o="a"><b>a)</b> −6</button><button type="button" data-o="b"><b>b)</b> 6</button><button type="button" data-o="c"><b>c)</b> −30</button><button type="button" data-o="d"><b>d)</b> 4</button></div>
       <p class="fb" data-o="a">Correcta: es triangular, así que es $2 \cdot (-1) \cdot 3$.</p><p class="fb" data-o="b">Pierde el signo de −1.</p><p class="fb" data-o="c">Multiplica también los elementos fuera de la diagonal.</p><p class="fb" data-o="d">Suma la diagonal (es la traza).</p>
     </div>
-    <div class="q" data-correct="a">
+    <div class="q" id="u03-p4" data-correct="a">
       <p class="qt">4. A y B son 2x2 con $\det A = 4$ y $\det B = 0{,}5$. ¿Cuánto vale $\det(A^{-1}B)$?</p>
       <div class="opts"><button type="button" data-o="a"><b>a)</b> 0,125</button><button type="button" data-o="b"><b>b)</b> 2</button><button type="button" data-o="c"><b>c)</b> 8</button><button type="button" data-o="d"><b>d)</b> −2</button></div>
       <p class="fb" data-o="a">Correcta: $(1/4)(0{,}5) = 0{,}125$.</p><p class="fb" data-o="b">Es $\det(AB)$.</p><p class="fb" data-o="c">Es $\det A / \det B$.</p><p class="fb" data-o="d">La inversa no cambia el signo.</p>
     </div>
-    <div class="q" data-correct="a">
+    <div class="q" id="u03-p5" data-correct="a">
       <p class="qt">5. Para matrices cuadradas A y B del mismo tamaño, ¿cuál afirmación es siempre verdadera?</p>
       <div class="opts"><button type="button" data-o="a"><b>a)</b> $\det(A^T) = \det A$</button><button type="button" data-o="b"><b>b)</b> $AB = BA$</button><button type="button" data-o="c"><b>c)</b> $\det(A + B) = \det A + \det B$</button><button type="button" data-o="d"><b>d)</b> $(AB)^{-1} = A^{-1}B^{-1}$</button></div>
       <p class="fb" data-o="a">Correcta: transponer no cambia el determinante.</p><p class="fb" data-o="b">El producto de matrices no es conmutativo en general.</p><p class="fb" data-o="c">El determinante no es lineal en la suma.</p><p class="fb" data-o="d">El orden se invierte: $B^{-1}A^{-1}$.</p>
     </div>
-    <div class="q" data-correct="a">
+    <div class="q" id="u03-p6" data-correct="a">
       <p class="qt">6. ¿Los vectores $(1,0,1)$, $(0,1,1)$ y $(1,1,2)$ forman una base de $\mathbb R^3$?</p>
       <div class="opts"><button type="button" data-o="a"><b>a)</b> No, porque el tercero es la suma de los dos primeros.</button><button type="button" data-o="b"><b>b)</b> Sí, porque son 3 vectores en $\mathbb R^3$.</button><button type="button" data-o="c"><b>c)</b> Sí, porque ninguno es múltiplo de otro.</button><button type="button" data-o="d"><b>d)</b> No, porque tienen componentes repetidas.</button></div>
       <p class="fb" data-o="a">Correcta: son dependientes y el determinante de la matriz que forman es 0.</p><p class="fb" data-o="b">Tres vectores no bastan: tienen que ser independientes.</p><p class="fb" data-o="c">Que no sean múltiplos de a pares no asegura independencia.</p><p class="fb" data-o="d">Las componentes repetidas no importan.</p>
     </div>
-    <div class="q" data-correct="a">
+    <div class="q" id="u03-p7" data-correct="a">
       <p class="qt">7. ¿Cuál es la matriz canónica de la rotación de 90° en sentido antihorario en $\mathbb R^2$?</p>
       <div class="opts"><button type="button" data-o="a"><b>a)</b> $\begin{pmatrix}0 & -1\\ 1 & 0\end{pmatrix}$</button><button type="button" data-o="b"><b>b)</b> $\begin{pmatrix}0 & 1\\ -1 & 0\end{pmatrix}$</button><button type="button" data-o="c"><b>c)</b> $\begin{pmatrix}1 & 0\\ 0 & -1\end{pmatrix}$</button><button type="button" data-o="d"><b>d)</b> $\begin{pmatrix}-1 & 0\\ 0 & -1\end{pmatrix}$</button></div>
       <p class="fb" data-o="a">Correcta: $\mathbf e_1 \mapsto (0,1)$ y $\mathbf e_2 \mapsto (-1,0)$.</p><p class="fb" data-o="b">Es la rotación en sentido horario.</p><p class="fb" data-o="c">Es la reflexión respecto del eje X.</p><p class="fb" data-o="d">Es la rotación de 180°.</p>
     </div>
-    <div class="q" data-correct="a">
+    <div class="q" id="u03-p8" data-correct="a">
       <p class="qt">8. ¿Cuáles son los valores propios de $\begin{pmatrix}3 & 1\\ 0 & -2\end{pmatrix}$?</p>
       <div class="opts"><button type="button" data-o="a"><b>a)</b> 3 y −2</button><button type="button" data-o="b"><b>b)</b> 3 y 1</button><button type="button" data-o="c"><b>c)</b> 1 y −6</button><button type="button" data-o="d"><b>d)</b> 3 y 2</button></div>
       <p class="fb" data-o="a">Correcta: en una triangular son los elementos de la diagonal.</p><p class="fb" data-o="b">Toma la primera fila.</p><p class="fb" data-o="c">Son la traza y el determinante, no los valores propios.</p><p class="fb" data-o="d">Pierde el signo.</p>
     </div>
-    <div class="q" data-correct="a">
+    <div class="q" id="u03-p9" data-correct="a">
       <p class="qt">9. ¿Cuál de estas matrices es definida positiva?</p>
       <div class="opts"><button type="button" data-o="a"><b>a)</b> $\begin{pmatrix}2 & 1\\ 1 & 2\end{pmatrix}$</button><button type="button" data-o="b"><b>b)</b> $\begin{pmatrix}1 & 2\\ 2 & 1\end{pmatrix}$</button><button type="button" data-o="c"><b>c)</b> $\begin{pmatrix}0 & 1\\ 1 & 0\end{pmatrix}$</button><button type="button" data-o="d"><b>d)</b> $\begin{pmatrix}-1 & 0\\ 0 & 2\end{pmatrix}$</button></div>
       <p class="fb" data-o="a">Correcta: valores propios 1 y 3, o bien $a = 2 &gt; 0$ y $\det = 3 &gt; 0$.</p><p class="fb" data-o="b">Su determinante es −3: tiene un valor propio negativo.</p><p class="fb" data-o="c">Valores propios 1 y −1.</p><p class="fb" data-o="d">Tiene un valor propio negativo en la diagonal.</p>
     </div>
-    <div class="q" data-correct="a">
+    <div class="q" id="u03-p10" data-correct="a">
       <p class="qt">10. Una matriz A de 3x5 tiene rango 3. ¿Cuál es la dimensión de su espacio nulo?</p>
       <div class="opts"><button type="button" data-o="a"><b>a)</b> 2</button><button type="button" data-o="b"><b>b)</b> 3</button><button type="button" data-o="c"><b>c)</b> 0</button><button type="button" data-o="d"><b>d)</b> 5</button></div>
       <p class="fb" data-o="a">Correcta: rango + nulidad = número de columnas = 5.</p><p class="fb" data-o="b">Es el rango.</p><p class="fb" data-o="c">Solo si el rango fuera 5, imposible con 3 filas.</p><p class="fb" data-o="d">Es el número de columnas.</p>
@@ -239,13 +239,8 @@
 
 <section class="sec" id="u03-registro" data-block="registro" data-title="Registro de errores">
   <h2>Registro de errores</h2>
-  <p>Cada pregunta que falles (aquí, en la guía oficial o en un simulacro) va a una tabla en tu cuaderno con estas columnas. Repásala el día antes del módulo 1.</p>
-  <div class="formulas"><table><thead><tr><th>Columna</th><th>Qué anotar</th><th>Ejemplo</th></tr></thead>
-  <tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Tabla de errores</th></tr>
-   <tr><td>Fuente</td><td>Dónde estaba la pregunta</td><td>Guía 1'2027 P9</td></tr>
-   <tr><td>Tema</td><td>Sección de esta unidad</td><td>Determinantes</td></tr>
-   <tr><td>Causa</td><td>Concepto, cálculo, lectura del enunciado o tiempo</td><td>Concepto: puse det(2A) = 2 det(A)</td></tr>
-   <tr><td>Regla</td><td>La frase que te evita repetirlo</td><td>Al multiplicar una matriz n×n por k, el determinante se multiplica por kⁿ</td></tr></tbody></table></div>
+  <p>Lo que falles en este ramo, aquí o en el diagnóstico y los simulacros, se anota solo. Agrégale la causa y una regla corta que te evite repetirlo. Las preguntas de guías oficiales se anotan en tu cuaderno. Todos los ramos juntos están en el <a href="#e01">registro completo</a>.</p>
+  <div class="err-log" data-unit="u03"></div>
 </section>
 
 <section class="sec" id="u03-formulas" data-block="formulas" data-title="Tarjeta de fórmulas">

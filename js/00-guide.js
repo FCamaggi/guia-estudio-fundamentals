@@ -12,6 +12,17 @@
    Without #guide-data (single-fragment preview) hooks run once on <main>. */
 (function () {
   "use strict";
+  // Deep update in place: modules hold references to nested objects.
+  function adopt(to, from) {
+    function isObj(v) { return v && typeof v === "object" && !Array.isArray(v); }
+    Object.keys(to).forEach(function (k) {
+      if (k in from) return;
+      if (isObj(to[k])) adopt(to[k], {}); else delete to[k];
+    });
+    Object.keys(from).forEach(function (k) {
+      if (isObj(from[k]) && isObj(to[k])) adopt(to[k], from[k]); else to[k] = from[k];
+    });
+  }
   document.documentElement.classList.add("js");
 
   var hooks = [];
@@ -19,7 +30,16 @@
     data: null,
     current: null,
     onMount: function (fn) { hooks.push(fn); },
-    unitOf: function (id) { return Guide.data && Guide.data.ids[id]; }
+    unitOf: function (id) { return Guide.data && Guide.data.ids[id]; },
+    typeset: function (els) { return typeset(els); },
+    readingAnchor: function () { return readingAnchor(); },
+    // Keeps a module's in-memory copy of a localStorage key current when another tab or the sync writes it.
+    live: function (key, obj) {
+      window.addEventListener("storage", function (e) {
+        if (e.key !== key) return;
+        try { adopt(obj, JSON.parse(localStorage.getItem(key) || "{}")); } catch (err) { /* corrupt: keep memory */ }
+      });
+    }
   });
 
   /* ---------- Lazy MathJax ---------- */

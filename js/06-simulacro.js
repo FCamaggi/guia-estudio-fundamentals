@@ -129,6 +129,8 @@
     paintScore();
   }
 
+  window.Simulacro = { setup: setup }; // reused by js/15-ensayo.js
+
   // The unit stays in memory when hidden, so a running timer keeps counting.
   window.Guide.onMount(function (root, first) {
     if (first) root.querySelectorAll(".simulacro").forEach(setup);

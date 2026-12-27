@@ -7,6 +7,13 @@
     "block": "0 · Antes de estudiar"
   },
   {
+    "id": "d01",
+    "num": "D",
+    "title": "Diagnóstico inicial",
+    "file": "d01-diagnostico.html",
+    "block": "0 · Antes de estudiar"
+  },
+  {
     "id": "u01",
     "num": "C1-3",
     "title": "Cálculo I, II y III",
@@ -124,6 +131,20 @@
     "title": "Simulacro M3 Ingeniería 2",
     "file": "s06-simulacro-m3-2.html",
     "block": "E · Simulacros"
+  },
+  {
+    "id": "e01",
+    "num": "ERR",
+    "title": "Registro de errores",
+    "file": "e01-registro-errores.html",
+    "block": "A · Apoyo"
+  },
+  {
+    "id": "e02",
+    "num": "SAB",
+    "title": "Ensayo del sábado",
+    "file": "e02-ensayo-sabado.html",
+    "block": "A · Apoyo"
   },
   {
     "id": "a01",

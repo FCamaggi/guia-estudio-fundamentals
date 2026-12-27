@@ -243,22 +243,22 @@ print(c.saldo + d.saldo)</code></p>
       <div class="eb-btns"><button type="button" class="sim-start primary">Iniciar</button><button type="button" class="sim-reset">Reiniciar</button></div></div>
   </div>
   <div class="quiz" id="u10-quiz-1">
-    <div class="q" data-correct="a">
+    <div class="q" id="u10-p1" data-correct="a">
       <p class="qt">1. Después de <code>x = 7 / 7</code>, ¿de qué tipo es x?</p>
       <div class="opts"><button type="button" data-o="a"><b>a)</b> <code>float</code></button><button type="button" data-o="b"><b>b)</b> <code>int</code></button><button type="button" data-o="c"><b>c)</b> <code>bool</code></button><button type="button" data-o="d"><b>d)</b> <code>str</code></button></div>
       <p class="fb" data-o="a">Correcta: / siempre devuelve float (1.0).</p><p class="fb" data-o="b">Para obtener int se usa //.</p><p class="fb" data-o="c">Solo las comparaciones dan bool.</p><p class="fb" data-o="d">No hay comillas.</p>
     </div>
-    <div class="q" data-correct="a">
+    <div class="q" id="u10-p2" data-correct="a">
       <p class="qt">2. ¿Qué imprime <code>print(2 + 3 * 2 ** 2)</code>?</p>
       <div class="opts"><button type="button" data-o="a"><b>a)</b> 14</button><button type="button" data-o="b"><b>b)</b> 100</button><button type="button" data-o="c"><b>c)</b> 20</button><button type="button" data-o="d"><b>d)</b> 38</button></div>
       <p class="fb" data-o="a">Correcta: 2 ** 2 = 4, 3 · 4 = 12, 2 + 12 = 14.</p><p class="fb" data-o="b">Evalúa de izquierda a derecha: (2 + 3) · 2 elevado a 2.</p><p class="fb" data-o="c">Hace (2 + 3) · 2 ** 2.</p><p class="fb" data-o="d">Calcula (3 · 2) ** 2 = 36 y después suma 2.</p>
     </div>
-    <div class="q" data-correct="a">
+    <div class="q" id="u10-p3" data-correct="a">
       <p class="qt">3. ¿Qué imprime <code>print(5 &gt; 3 and not (2 == 2))</code>?</p>
       <div class="opts"><button type="button" data-o="a"><b>a)</b> <code>False</code></button><button type="button" data-o="b"><b>b)</b> <code>True</code></button><button type="button" data-o="c"><b>c)</b> <code>None</code></button><button type="button" data-o="d"><b>d)</b> Error de sintaxis</button></div>
       <p class="fb" data-o="a">Correcta: True and not True es True and False.</p><p class="fb" data-o="b">Olvida el not.</p><p class="fb" data-o="c">Una expresión lógica da True o False.</p><p class="fb" data-o="d">La sintaxis es correcta.</p>
     </div>
-    <div class="q" data-correct="a">
+    <div class="q" id="u10-p4" data-correct="a">
       <p class="qt">4. ¿Qué imprime este código?<code class="cb">n = 10
 c = 0
 while n &gt; 1:
@@ -268,36 +268,36 @@ print(c)</code></p>
       <div class="opts"><button type="button" data-o="a"><b>a)</b> 3</button><button type="button" data-o="b"><b>b)</b> 4</button><button type="button" data-o="c"><b>c)</b> 5</button><button type="button" data-o="d"><b>d)</b> Nunca termina</button></div>
       <p class="fb" data-o="a">Correcta: n pasa por 5, 2 y 1.</p><p class="fb" data-o="b">Cuenta una vuelta extra con n = 1, pero la condición es n > 1.</p><p class="fb" data-o="c">Divide de a uno o cuenta mal.</p><p class="fb" data-o="d">n baja en cada vuelta.</p>
     </div>
-    <div class="q" data-correct="a">
+    <div class="q" id="u10-p5" data-correct="a">
       <p class="qt">5. ¿Qué pasa al ejecutar este programa?<code class="cb">print(1 / 0)
 if x = 3:
     print(x)</code></p>
       <div class="opts"><button type="button" data-o="a"><b>a)</b> SyntaxError en la línea 2, sin imprimir nada.</button><button type="button" data-o="b"><b>b)</b> ZeroDivisionError en la línea 1.</button><button type="button" data-o="c"><b>c)</b> NameError en la línea 2, porque x no está definida.</button><button type="button" data-o="d"><b>d)</b> Imprime infinito y después falla la línea 2.</button></div>
       <p class="fb" data-o="a">Correcta: Python revisa la sintaxis de todo el archivo antes de ejecutar.</p><p class="fb" data-o="b">La línea 1 nunca llega a ejecutarse.</p><p class="fb" data-o="c">Antes de buscar x, falla la sintaxis de = en el if.</p><p class="fb" data-o="d">Python no imprime infinito al dividir por cero.</p>
     </div>
-    <div class="q" data-correct="a">
+    <div class="q" id="u10-p6" data-correct="a">
       <p class="qt">6. ¿Qué imprime <code>print(len(&quot;a,b,,c&quot;.split(&quot;,&quot;)))</code>?</p>
       <div class="opts"><button type="button" data-o="a"><b>a)</b> 4</button><button type="button" data-o="b"><b>b)</b> 3</button><button type="button" data-o="c"><b>c)</b> 5</button><button type="button" data-o="d"><b>d)</b> 6</button></div>
       <p class="fb" data-o="a">Correcta: queda ['a', 'b', '', 'c'], con un string vacío entre las dos comas.</p><p class="fb" data-o="b">Olvida el string vacío.</p><p class="fb" data-o="c">Cuenta las comas más uno de más.</p><p class="fb" data-o="d">Es el largo del string original.</p>
     </div>
-    <div class="q" data-correct="a">
+    <div class="q" id="u10-p7" data-correct="a">
       <p class="qt">7. ¿Qué lista produce <code>[x * x for x in range(5) if x % 2 == 1]</code>?</p>
       <div class="opts"><button type="button" data-o="a"><b>a)</b> [1, 9]</button><button type="button" data-o="b"><b>b)</b> [0, 4, 16]</button><button type="button" data-o="c"><b>c)</b> [1, 9, 25]</button><button type="button" data-o="d"><b>d)</b> [1, 3]</button></div>
       <p class="fb" data-o="a">Correcta: los impares 1 y 3 al cuadrado.</p><p class="fb" data-o="b">Son los pares.</p><p class="fb" data-o="c">Incluye el 5, que range(5) no tiene.</p><p class="fb" data-o="d">No los eleva al cuadrado.</p>
     </div>
-    <div class="q" data-correct="a">
+    <div class="q" id="u10-p8" data-correct="a">
       <p class="qt">8. ¿Qué imprime este código?<code class="cb">d = {&quot;a&quot;: 1}
 d[&quot;b&quot;] = d.get(&quot;a&quot;, 0) + 5
 print(d[&quot;b&quot;])</code></p>
       <div class="opts"><button type="button" data-o="a"><b>a)</b> 6</button><button type="button" data-o="b"><b>b)</b> 5</button><button type="button" data-o="c"><b>c)</b> KeyError</button><button type="button" data-o="d"><b>d)</b> 1</button></div>
       <p class="fb" data-o="a">Correcta: d.get('a', 0) es 1 porque la clave existe.</p><p class="fb" data-o="b">Usa el valor por defecto 0, que solo aplica si la clave no está.</p><p class="fb" data-o="c">get nunca lanza KeyError; y 'b' se crea antes de leerla.</p><p class="fb" data-o="d">Es d['a'].</p>
     </div>
-    <div class="q" data-correct="a">
+    <div class="q" id="u10-p9" data-correct="a">
       <p class="qt">9. El rango B1:B8 tiene 5 celdas con números, 2 con texto y 1 vacía. ¿Qué devuelve <code>=CONTARA(B1:B8)</code>?</p>
       <div class="opts"><button type="button" data-o="a"><b>a)</b> 7</button><button type="button" data-o="b"><b>b)</b> 5</button><button type="button" data-o="c"><b>c)</b> 8</button><button type="button" data-o="d"><b>d)</b> 2</button></div>
       <p class="fb" data-o="a">Correcta: cuenta las no vacías.</p><p class="fb" data-o="b">Es lo que devuelve CONTAR.</p><p class="fb" data-o="c">La vacía no se cuenta.</p><p class="fb" data-o="d">Son solo los textos.</p>
     </div>
-    <div class="q" data-correct="a">
+    <div class="q" id="u10-p10" data-correct="a">
       <p class="qt">10. ¿Qué devuelve <code>=IZQUIERDA(&quot;Santiago&quot;;3)&amp;&quot;-&quot;&amp;LARGO(&quot;Chile&quot;)</code>?</p>
       <div class="opts"><button type="button" data-o="a"><b>a)</b> San-5</button><button type="button" data-o="b"><b>b)</b> ago-5</button><button type="button" data-o="c"><b>c)</b> San-Chile</button><button type="button" data-o="d"><b>d)</b> San5</button></div>
       <p class="fb" data-o="a">Correcta: tres primeras letras, un guion y el largo de Chile.</p><p class="fb" data-o="b">Eso sería DERECHA.</p><p class="fb" data-o="c">LARGO devuelve un número.</p><p class="fb" data-o="d">Falta el guion que se concatena.</p>
@@ -307,13 +307,8 @@ print(d[&quot;b&quot;])</code></p>
 
 <section class="sec" id="u10-registro" data-block="registro" data-title="Registro de errores">
   <h2>Registro de errores</h2>
-  <p>Cada pregunta que falles (aquí, en la guía oficial o en un simulacro) va a una tabla en tu cuaderno con estas columnas. Repásala el día antes del módulo 3.</p>
-  <div class="formulas"><table><thead><tr><th>Columna</th><th>Qué anotar</th><th>Ejemplo</th></tr></thead>
-  <tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Tabla de errores</th></tr>
-   <tr><td>Fuente</td><td>Dónde estaba la pregunta</td><td>Guía 2'2026 P48</td></tr>
-   <tr><td>Tema</td><td>Sección de esta unidad</td><td>Control de flujo</td></tr>
-   <tr><td>Causa</td><td>Concepto, cálculo, lectura del enunciado o tiempo</td><td>Lectura: no vi que el return estaba dentro del for externo</td></tr>
-   <tr><td>Regla</td><td>La frase que te evita repetirlo</td><td>Antes de contar iteraciones, marca con el dedo dónde termina cada bloque por su sangría</td></tr></tbody></table></div>
+  <p>Lo que falles en este ramo, aquí o en el diagnóstico y los simulacros, se anota solo. Agrégale la causa y una regla corta que te evite repetirlo. Las preguntas de guías oficiales se anotan en tu cuaderno. Todos los ramos juntos están en el <a href="#e01">registro completo</a>.</p>
+  <div class="err-log" data-unit="u10"></div>
 </section>
 
 <section class="sec" id="u10-formulas" data-block="formulas" data-title="Tarjeta de fórmulas">

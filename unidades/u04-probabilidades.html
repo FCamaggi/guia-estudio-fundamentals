@@ -185,52 +185,52 @@
       <div class="eb-btns"><button type="button" class="sim-start primary">Iniciar</button><button type="button" class="sim-reset">Reiniciar</button></div></div>
   </div>
   <div class="quiz" id="u04-quiz-1">
-    <div class="q" data-correct="a">
+    <div class="q" id="u04-p1" data-correct="a">
       <p class="qt">1. Una variable continua W tiene densidad $f(w) = 3w^2$ para $0 &lt; w &lt; 1$. ¿Cuál es $E[W]$?</p>
       <div class="opts"><button type="button" data-o="a"><b>a)</b> 0,75</button><button type="button" data-o="b"><b>b)</b> 0,50</button><button type="button" data-o="c"><b>c)</b> 1,00</button><button type="button" data-o="d"><b>d)</b> 0,33</button></div>
       <p class="fb" data-o="a">Correcta: $\int_0^1 3w^3\,dw = 3/4$.</p><p class="fb" data-o="b">Es el punto medio del soporte, que sería la esperanza de una uniforme.</p><p class="fb" data-o="c">Es la integral de la densidad, no de $w f(w)$.</p><p class="fb" data-o="d">Es $\int_0^1 w^2\,dw$, sin el 3.</p>
     </div>
-    <div class="q" data-correct="a">
+    <div class="q" id="u04-p2" data-correct="a">
       <p class="qt">2. Una variable discreta toma los valores 0, 1 y 2 con probabilidades 0,2, 0,5 y 0,3. ¿Cuál es su varianza?</p>
       <div class="opts"><button type="button" data-o="a"><b>a)</b> 0,49</button><button type="button" data-o="b"><b>b)</b> 1,70</button><button type="button" data-o="c"><b>c)</b> 0,70</button><button type="button" data-o="d"><b>d)</b> 1,10</button></div>
       <p class="fb" data-o="a">Correcta: $E = 1{,}1$, $E[X^2] = 1{,}7$, $V = 1{,}7 - 1{,}21 = 0{,}49$.</p><p class="fb" data-o="b">Es $E[X^2]$, falta restar $E[X]^2$.</p><p class="fb" data-o="c">Es la desviación estándar.</p><p class="fb" data-o="d">Es la esperanza.</p>
     </div>
-    <div class="q" data-correct="a">
+    <div class="q" id="u04-p3" data-correct="a">
       <p class="qt">3. El 20 % de los clientes de una tienda paga con efectivo. Si llegan 5 clientes independientes, ¿cuál es la probabilidad de que exactamente uno pague con efectivo?</p>
       <div class="opts"><button type="button" data-o="a"><b>a)</b> 0,410</button><button type="button" data-o="b"><b>b)</b> 0,200</button><button type="button" data-o="c"><b>c)</b> 0,328</button><button type="button" data-o="d"><b>d)</b> 0,737</button></div>
       <p class="fb" data-o="a">Correcta: $5 \times 0{,}2 \times 0{,}8^4 = 0{,}4096$.</p><p class="fb" data-o="b">Es p, sin el modelo binomial.</p><p class="fb" data-o="c">Es la probabilidad de que ninguno pague con efectivo.</p><p class="fb" data-o="d">Es la probabilidad de que a lo más uno pague con efectivo.</p>
     </div>
-    <div class="q" data-correct="a">
+    <div class="q" id="u04-p4" data-correct="a">
       <p class="qt">4. El tiempo de un trámite es normal con media 70 min y desviación estándar 8 min. ¿Qué tiempo es superado solo por el 5 % de los trámites?</p>
       <div class="opts"><button type="button" data-o="a"><b>a)</b> 83,2 min</button><button type="button" data-o="b"><b>b)</b> 85,7 min</button><button type="button" data-o="c"><b>c)</b> 78,0 min</button><button type="button" data-o="d"><b>d)</b> 56,8 min</button></div>
       <p class="fb" data-o="a">Correcta: $70 + 1{,}645 \times 8 = 83{,}2$.</p><p class="fb" data-o="b">Usa 1,96, que deja 2,5 % en cada cola.</p><p class="fb" data-o="c">Usa z = 1.</p><p class="fb" data-o="d">Es el percentil 5, en la cola izquierda.</p>
     </div>
-    <div class="q" data-correct="a">
+    <div class="q" id="u04-p5" data-correct="a">
       <p class="qt">5. Con $n = 25$ datos de una normal con $\sigma = 10$ conocida, la media muestral es 40. ¿Cuál es el intervalo de 95 % de confianza para $\mu$?</p>
       <div class="opts"><button type="button" data-o="a"><b>a)</b> [36,1 ; 43,9]</button><button type="button" data-o="b"><b>b)</b> [20,4 ; 59,6]</button><button type="button" data-o="c"><b>c)</b> [36,7 ; 43,3]</button><button type="button" data-o="d"><b>d)</b> [35,9 ; 44,1]</button></div>
       <p class="fb" data-o="a">Correcta: $40 \pm 1{,}96 \times 10/5$.</p><p class="fb" data-o="b">Olvida dividir por $\sqrt{25}$.</p><p class="fb" data-o="c">Usa 1,645, que es 90 %.</p><p class="fb" data-o="d">Usa t con 24 grados de libertad, pero σ es conocida.</p>
     </div>
-    <div class="q" data-correct="a">
+    <div class="q" id="u04-p6" data-correct="a">
       <p class="qt">6. Una muestra de 16 datos de una normal da $\bar x = 12$ y $s = 4$. ¿Cuál es el intervalo de 95 % de confianza para la media, con $t_{0{,}025;15} = 2{,}131$?</p>
       <div class="opts"><button type="button" data-o="a"><b>a)</b> [9,87 ; 14,13]</button><button type="button" data-o="b"><b>b)</b> [10,04 ; 13,96]</button><button type="button" data-o="c"><b>c)</b> [11,47 ; 12,53]</button><button type="button" data-o="d"><b>d)</b> [3,47 ; 20,53]</button></div>
       <p class="fb" data-o="a">Correcta: $12 \pm 2{,}131 \times 4/4$.</p><p class="fb" data-o="b">Usa z = 1,96 aunque σ es desconocida.</p><p class="fb" data-o="c">Divide s por n en vez de $\sqrt n$.</p><p class="fb" data-o="d">Olvida dividir por $\sqrt n$.</p>
     </div>
-    <div class="q" data-correct="a">
+    <div class="q" id="u04-p7" data-correct="a">
       <p class="qt">7. La densidad conjunta de X e Y es $f(x,y) = 4xy$ en $0 &lt; x &lt; 1$, $0 &lt; y &lt; 1$. ¿Son independientes?</p>
       <div class="opts"><button type="button" data-o="a"><b>a)</b> Sí, porque $f$ es $2x$ por $2y$ y el soporte es un cuadrado.</button><button type="button" data-o="b"><b>b)</b> No, porque $f$ depende de x y de y.</button><button type="button" data-o="c"><b>c)</b> No, porque la covarianza es $E[XY]$.</button><button type="button" data-o="d"><b>d)</b> No se puede saber sin calcular $P(X &lt; Y)$.</button></div>
       <p class="fb" data-o="a">Correcta: las marginales son $2x$ y $2y$ y su producto es la conjunta.</p><p class="fb" data-o="b">Toda conjunta depende de las dos; lo que importa es si se separa en un producto.</p><p class="fb" data-o="c">La covarianza es $E[XY] - E[X]E[Y]$, y aquí vale 0.</p><p class="fb" data-o="d">La independencia se ve en la forma de la densidad.</p>
     </div>
-    <div class="q" data-correct="a">
+    <div class="q" id="u04-p8" data-correct="a">
       <p class="qt">8. Con la densidad $f(x,y) = x + y$ en $(0,1)^2$, ¿cuál es la densidad condicional de Y dado $X = 0{,}5$?</p>
       <div class="opts"><button type="button" data-o="a"><b>a)</b> $0{,}5 + y$, $0 &lt; y &lt; 1$</button><button type="button" data-o="b"><b>b)</b> $(0{,}5 + y)/2$, $0 &lt; y &lt; 1$</button><button type="button" data-o="c"><b>c)</b> $y + \tfrac12 x$, $0 &lt; y &lt; 1$</button><button type="button" data-o="d"><b>d)</b> $2(0{,}5 + y)$, $0 &lt; y &lt; 1$</button></div>
       <p class="fb" data-o="a">Correcta: $f_X(0{,}5) = 0{,}5 + 0{,}5 = 1$, así que la condicional es la conjunta con x = 0,5.</p><p class="fb" data-o="b">Divide por 2 sin calcular la marginal; no integra 1.</p><p class="fb" data-o="c">Mezcla x e y y no fija x.</p><p class="fb" data-o="d">Multiplica en vez de dividir; integra 2.</p>
     </div>
-    <div class="q" data-correct="a">
+    <div class="q" id="u04-p9" data-correct="a">
       <p class="qt">9. Entre la temperatura máxima diaria y el consumo de calefacción de una ciudad se obtiene $r = -0{,}95$. ¿Qué se puede afirmar?</p>
       <div class="opts"><button type="button" data-o="a"><b>a)</b> Hay una relación lineal fuerte: a más temperatura, menos consumo.</button><button type="button" data-o="b"><b>b)</b> La relación es débil porque r es negativo.</button><button type="button" data-o="c"><b>c)</b> La recta explica el 95 % de la variabilidad del consumo.</button><button type="button" data-o="d"><b>d)</b> La temperatura causa la baja del consumo.</button></div>
       <p class="fb" data-o="a">Correcta: |r| cerca de 1 es relación lineal fuerte y el signo da la dirección.</p><p class="fb" data-o="b">El signo indica dirección, no fuerza.</p><p class="fb" data-o="c">Eso lo dice $R^2 = 0{,}9025$, no r.</p><p class="fb" data-o="d">La correlación no prueba causalidad.</p>
     </div>
-    <div class="q" data-correct="a">
+    <div class="q" id="u04-p10" data-correct="a">
       <p class="qt">10. Las fallas de un servidor siguen un proceso de Poisson con tasa 3 por día. ¿Cuál es el valor más cercano a la probabilidad de que en un día haya exactamente 2 fallas?</p>
       <div class="opts"><button type="button" data-o="a"><b>a)</b> 0,224</button><button type="button" data-o="b"><b>b)</b> 0,050</button><button type="button" data-o="c"><b>c)</b> 0,423</button><button type="button" data-o="d"><b>d)</b> 0,149</button></div>
       <p class="fb" data-o="a">Correcta: $e^{-3}\,3^2/2! = 0{,}224$.</p><p class="fb" data-o="b">Es la probabilidad de 0 fallas.</p><p class="fb" data-o="c">Es la probabilidad de a lo más 2 fallas.</p><p class="fb" data-o="d">Es la probabilidad de exactamente 1 falla.</p>
@@ -240,13 +240,8 @@
 
 <section class="sec" id="u04-registro" data-block="registro" data-title="Registro de errores">
   <h2>Registro de errores</h2>
-  <p>Cada pregunta que falles (aquí, en la guía oficial o en un simulacro) va a una tabla en tu cuaderno con estas columnas. Repásala el día antes del módulo 1.</p>
-  <div class="formulas"><table><thead><tr><th>Columna</th><th>Qué anotar</th><th>Ejemplo</th></tr></thead>
-  <tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Tabla de errores</th></tr>
-   <tr><td>Fuente</td><td>Dónde estaba la pregunta</td><td>Guía 2'2026 P14</td></tr>
-   <tr><td>Tema</td><td>Sección de esta unidad</td><td>Intervalos de confianza</td></tr>
-   <tr><td>Causa</td><td>Concepto, cálculo, lectura del enunciado o tiempo</td><td>Cálculo: usé z = 1,96 en un intervalo de 90 %</td></tr>
-   <tr><td>Regla</td><td>La frase que te evita repetirlo</td><td>90 % usa 1,645; 95 % usa 1,96; 99 % usa 2,576</td></tr></tbody></table></div>
+  <p>Lo que falles en este ramo, aquí o en el diagnóstico y los simulacros, se anota solo. Agrégale la causa y una regla corta que te evite repetirlo. Las preguntas de guías oficiales se anotan en tu cuaderno. Todos los ramos juntos están en el <a href="#e01">registro completo</a>.</p>
+  <div class="err-log" data-unit="u04"></div>
 </section>
 
 <section class="sec" id="u04-formulas" data-block="formulas" data-title="Tarjeta de fórmulas">
