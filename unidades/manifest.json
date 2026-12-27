@@ -124,5 +124,12 @@
     "title": "Simulacro M3 Ingeniería 2",
     "file": "s06-simulacro-m3-2.html",
     "block": "E · Simulacros"
+  },
+  {
+    "id": "a01",
+    "num": "IA",
+    "title": "Estudiar con IA gratis",
+    "file": "a01-estudiar-con-ia.html",
+    "block": "A · Apoyo"
   }
 ]

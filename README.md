@@ -4,7 +4,7 @@ Guía interactiva para preparar el Fundamentals (rendición 2027-1: 25 y 26 de f
 
 **Material (guías, pruebas y apuntes):** repositorio `material-fundamentals`.
 
-- `unidades/manifest.json`: orden de unidades (R01, U1 a U11 por ramo, S1 a S6 simulacros por módulo).
+- `unidades/manifest.json`: orden de unidades (R01, U1 a U11 por ramo, S1 a S6 simulacros por módulo, A01 prompts para estudiar con Gemini u OpenRouter).
 - `PLAN.md`: plan semana a semana hasta el examen.
 - `SPEC-PEDAGOGICO.md`: qué debe tener cada unidad y cómo se verifica.
 

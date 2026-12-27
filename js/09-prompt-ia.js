@@ -325,6 +325,8 @@
 
   function say(msg) { status.textContent = msg; }
 
+  window.GuideAI = { blockText: blockText, copyText: copyText }; // reused by js/12-prompts.js
+
   /* ---------- UI ---------- */
   function el(tag, cls, text) {
     var n = document.createElement(tag);

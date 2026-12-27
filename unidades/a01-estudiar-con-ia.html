@@ -1,0 +1,166 @@
+<section class="unit" id="a01" data-num="IA" data-title="Estudiar con IA gratis">
+  <header class="unit-head"><span class="unit-num">IA</span><h1>Estudiar con IA gratis</h1><span class="unit-weight">Gemini u OpenRouter · 5 prompts listos para copiar</span></header>
+
+<section class="sec" id="a01-como" data-title="Cómo usarla">
+  <h2>Cómo usarla</h2>
+  <div class="key"><b>Idea central.</b> La guía enseña y corrige; la IA responde lo que la guía no alcanza a explicar. Primero intenta la pregunta con reloj, después revisa la solución de la guía y solo entonces pregunta por lo que siga sin entenderse.</div>
+  <ol>
+    <li>Elige el ramo en <a href="#a01-prompts">Prompts para copiar</a> y pulsa <b>Copiar prompt</b>. La teoría y las fórmulas de esa unidad se agregan solas cuando el prompt las necesita.</li>
+    <li>Pégalo en un chat nuevo y reemplaza lo que está entre corchetes, como [TEMA].</li>
+    <li>Si la pregunta tiene un gráfico o un circuito, adjunta una foto o captura: sin la figura, la IA la inventa.</li>
+    <li>Abre un chat nuevo para cada tema. En un chat largo la IA empieza a olvidar lo que pegaste al principio.</li>
+  </ol>
+  <p>Para una duda puntual sobre un paso o un párrafo de la guía, usa el botón <b>Preguntar a una IA</b> de la esquina: eliges el bloque con un clic y arma el prompt.</p>
+</section>
+
+<section class="sec" id="a01-donde" data-title="Gemini u OpenRouter">
+  <h2>Gemini u OpenRouter</h2>
+  <p>Para estudiar basta el chat en el navegador. <b>No hace falta una key</b>: solo la piden los programas que se conectan por su cuenta.</p>
+  <table>
+    <thead><tr><th>Dónde</th><th>Cuándo conviene</th><th>Límite gratis</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://gemini.google.com/app" target="_blank" rel="noopener">App de Gemini</a></td><td>Opción principal: acepta fotos de tu desarrollo y muestra bien las fórmulas.</td><td>Se renueva cada 5 horas, con un tope semanal. Lee unos 32 mil tokens por chat: una unidad cabe, la guía entera no.</td></tr>
+      <tr><td><a href="https://aistudio.google.com/" target="_blank" rel="noopener">Google AI Studio</a></td><td>Si se acaba el límite de la app. Elige un modelo Flash.</td><td>Depende del modelo y se ve en <a href="https://aistudio.google.com/rate-limit" target="_blank" rel="noopener">tu panel de límites</a>. El cupo diario se renueva a medianoche, hora del Pacífico.</td></tr>
+      <tr><td><a href="https://openrouter.ai/chat" target="_blank" rel="noopener">OpenRouter</a></td><td>Segunda opinión de otro modelo cuando una respuesta no convence.</td><td>50 mensajes al día con los modelos marcados <i>free</i>; 1000 al día si has comprado 10 créditos o más.</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">Límites revisados el 27 de diciembre de 2026 en la <a href="https://support.google.com/gemini/answer/16275805" target="_blank" rel="noopener">ayuda de Gemini</a>, la <a href="https://aistudio.google.com/docs/pricing" target="_blank" rel="noopener">documentación de AI Studio</a> y la <a href="https://openrouter.ai/docs/faq" target="_blank" rel="noopener">de OpenRouter</a>. Pueden cambiar sin aviso.</p>
+  <div class="why"><b>Qué no pegar.</b> En el nivel gratis de AI Studio, Google puede usar lo que escribes para mejorar sus productos, y en OpenRouter algunos modelos gratis exigen aceptar algo parecido en la configuración de privacidad. No pegues datos personales ni guías oficiales completas: si necesitas ayuda con una pregunta oficial, pega solo esa. Si algún día creas una key, no la guardes en la guía ni en un repositorio.</div>
+</section>
+
+<section class="sec" id="a01-prompts" data-title="Prompts para copiar">
+  <h2>Prompts para copiar</h2>
+  <div class="pr-pick">
+    <label for="a01-ramo">Ramo</label>
+    <select id="a01-ramo">
+      <optgroup label="M1 · Matemáticas" data-modulo="M1 Matemáticas" data-ritmo="5" data-minutos="60" data-reparto="Cálculo I, II y III: 4; Ecuaciones Diferenciales: 2; Álgebra Lineal: 2; Probabilidades y Estadística: 4">
+        <option value="u01">Cálculo I, II y III</option>
+        <option value="u02">Ecuaciones Diferenciales</option>
+        <option value="u03">Álgebra Lineal</option>
+        <option value="u04">Probabilidades y Estadística</option>
+      </optgroup>
+      <optgroup label="M2 · Ciencias" data-modulo="M2 Ciencias" data-ritmo="4,3" data-minutos="52" data-reparto="Química: 3; Dinámica: 3; Termodinámica: 3; Electricidad y Magnetismo: 3">
+        <option value="u05" selected>Química</option>
+        <option value="u06">Dinámica</option>
+        <option value="u07">Termodinámica</option>
+        <option value="u08">Electricidad y Magnetismo</option>
+      </optgroup>
+      <optgroup label="M3 · Ingeniería" data-modulo="M3 Ingeniería" data-ritmo="3,6" data-minutos="43" data-reparto="Economía: 5; Computación (Python y hojas de cálculo): 4; Ética: 3">
+        <option value="u09">Economía</option>
+        <option value="u10">Computación</option>
+        <option value="u11">Ética</option>
+      </optgroup>
+    </select>
+  </div>
+
+  <div class="pr" data-prompt="explicar">
+    <h3>1. Explicar un tema</h3>
+    <p><b>Contexto:</b> la teoría y las fórmulas del ramo se agregan solas. Tú escribes el tema y qué parte no entiendes.</p>
+    <pre>Estoy preparando el Examen de Competencias Fundamentales de Ingeniería UC (alternativas, unos {{RITMO}} minutos por pregunta en este módulo). Ramo: {{RAMO}}.
+
+Quiero entender: [TEMA]
+Lo que no me queda claro: [TU DUDA]
+
+Explícamelo así:
+1. La idea en tres o cuatro frases, sin fórmulas.
+2. La fórmula que se usa, qué significa cada símbolo, sus unidades y cuándo NO se puede usar.
+3. Un ejemplo resuelto del tipo que cabe en {{RITMO}} minutos, con calculadora científica básica (Casio fx-82MS).
+4. El error más común y cómo detectarlo.
+Termina con una pregunta corta para comprobar que entendí y espera mi respuesta antes de seguir.
+
+Usa la notación del material de abajo. Si algo no está en el material, dilo.
+
+{{TEORIA}}</pre>
+  </div>
+
+  <div class="pr" data-prompt="revisar">
+    <h3>2. Revisar mi solución paso a paso</h3>
+    <p><b>Contexto:</b> pega la pregunta con sus alternativas, la respuesta de la pauta y tu desarrollo. Una foto legible de tu cuaderno también sirve.</p>
+    <pre>Revisa mi solución de una pregunta de {{RAMO}} del Examen de Competencias Fundamentales de Ingeniería UC.
+
+PREGUNTA Y ALTERNATIVAS:
+[PEGA LA PREGUNTA]
+
+RESPUESTA DE LA PAUTA:
+[LETRA Y VALOR, O "no la tengo"]
+
+MI DESARROLLO:
+[PEGA TUS PASOS O ADJUNTA LA FOTO]
+
+Primero resuelve la pregunta por tu cuenta, sin mostrármela. Después:
+1. Revisa mis pasos en orden y di de cada uno si está bien.
+2. Detente en el primer paso malo. Explica por qué está mal y si es de concepto, de cálculo o de lectura del enunciado.
+3. Dame una pista para corregirlo, no la solución completa. Espera mi nuevo intento.
+4. Cuando llegue al resultado, muéstrame si había un camino más rápido.
+
+Si tu resultado no coincide con la pauta, dímelo claramente en vez de forzar los números. Si no puedes leer algo de la foto, pregúntame.</pre>
+  </div>
+
+  <div class="pr" data-prompt="generar">
+    <h3>3. Generar 10 preguntas de un ramo</h3>
+    <p><b>Contexto:</b> la teoría del ramo se agrega sola. Para que imiten mejor el formato, puedes pegar al final una o dos preguntas de <b>Práctica cronometrada</b> de la unidad.</p>
+    <pre>Escribe 10 preguntas nuevas de {{RAMO}} con el formato del Examen de Competencias Fundamentales de Ingeniería UC.
+
+Temas: [TODOS LOS DEL MATERIAL, O LOS QUE QUIERAS REFORZAR]
+
+Reglas:
+- 4 alternativas (a, b, c, d) y una sola correcta. Reparte la letra correcta entre las cuatro.
+- Cada una se resuelve en unos {{RITMO}} minutos con una Casio fx-82MS y un formulario.
+- Las alternativas incorrectas salen de errores reales: un signo, una unidad, una fórmula parecida.
+- Dificultad: 3 fáciles, 5 medias y 2 difíciles.
+- No uses figuras. Si hace falta un gráfico, descríbelo con datos.
+- Resuelve cada pregunta antes de mostrarla y descarta las que no tengan una única respuesta correcta.
+
+Muéstrame solo las preguntas numeradas, sin respuestas ni pistas. Yo contesto algo como "1a 2c 3d...". Entonces corrige con una tabla (mi respuesta, la correcta, tema) y explica paso a paso solo las que fallé, incluyendo qué error lleva a la alternativa que marqué.
+
+{{TEORIA}}</pre>
+  </div>
+
+  <div class="pr" data-prompt="modulo">
+    <h3>4. Simular un módulo con reloj</h3>
+    <p><b>Contexto:</b> ninguno; el reparto sale del módulo al que pertenece el ramo elegido. El reloj lo pones tú: un chat no mide el tiempo. Para un módulo completo usa antes los <a href="#s01">simulacros S1 a S6</a>, que traen reloj y soluciones; este prompt sirve para ensayos cortos.</p>
+    <pre>Simula un ensayo corto del módulo {{MODULO}} del Examen de Competencias Fundamentales de Ingeniería UC: 12 preguntas de alternativas en {{MINUTOS}} minutos.
+
+Reparto: {{REPARTO}}.
+
+Reglas:
+- 4 alternativas (a, b, c, d), una sola correcta, sin figuras.
+- Cada una se resuelve en unos {{RITMO}} minutos con una Casio fx-82MS y un formulario.
+- Resuelve cada pregunta antes de mostrarla y descarta las ambiguas.
+- Muestra las 12 juntas, numeradas y agrupadas por ramo, sin respuestas ni pistas.
+- El reloj lo llevo yo. Mientras rindo no me ayudes, aunque te lo pida.
+
+Cuando escriba "TERMINÉ" con mis respuestas y los minutos que usé:
+1. Dame el puntaje total y por ramo. Las incorrectas no descuentan; una en blanco cuenta como incorrecta.
+2. Explica paso a paso las que fallé.
+3. Dime si voy a buen ritmo y qué dos temas debería repasar primero.</pre>
+  </div>
+
+  <div class="pr" data-prompt="errores">
+    <h3>5. Repasar mis errores</h3>
+    <p><b>Contexto:</b> pega las filas de tu <b>Registro de errores</b> (fuente, tema, causa y regla). La teoría del ramo se agrega sola.</p>
+    <pre>Este es mi registro de errores de {{RAMO}} para el Examen de Competencias Fundamentales de Ingeniería UC:
+
+[PEGA TUS FILAS: fuente | tema | causa | regla]
+
+1. Agrupa los errores por causa de fondo y dime cuál me cuesta más puntos.
+2. Revisa mis reglas: corrige las que estén mal o incompletas, usando el material de abajo.
+3. Hazme una pregunta de alternativas por cada error, de a una, con números distintos. Espera mi respuesta antes de corregir y pasar a la siguiente.
+4. Si vuelvo a caer en el mismo error, explícamelo de otra forma y dame otra pregunta parecida.
+5. Al final, resume en 5 líneas lo que debo releer el día antes del examen.
+
+{{TEORIA}}</pre>
+  </div>
+</section>
+
+<section class="sec" id="a01-verificar" data-title="Cuándo no creerle">
+  <h2>Cuándo no creerle</h2>
+  <ul>
+    <li><b>Cálculos:</b> rehace el número final con la Casio. Una IA puede plantear bien y equivocarse al calcular.</li>
+    <li><b>Preguntas inventadas:</b> si ninguna alternativa te da, sospecha de la pregunta. Pide que la resuelva de nuevo sin mirar su respuesta anterior o pruébala en otro modelo.</li>
+    <li><b>Páginas del FE Handbook:</b> no confíes en las que cite la IA. Usa las que indica cada unidad de la guía y búscalas en tu PDF.</li>
+    <li><b>Si contradice a la guía o a la pauta:</b> pídele que muestre el paso exacto donde difieren y revísalo tú. No cambies tu registro hasta entenderlo.</li>
+    <li><b>Si te da siempre la razón:</b> pregunta "¿qué está mal en este desarrollo?" en vez de "¿está bien?".</li>
+  </ul>
+</section>
+</section>
