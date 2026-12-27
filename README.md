@@ -15,7 +15,7 @@ python3 scripts/build_figures.py        # figuras SVG desde figuras/src/
 python3 scripts/build.py                # index.html y dist/guia-examen.html
 ```
 
-Estado (27 dic 2026): las 11 unidades están listas: M1 (Cálculo I, II y III, Ecuaciones Diferenciales, Álgebra Lineal, Probabilidades y Estadística), M2 (Química, Dinámica, Termodinámica, Electricidad y Magnetismo) y M3 (Economía, Computación, Ética). Los 6 simulacros también: S1 y S2 de M1 (30 preguntas, 2 h 30 min), S3 y S4 de M2 (48, 3 h 30 min) y S5 y S6 de M3 (32, 1 h 55 min), con reloj, corrección al final, solución de cada pregunta y total estimado de los tres módulos contra 66 de 110.
+Estado (27 dic 2026): el mapa del examen (R01) y las 11 unidades están listos: M1 (Cálculo I, II y III, Ecuaciones Diferenciales, Álgebra Lineal, Probabilidades y Estadística), M2 (Química, Dinámica, Termodinámica, Electricidad y Magnetismo) y M3 (Economía, Computación, Ética). Los 6 simulacros también: S1 y S2 de M1 (30 preguntas, 2 h 30 min), S3 y S4 de M2 (48, 3 h 30 min) y S5 y S6 de M3 (32, 1 h 55 min), con reloj, corrección al final, solución de cada pregunta y total estimado de los tres módulos contra 66 de 110.
 
 ## Escribir o editar una unidad
 
