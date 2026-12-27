@@ -31,7 +31,22 @@ window.MathJax = {
 <div class="toc-block">0 · Antes de estudiar</div>
 <span class="pending"><span class="n">R</span>Mapa del examen, temario y estrategia · pendiente</span>
 <div class="toc-block">M1 · Matemáticas</div>
-<span class="pending"><span class="n">C1-3</span>Cálculo I, II y III · pendiente</span>
+<div class="toc-unit" data-unit="u01">
+<a class="toc-u" href="#u01" data-unit="u01"><span class="n">C1-3</span>Cálculo I, II y III <span class="up" data-unit-progress="u01"></span></a>
+<a class="sub" href="#u01-mapa">Mapa de la unidad</a>
+<a class="sub" href="#u01-t1">Reconocer el gráfico de una función</a>
+<a class="sub" href="#u01-t2">Derivadas: crecimiento, extremos y concavidad</a>
+<a class="sub" href="#u01-t3">Áreas entre curvas y volúmenes de revolución</a>
+<a class="sub" href="#u01-t4">Integrales impropias y series</a>
+<a class="sub" href="#u01-t5">Rectas y planos en el espacio</a>
+<a class="sub" href="#u01-t6">Integrales dobles: límites, volúmenes y centros de masa</a>
+<a class="sub" href="#u01-t7">Gradiente, derivada direccional y curvas de nivel</a>
+<a class="sub" href="#u01-ejemplos">Preguntas resueltas</a>
+<a class="sub" href="#u01-errores">Trampas típicas</a>
+<a class="sub" href="#u01-practica">Práctica cronometrada</a>
+<a class="sub" href="#u01-registro">Registro de errores</a>
+<a class="sub" href="#u01-formulas">Tarjeta de fórmulas</a>
+</div>
 <span class="pending"><span class="n">EDO</span>Ecuaciones Diferenciales · pendiente</span>
 <span class="pending"><span class="n">AL</span>Álgebra Lineal · pendiente</span>
 <div class="toc-unit" data-unit="u04">
@@ -126,6 +141,275 @@ window.MathJax = {
 <div class="toc-scrim" hidden></div>
 <main id="top">
 <div id="unit-host" tabindex="-1"></div>
+<template id="tpl-u01" data-unit="u01">
+<!-- Generado por scripts/gen_unit.py desde unidades/src/u01.py. Editar el .py, no este archivo. -->
+<section class="unit" id="u01" data-num="C1-3" data-title="Cálculo I, II y III">
+  <header class="unit-head"><span class="unit-num">C1-3</span><h1>Cálculo I, II y III</h1><span class="unit-weight">10 preguntas de 30 en el módulo 1 (Cálculo I 2, Cálculo II 4, Cálculo III 4) · unos 50 minutos</span></header>
+
+<section class="sec" id="u01-mapa" data-block="mapa" data-title="Mapa de la unidad">
+  <h2>Mapa de la unidad</h2>
+  <div class="key"><b>Idea central.</b> Las preguntas de Cálculo del Fundamentals son de reconocer más que de calcular largo: qué gráfico corresponde a una fórmula, dónde es cóncava una función, qué integral representa un área o un volumen, si una integral impropia converge, cuál es la recta o el plano, hacia dónde crece más una función. Muchas veces basta plantear bien y descartar; casi nunca hace falta terminar una integral difícil.</div>
+  <div class="goals"><div class="goals-t">Al terminar deberías poder</div><ul><li>Asociar un gráfico con su fórmula usando intersecciones, asíntotas y monotonía.</li><li>Usar la primera y la segunda derivada para crecimiento, extremos, concavidad e inflexión.</li><li>Plantear áreas entre curvas y volúmenes de revolución, y decidir si una integral impropia o una serie converge.</li><li>Escribir la ecuación de una recta o un plano en el espacio a partir de puntos y vectores.</li><li>Plantear integrales dobles con los límites correctos y calcular volúmenes y centros de masa.</li><li>Calcular el gradiente, la derivada direccional y reconocer curvas de nivel.</li></ul></div>
+  <div class="exam-map"><h3>Qué pregunta el examen</h3><ul><li>Cálculo I (2 preguntas): reconocer el gráfico de una función exponencial, logarítmica o racional; concavidad, extremos o asíntotas.</li><li>Cálculo II (4): área entre curvas o cuál integral la representa, convergencia de una integral impropia o serie, recta o plano en el espacio, volumen de revolución.</li><li>Cálculo III (4): cuál integral doble representa un volumen (orden y límites), centro de masa de una lámina, derivada direccional o dirección de mayor crecimiento, curvas de nivel.</li><li>Para practicar con preguntas oficiales: Guía 1'2027 P1 a P5 y Guía 2'2026 P1 a P5 (en tu repo privado).</li></ul></div>
+  <details class="prereq"><summary>Derivadas e integrales que no conviene buscar</summary><p>$(e^{ax})' = ae^{ax}$, $(\ln x)' = 1/x$, $(x^n)' = nx^{n-1}$, regla del producto y del cociente, regla de la cadena. $\int x^n dx = x^{n+1}/(n+1)$, $\int dx/x = \ln|x|$, $\int e^{ax}dx = e^{ax}/a$, por partes $\int u\,dv = uv - \int v\,du$. Están en el Handbook (Derivatives, p. 48, e Indefinite Integrals, p. 49), pero buscarlas toma tiempo.</p></details>
+</section>
+
+<section class="sec" id="u01-t1" data-block="teoria" data-title="Reconocer el gráfico de una función">
+  <div class="sec-head"><h2>Reconocer el gráfico de una función</h2><button type="button" class="master" data-sec="u01-t1" data-unit="u01" aria-pressed="false">Marcar como dominado</button></div>
+  <p>Cuando la pregunta muestra un gráfico y pide la fórmula, no hace falta graficar las cuatro alternativas: basta revisar tres datos del gráfico contra cada fórmula.</p>
+<ol><li><b>Un punto fácil:</b> ¿pasa por el origen?, ¿cuánto vale en $x = 0$? Evalúa cada alternativa en ese punto.</li>
+<li><b>Asíntotas:</b> una exponencial $a + be^{-x}$ tiende a $a$ cuando $x\to\infty$; un logaritmo $\ln(x - c)$ tiene asíntota vertical en $x = c$ y no tiene asíntota horizontal; una racional $\frac{p(x)}{q(x)}$ tiene asíntotas verticales donde $q = 0$.</li>
+<li><b>Dominio y monotonía:</b> $\ln$ y $\sqrt{\ }$ no existen a la izquierda de cierto punto; si el gráfico sigue hacia $x \to -\infty$, descártalas.</li></ol><div class="eq key"><div class="lbl">Asíntotas</div>$$x = c \text{ vertical si } \lim_{x\to c} f(x) = \pm\infty,\qquad y = L \text{ horizontal si } \lim_{x\to\pm\infty} f(x) = L$$<div class="note">Para una racional con el mismo grado arriba y abajo, $L$ es el cociente de los coeficientes principales: $\frac{2x+1}{x-3} \to 2$.</div></div><div class="why"><b>Atajo:</b> $1 - e^{-x}$ vale 0 en el origen, crece y se acerca a 1; $e^{-x}$ vale 1 y baja a 0; $\ln(x+1)$ vale 0 en el origen pero crece sin límite y no existe para $x \le -1$. Esas tres formas aparecen una y otra vez.</div>
+  <p class="hb"><b>FE Handbook 10.1:</b> Mathematics: Logarithms (p. 35) y Conic Sections (p. 43 a 45) para formas típicas.</p>
+</section>
+<section class="sec" id="u01-t2" data-block="teoria" data-title="Derivadas: crecimiento, extremos y concavidad">
+  <div class="sec-head"><h2>Derivadas: crecimiento, extremos y concavidad</h2><button type="button" class="master" data-sec="u01-t2" data-unit="u01" aria-pressed="false">Marcar como dominado</button></div>
+  <ul><li>$f' &gt; 0$: crece; $f' &lt; 0$: decrece. Un punto crítico ($f' = 0$) es máximo si $f'$ pasa de + a −, mínimo si pasa de − a +.</li>
+<li>$f'' &gt; 0$: cóncava hacia arriba (forma de U); $f'' &lt; 0$: cóncava hacia abajo. Un punto de inflexión es donde $f''$ cambia de signo.</li>
+<li>Criterio de la segunda derivada: si $f'(c) = 0$ y $f''(c) &lt; 0$, es máximo local; si $f''(c) &gt; 0$, mínimo local.</li></ul><div class="eq key"><div class="lbl">Reglas que más se usan</div>$$(uv)' = u'v + uv',\qquad \left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2},\qquad \big(f(g(x))\big)' = f'(g(x))\,g'(x)$$</div><p><b>Ejemplo de forma:</b> para $g(x) = \frac{\ln x}{x}$, $g'' = \frac{2\ln x - 3}{x^3}$, que cambia de signo en $\ln x = 3/2$, o sea $x = e^{3/2}$. Factorizar la segunda derivada y estudiar el signo de cada factor es más rápido que probar puntos.</p>
+<div class="why"><b>Cuidado:</b> $f'' = 0$ en un punto no basta para que sea inflexión: tiene que cambiar de signo. $f(x) = x^4$ tiene $f''(0) = 0$ y no tiene inflexión.</div>
+  <p class="hb"><b>FE Handbook 10.1:</b> Differential Calculus: Test for a Maximum, Minimum y Point of Inflection (p. 45) y tabla de Derivatives (p. 48).</p>
+</section>
+<section class="sec" id="u01-t3" data-block="teoria" data-title="Áreas entre curvas y volúmenes de revolución">
+  <div class="sec-head"><h2>Áreas entre curvas y volúmenes de revolución</h2><button type="button" class="master" data-sec="u01-t3" data-unit="u01" aria-pressed="false">Marcar como dominado</button></div>
+  <p>Para el área entre dos curvas: (1) encuentra dónde se cortan, (2) decide cuál va arriba en cada tramo, (3) integra arriba menos abajo.</p><div class="eq key"><div class="lbl">Área</div>$$A = \int_a^b \big(f_{\text{arriba}}(x) - f_{\text{abajo}}(x)\big)\,dx = \int_a^b |f(x) - g(x)|\,dx$$<div class="note">Si las curvas se cruzan dentro del intervalo, hay que partir la integral. Integrar $f - g$ sin valor absoluto entre dos cruces puede dar 0 aunque el área no sea 0.</div></div><p>A veces conviene integrar en $y$: para la región entre $y = \sqrt x$, $y = x - 2$ y el eje X, con $x$ escrito en función de $y$ el área es $\int_0^2 \big((y + 2) - y^2\big)dy$, una sola integral en vez de dos.</p><div class="eq key"><div class="lbl">Volumen de revolución</div>$$\text{Discos (eje X): } V = \pi\int_a^b f(x)^2\,dx,\qquad \text{Cascarones (eje Y): } V = 2\pi\int_a^b x\,f(x)\,dx$$<div class="note">Con dos curvas, los discos se vuelven arandelas: $\pi\int (R^2 - r^2)\,dx$, con radio exterior $R$ e interior $r$.</div></div><div class="why"><b>Control rápido:</b> un área siempre es positiva. Si la región es simétrica (por ejemplo entre $y = x^3$ e $y = x$ en $[-1, 1]$), el área total es el doble de la mitad, y $\int_{-1}^{1}(x^3 - x)\,dx = 0$ es la alternativa trampa.</div>
+  <p class="hb"><b>FE Handbook 10.1:</b> Integral Calculus (p. 47), Indefinite Integrals (p. 49) y Mensuration of Areas and Volumes (p. 39 a 42) para comprobar con figuras conocidas.</p>
+</section>
+<section class="sec" id="u01-t4" data-block="teoria" data-title="Integrales impropias y series">
+  <div class="sec-head"><h2>Integrales impropias y series</h2><button type="button" class="master" data-sec="u01-t4" data-unit="u01" aria-pressed="false">Marcar como dominado</button></div>
+  <p>Una integral impropia converge si el límite existe y es finito. Casi todas las preguntas se reducen a compararla con una integral $p$.</p><div class="eq key"><div class="lbl">Criterio p</div>$$\int_1^\infty \frac{dx}{x^p} \text{ converge} \iff p &gt; 1,\qquad \int_0^1 \frac{dx}{x^p} \text{ converge} \iff p &lt; 1,\qquad \sum_{n\ge1}\frac{1}{n^p} \text{ converge} \iff p &gt; 1$$<div class="note">Un logaritmo en el numerador no cambia el resultado en el infinito: $\int_1^\infty \frac{\ln x}{x^p}dx$ converge exactamente cuando $p &gt; 1$.</div></div><ul><li><b>Geométrica:</b> $\sum ar^n$ converge si $|r| &lt; 1$, y vale $\frac{a}{1-r}$ desde $n = 0$.</li>
+<li><b>Comparación al límite:</b> si $a_n$ se comporta como $1/n^p$ para $n$ grande, converge si y solo si $p &gt; 1$. Ejemplo: $\frac{n}{n^2 + 1} \sim \frac1n$ diverge; $\frac{n}{n^3 + 1} \sim \frac{1}{n^2}$ converge.</li>
+<li><b>Razón:</b> si $|a_{n+1}/a_n| \to L &lt; 1$ converge, si $L &gt; 1$ diverge. Útil con factoriales y potencias $n$.</li>
+<li><b>Término general:</b> si $a_n \not\to 0$, diverge. Pero $a_n \to 0$ no garantiza convergencia: la armónica $\sum 1/n$ diverge.</li></ul>
+  <p class="hb"><b>FE Handbook 10.1:</b> Progression and Series y Properties of Series (p. 50).</p>
+</section>
+<section class="sec" id="u01-t5" data-block="teoria" data-title="Rectas y planos en el espacio">
+  <div class="sec-head"><h2>Rectas y planos en el espacio</h2><button type="button" class="master" data-sec="u01-t5" data-unit="u01" aria-pressed="false">Marcar como dominado</button></div>
+  <p>Una <b>recta</b> se define con un punto $P_0$ y un vector director $\mathbf v$. Un <b>plano</b> se define con un punto y un vector normal $\mathbf n$.</p><div class="eq key"><div class="lbl">Recta y plano</div>$$(x, y, z) = (x_0, y_0, z_0) + t\,(v_1, v_2, v_3),\qquad n_1(x - x_0) + n_2(y - y_0) + n_3(z - z_0) = 0$$<div class="note">Recta por dos puntos A y B: director $\mathbf v = B - A$. Plano por tres puntos: normal $\mathbf n = \overrightarrow{AB} \times \overrightarrow{AC}$.</div></div><ul><li>Recta paralela a un vector: usa ese vector como director. Recta perpendicular a un plano: usa la normal del plano como director.</li>
+<li>Plano perpendicular a una recta: usa el director de la recta como normal.</li>
+<li>Dos planos son paralelos si sus normales son paralelas; perpendiculares si $\mathbf n_1\cdot\mathbf n_2 = 0$.</li></ul><div class="eq key"><div class="lbl">Producto punto, cruz y distancia punto-plano</div>$$\mathbf a\cdot\mathbf b = |\mathbf a||\mathbf b|\cos\theta,\qquad \mathbf a\times\mathbf b \perp \mathbf a,\mathbf b,\qquad d = \frac{|n_1x_1 + n_2y_1 + n_3z_1 + d_0|}{|\mathbf n|}$$<div class="note">En la distancia, el plano está escrito como $n_1x + n_2y + n_3z + d_0 = 0$.</div></div><div class="why"><b>Control rápido:</b> en $t = 0$ la paramétrica correcta tiene que dar el punto pedido, y los coeficientes de $t$ tienen que ser el vector pedido (o un múltiplo). Eso descarta alternativas en segundos.</div>
+  <p class="hb"><b>FE Handbook 10.1:</b> Vectors (p. 59) para producto punto y cruz; Straight Line (p. 35) para el caso plano.</p>
+</section>
+<section class="sec" id="u01-t6" data-block="teoria" data-title="Integrales dobles: límites, volúmenes y centros de masa">
+  <div class="sec-head"><h2>Integrales dobles: límites, volúmenes y centros de masa</h2><button type="button" class="master" data-sec="u01-t6" data-unit="u01" aria-pressed="false">Marcar como dominado</button></div>
+  <p>La pregunta típica no pide calcular, sino elegir la integral bien planteada. La regla: <b>los límites de la integral de afuera son constantes, y los de adentro pueden depender solo de la variable de afuera</b>.</p>
+<ul><li>En $\int_a^b\int_{g_1(x)}^{g_2(x)} f\,dy\,dx$ la integral de adentro es en $y$, con límites en función de $x$.</li>
+<li>En $\int_c^d\int_{h_1(y)}^{h_2(y)} f\,dx\,dy$ la de adentro es en $x$, con límites en función de $y$.</li>
+<li>Para el triángulo $x \ge 0$, $y \ge 0$, $x + y \le 1$: $\int_0^1\int_0^{1-x} \cdots\,dy\,dx$ o $\int_0^1\int_0^{1-y} \cdots\,dx\,dy$. Una integral con límites $1 - y$ y diferencial interior $dy$ está mal planteada.</li></ul><div class="eq key"><div class="lbl">Volumen, área y centro de masa</div>$$V = \iint_D f(x,y)\,dA,\qquad A = \iint_D dA,\qquad \bar x = \frac{1}{M}\iint_D x\,\rho\,dA,\quad \bar y = \frac{1}{M}\iint_D y\,\rho\,dA$$<div class="note">$M = \iint_D \rho\,dA$. Con densidad constante, el centro de masa es el centroide y $\rho$ se cancela.</div></div><p><b>Coordenadas polares:</b> $x = r\cos\theta$, $y = r\sin\theta$, $dA = r\,dr\,d\theta$. Útiles para discos y sectores; el factor $r$ es lo que más se olvida.</p>
+<div class="why"><b>Control rápido:</b> el centro de masa está dentro de la región y más cerca de donde hay más área. Para la región bajo $y = 1 - x^2$ en el primer cuadrante, hay más área cerca del eje Y y abajo, así que $\bar x &lt; 1/2$ y $\bar y &lt; 1/2$.</div>
+  <p class="hb"><b>FE Handbook 10.1:</b> Integral Calculus (p. 47) y, en Statics, Centroids of Masses, Areas, Lengths, and Volumes (p. 108).</p>
+</section>
+<section class="sec" id="u01-t7" data-block="teoria" data-title="Gradiente, derivada direccional y curvas de nivel">
+  <div class="sec-head"><h2>Gradiente, derivada direccional y curvas de nivel</h2><button type="button" class="master" data-sec="u01-t7" data-unit="u01" aria-pressed="false">Marcar como dominado</button></div>
+  <p>El gradiente junta las derivadas parciales. Apunta hacia donde la función crece más rápido, y su magnitud es esa tasa máxima.</p><div class="eq key"><div class="lbl">Gradiente y derivada direccional</div>$$\nabla f = \left(\frac{\partial f}{\partial x}, \frac{\partial f}{\partial y}, \frac{\partial f}{\partial z}\right),\qquad D_{\mathbf u}f = \nabla f\cdot\frac{\mathbf u}{|\mathbf u|}$$<div class="note">La dirección tiene que ser unitaria: divide el vector por su norma. La derivada direccional máxima vale $|\nabla f|$ y la mínima $-|\nabla f|$.</div></div><ul><li><b>Mayor crecimiento:</b> la dirección de $\nabla f$ en el punto. <b>Mayor decrecimiento:</b> $-\nabla f$.</li>
+<li><b>Curvas de nivel</b> de $f(x, y)$: el conjunto $f(x,y) = k$. Para $x^2 + y^2$ son circunferencias, para $x^2 + 4y^2$ elipses, para $xy$ hipérbolas, para $ax + by$ rectas paralelas.</li>
+<li>El gradiente es perpendicular a la curva de nivel que pasa por el punto.</li></ul>
+<div class="why"><b>Trampa clásica:</b> $f(x,y,z) = x^2 + y^2 + 2z$ en el origen tiene $\nabla f = (0, 0, 2)$. En la dirección $(1,1,1)$, $D_{\mathbf u}f = 2/\sqrt3$. La alternativa sin normalizar da 2, y la que suma las derivadas sin evaluar da otro número.</div>
+  <p class="hb"><b>FE Handbook 10.1:</b> Vectors, Gradient, Divergence, and Curl (p. 59) y The Partial Derivative (p. 45).</p>
+</section>
+
+<section class="sec" id="u01-ejemplos" data-block="ejemplos" data-title="Preguntas resueltas">
+  <div class="sec-head"><h2>Preguntas resueltas</h2><button type="button" class="master" data-sec="u01-ejemplos" data-unit="u01" aria-pressed="false">Marcar como dominado</button></div>
+  <p>Preguntas propias con el mismo formato y nivel que las del examen. Intenta cada una con cronómetro antes de abrir los pasos.</p>
+
+  <div class="prob" id="u01-e1" data-kind="ejemplo" data-diff="1">
+    <div class="prob-head"><span class="tag">Pregunta 1</span><span class="ptitle">Fórmula de un gráfico</span><span class="diff">dificultad 1/3</span></div>
+    <p class="stmt">Una función pasa por el origen, es creciente en todo $\mathbb R$ y se acerca a la recta $y = 2$ cuando $x \to \infty$. ¿Cuál puede ser su expresión?</p>
+    <ol class="alts"><li><b>a)</b> $f(x) = 2 - 2e^{-x}$</li><li><b>b)</b> $f(x) = 2e^{-x}$</li><li><b>c)</b> $f(x) = \ln(x + 1)$</li><li><b>d)</b> $f(x) = 2 - \dfrac{1}{x}$</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Revisa primero f(0) en cada alternativa.</div>
+    <ol class="reveal">
+      <li class="hint">Valor en 0, dominio y límite en el infinito.</li>
+      <li><span class="rl">Paso 1 · Valor en 0</span><p class="do"><b>Qué hago:</b> $2 - 2e^0 = 0$, $2e^0 = 2$, $\ln 1 = 0$, y $2 - 1/x$ no está definida en 0.</p><p><b>Por qué:</b> Descarta b) y d).</p></li><li><span class="rl">Paso 2 · Asíntota</span><p class="do"><b>Qué hago:</b> $2 - 2e^{-x} \to 2$; $\ln(x+1) \to \infty$.</p><p><b>Por qué:</b> El logaritmo no tiene asíntota horizontal y además no existe para $x \le -1$.</p></li>
+      <li class="final">Respuesta: <b>a)</b> $f(x) = 2 - 2e^{-x}$.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) vale 2 en el origen y decrece. c) pasa por el origen pero no tiene asíntota horizontal. d) no está definida en x = 0.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u01-e2" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 2</span><span class="ptitle">Concavidad con la segunda derivada</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">Sea $f(x) = x\,e^{-x}$. ¿En qué intervalo es cóncava hacia abajo?</p>
+    <ol class="alts"><li><b>a)</b> $(-\infty, 2)$</li><li><b>b)</b> $(2, \infty)$</li><li><b>c)</b> $(-\infty, 1)$</li><li><b>d)</b> $(1, \infty)$</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> El punto crítico (x = 1) y el de inflexión (x = 2) son distintos: no los confundas.</div>
+    <ol class="reveal">
+      <li class="hint">Deriva dos veces con la regla del producto y factoriza $e^{-x}$.</li>
+      <li><span class="rl">Paso 1 · Primera derivada</span><p class="do"><b>Qué hago:</b> $f' = e^{-x} - xe^{-x} = (1 - x)e^{-x}$.</p></li><li><span class="rl">Paso 2 · Segunda derivada</span><p class="do"><b>Qué hago:</b> $f'' = -e^{-x} - (1 - x)e^{-x} = (x - 2)e^{-x}$.</p><p><b>Por qué:</b> Producto de $(1-x)$ por $e^{-x}$.</p></li><li><span class="rl">Paso 3 · Signo</span><p class="do"><b>Qué hago:</b> $e^{-x} &gt; 0$ siempre, así que $f'' &lt; 0$ cuando $x &lt; 2$.</p><p><b>Por qué:</b> Cóncava hacia abajo es $f'' &lt; 0$.</p></li>
+      <li class="final">Respuesta: <b>a)</b> $(-\infty, 2)$.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) es donde es cóncava hacia arriba. c) y d) usan el punto crítico x = 1, que viene de $f'$, no de $f''$.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u01-e3" data-kind="ejemplo" data-diff="1">
+    <div class="prob-head"><span class="tag">Pregunta 3</span><span class="ptitle">Área entre una parábola y una recta</span><span class="diff">dificultad 1/3</span></div>
+    <p class="stmt">¿Cuál es el área de la región encerrada por $y = x^2$ e $y = 2x$?</p>
+    <ol class="alts"><li><b>a)</b> 4/3</li><li><b>b)</b> 8/3</li><li><b>c)</b> 4</li><li><b>d)</b> 2/3</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Las curvas se cortan en x = 0 y x = 2. El área tiene que ser menor que la del triángulo bajo la recta (4).</div>
+    <ol class="reveal">
+      <li class="hint">Entre 0 y 2, ¿cuál está arriba?</li>
+      <li><span class="rl">Paso 1 · Cortes</span><p class="do"><b>Qué hago:</b> $x^2 = 2x \Rightarrow x = 0$ o $x = 2$.</p></li><li><span class="rl">Paso 2 · Arriba menos abajo</span><p class="do"><b>Qué hago:</b> En $x = 1$: $2x = 2 &gt; x^2 = 1$, la recta va arriba.</p></li><li><span class="rl">Paso 3 · Integrar</span><p class="do"><b>Qué hago:</b> $\int_0^2 (2x - x^2)\,dx = 4 - 8/3 = 4/3$.</p></li>
+      <li class="final">Respuesta: <b>a)</b> 4/3.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) es solo el área bajo la parábola. c) es solo el área bajo la recta. d) es la mitad del resultado.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u01-e4" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 4</span><span class="ptitle">Volumen por discos</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">La región bajo $y = \sqrt x$ entre $x = 0$ y $x = 4$ gira alrededor del eje X. ¿Cuál es el volumen del sólido?</p>
+    <ol class="alts"><li><b>a)</b> $8\pi$</li><li><b>b)</b> $16\pi/3$</li><li><b>c)</b> $64\pi/3$</li><li><b>d)</b> $128\pi/5$</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Con discos se integra el radio al cuadrado, y aquí el cuadrado de $\sqrt x$ es simplemente $x$.</div>
+    <ol class="reveal">
+      <li class="hint">$V = \pi\int_0^4 f(x)^2\,dx$.</li>
+      <li><span class="rl">Paso 1 · Radio</span><p class="do"><b>Qué hago:</b> El radio de cada disco es $\sqrt x$, su área $\pi x$.</p></li><li><span class="rl">Paso 2 · Integrar</span><p class="do"><b>Qué hago:</b> $\pi\int_0^4 x\,dx = \pi\cdot 8 = 8\pi$.</p></li>
+      <li class="final">Respuesta: <b>a)</b> $8\pi$.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) es $\pi$ por el área de la región ($16/3$), sin elevar al cuadrado. c) usa $x^2$ como radio al cuadrado. d) gira en torno al eje Y con cascarones ($2\pi\int_0^4 x\sqrt x\,dx$): es otro sólido.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u01-e5" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 5</span><span class="ptitle">¿Cuál serie converge?</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">¿Cuál de las siguientes series converge?</p>
+    <ol class="alts"><li><b>a)</b> $\sum_{n\ge1} \dfrac{n}{n^2 + 1}$</li><li><b>b)</b> $\sum_{n\ge1} \dfrac{1}{\sqrt n}$</li><li><b>c)</b> $\sum_{n\ge1} \left(\dfrac{2}{3}\right)^n$</li><li><b>d)</b> $\sum_{n\ge1} (1{,}1)^n$</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Busca la que se parezca a una geométrica con razón menor que 1 o a una serie p con p mayor que 1.</div>
+    <ol class="reveal">
+      <li class="hint">Compara cada término con $1/n^p$ o con $r^n$.</li>
+      <li><span class="rl">Paso 1 · Comparar</span><p class="do"><b>Qué hago:</b> a) se comporta como $1/n$ (p = 1); b) es p = 1/2.</p><p><b>Por qué:</b> Ambas divergen.</p></li><li><span class="rl">Paso 2 · Geométricas</span><p class="do"><b>Qué hago:</b> c) tiene $r = 2/3 &lt; 1$ y converge (suma 2); d) tiene $r = 1{,}1 &gt; 1$ y diverge.</p></li>
+      <li class="final">Respuesta: <b>c)</b> $\sum (2/3)^n$.</li>
+      <li class="check"><b>Las otras alternativas:</b> a) su término tiende a 0, pero como $1/n$: diverge igual que la armónica. b) serie p con p = 1/2 ≤ 1. d) el término ni siquiera tiende a 0.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u01-e6" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 6</span><span class="ptitle">Plano perpendicular a una recta</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">¿Cuál es la ecuación del plano que pasa por $P(1, 0, 2)$ y es perpendicular a la recta $x = 1 + 2t$, $y = 3 - t$, $z = t$?</p>
+    <ol class="alts"><li><b>a)</b> $2x - y + z = 4$</li><li><b>b)</b> $2x - y + z = 0$</li><li><b>c)</b> $x + 2z = 5$</li><li><b>d)</b> $2x + y + z = 5$</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> El director de la recta es la normal del plano; después basta revisar que P cumpla la ecuación.</div>
+    <ol class="reveal">
+      <li class="hint">Normal $\mathbf n = (2, -1, 1)$.</li>
+      <li><span class="rl">Paso 1 · Normal</span><p class="do"><b>Qué hago:</b> El director de la recta es $(2, -1, 1)$: los coeficientes de t.</p><p><b>Por qué:</b> Perpendicular a la recta significa que la recta es normal al plano.</p></li><li><span class="rl">Paso 2 · Ecuación</span><p class="do"><b>Qué hago:</b> $2(x - 1) - (y - 0) + (z - 2) = 0 \Rightarrow 2x - y + z = 4$.</p></li><li><span class="rl">Paso 3 · Control</span><p class="do"><b>Qué hago:</b> $2(1) - 0 + 2 = 4$. ✓</p></li>
+      <li class="final">Respuesta: <b>a)</b> $2x - y + z = 4$.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) tiene la normal correcta pero pasa por el origen, no por P. c) usa el punto P como normal. d) cambia el signo de la componente y; P da 4, no 5.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u01-e7" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 7</span><span class="ptitle">Cambiar el orden de integración</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">La región D está limitada por $y = x^2$ e $y = 1$. ¿Cuál integral representa $\iint_D f\,dA$ con el orden $dx\,dy$?</p>
+    <ol class="alts"><li><b>a)</b> $\int_0^1\int_{-\sqrt y}^{\sqrt y} f\,dx\,dy$</li><li><b>b)</b> $\int_{-1}^{1}\int_{x^2}^{1} f\,dx\,dy$</li><li><b>c)</b> $\int_0^1\int_0^{\sqrt y} f\,dx\,dy$</li><li><b>d)</b> $\int_0^1\int_{y^2}^{1} f\,dx\,dy$</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Con dx adentro, los límites interiores son funciones de y, y los exteriores son números.</div>
+    <ol class="reveal">
+      <li class="hint">Para un y fijo entre 0 y 1, ¿entre qué valores de x estás dentro de la región?</li>
+      <li><span class="rl">Paso 1 · Rango de y</span><p class="do"><b>Qué hago:</b> La región va de $y = 0$ (vértice de la parábola) a $y = 1$.</p></li><li><span class="rl">Paso 2 · Para y fijo</span><p class="do"><b>Qué hago:</b> $x^2 \le y \Rightarrow -\sqrt y \le x \le \sqrt y$.</p><p><b>Por qué:</b> Despejar x de la parábola da dos ramas.</p></li>
+      <li class="final">Respuesta: <b>a)</b> $\int_0^1\int_{-\sqrt y}^{\sqrt y} f\,dx\,dy$.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) los límites interiores dependen de x pero el diferencial interior es dx: está mal planteada (sería correcta con dy dx). c) solo cubre la mitad derecha. d) invierte la parábola.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u01-e8" data-kind="ejemplo" data-diff="3">
+    <div class="prob-head"><span class="tag">Pregunta 8</span><span class="ptitle">Derivada direccional</span><span class="diff">dificultad 3/3</span></div>
+    <p class="stmt">Sea $f(x, y) = x^2y + y^3$. ¿Cuál es la derivada direccional de f en el punto (1, 2) en la dirección del vector $(3, 4)$?</p>
+    <ol class="alts"><li><b>a)</b> 12,8</li><li><b>b)</b> 64</li><li><b>c)</b> 13,6</li><li><b>d)</b> 17</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> El vector (3, 4) tiene norma 5: hay que dividir por 5. La respuesta no puede superar $|\nabla f|$.</div>
+    <ol class="reveal">
+      <li class="hint">Gradiente en el punto, producto punto con el unitario.</li>
+      <li><span class="rl">Paso 1 · Gradiente</span><p class="do"><b>Qué hago:</b> $\nabla f = (2xy,\ x^2 + 3y^2) = (4,\ 13)$ en (1, 2).</p></li><li><span class="rl">Paso 2 · Unitario</span><p class="do"><b>Qué hago:</b> $\mathbf u = (3, 4)/5$.</p></li><li><span class="rl">Paso 3 · Producto punto</span><p class="do"><b>Qué hago:</b> $(4 \cdot 3 + 13 \cdot 4)/5 = 64/5 = 12{,}8$.</p></li>
+      <li class="final">Respuesta: <b>a)</b> 12,8.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) no normaliza la dirección. c) es $|\nabla f|$, la derivada direccional máxima. d) suma las componentes del gradiente.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+</section>
+
+<section class="sec" id="u01-errores" data-block="errores" data-title="Trampas típicas">
+  <div class="sec-head"><h2>Trampas típicas</h2><button type="button" class="master" data-sec="u01-errores" data-unit="u01" aria-pressed="false">Marcar como dominado</button></div>
+  <div class="trap"><b>Confundir punto crítico con punto de inflexión.</b> Los puntos críticos salen de $f' = 0$; los de inflexión, de donde $f''$ cambia de signo. Las alternativas trampa usan el valor equivocado.</div><div class="trap"><b>Integrar f − g a través de un cruce.</b> Si las curvas se cruzan dentro del intervalo, $\int (f - g)$ resta áreas y puede dar 0. Para el área hay que partir o usar valor absoluto.</div><div class="trap"><b>Olvidar elevar al cuadrado en discos.</b> El volumen por discos es $\pi\int f^2$, no $\pi\int f$. Esa alternativa casi siempre está.</div><div class="trap"><b>Creer que término a 0 basta para converger.</b> $\sum 1/n$ diverge aunque $1/n \to 0$. Tener un logaritmo en el numerador tampoco cambia el criterio p.</div><div class="trap"><b>Límites interiores con la variable equivocada.</b> En $\int\int \cdots\,dx\,dy$, los límites de adentro dependen de y. Si dependen de x, la integral está mal planteada aunque la región parezca la misma.</div><div class="trap"><b>No normalizar la dirección.</b> La derivada direccional usa un vector unitario. Sin dividir por la norma el resultado sale multiplicado por $|\mathbf u|$.</div><div class="trap"><b>Punto y vector cambiados en una recta.</b> En $P_0 + t\mathbf v$, el término constante es el punto y el coeficiente de t es el director. Las alternativas trampa intercambian signos o quitan el punto.</div>
+</section>
+
+<section class="sec" id="u01-practica" data-block="practica" data-title="Práctica cronometrada">
+  <div class="sec-head"><h2>Práctica cronometrada</h2><button type="button" class="master" data-sec="u01-practica" data-unit="u01" aria-pressed="false">Marcar como dominado</button></div>
+  <p>10 preguntas en 50 minutos, el ritmo del módulo 1 (5 minutos por pregunta). Usa solo la Casio fx-82MS y el FE Handbook. Inicia el reloj, responde todo y recién después mira la corrección de cada una.</p>
+  <div class="simulacro" id="u01-crono" data-minutes="50" data-total="10">
+    <div class="sim-bar"><div><span class="eb-lbl">Tiempo</span> <span class="sim-time"></span></div>
+      <div class="eb-btns"><button type="button" class="sim-start primary">Iniciar</button><button type="button" class="sim-reset">Reiniciar</button></div></div>
+  </div>
+  <div class="quiz" id="u01-quiz-1">
+    <div class="q" data-correct="a">
+      <p class="qt">1. ¿Cuál es la derivada de $f(x) = \ln(x^2 + 1)$ en $x = 1$?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 1</button><button type="button" data-o="b"><b>b)</b> 1/2</button><button type="button" data-o="c"><b>c)</b> 2</button><button type="button" data-o="d"><b>d)</b> ln 2</button></div>
+      <p class="fb" data-o="a">Correcta: $f' = 2x/(x^2+1) = 2/2 = 1$.</p><p class="fb" data-o="b">Olvida la derivada interior $2x$.</p><p class="fb" data-o="c">Usa solo la derivada interior.</p><p class="fb" data-o="d">Es el valor de la función, no de su derivada.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">2. ¿Cuáles son las asíntotas de $f(x) = \dfrac{2x + 1}{x - 3}$?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> Vertical x = 3 y horizontal y = 2</button><button type="button" data-o="b"><b>b)</b> Vertical x = −1/2 y horizontal y = 2</button><button type="button" data-o="c"><b>c)</b> Vertical x = 3 y horizontal y = 0</button><button type="button" data-o="d"><b>d)</b> Vertical x = 3 y sin horizontal</button></div>
+      <p class="fb" data-o="a">Correcta: el denominador se anula en 3 y los grados son iguales, con cociente 2/1.</p><p class="fb" data-o="b">−1/2 es donde se anula el numerador: ahí la función vale 0.</p><p class="fb" data-o="c">y = 0 sería si el grado de abajo fuera mayor.</p><p class="fb" data-o="d">Con grados iguales siempre hay asíntota horizontal.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">3. ¿Cuánto vale $\int_1^\infty \dfrac{\ln x}{x^2}\,dx$?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 1</button><button type="button" data-o="b"><b>b)</b> Diverge</button><button type="button" data-o="c"><b>c)</b> 1/2</button><button type="button" data-o="d"><b>d)</b> e</button></div>
+      <p class="fb" data-o="a">Correcta: por partes, $[-\ln x/x - 1/x]_1^\infty = 0 - (0 - 1) = 1$.</p><p class="fb" data-o="b">Converge: es del tipo $\ln x/x^p$ con p = 2 &gt; 1.</p><p class="fb" data-o="c">Error al integrar por partes.</p><p class="fb" data-o="d">No hay razón para que aparezca e.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">4. ¿Cuál es una ecuación paramétrica de la recta que pasa por A(1, 2, 0) y B(3, 1, 4)?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> $(1, 2, 0) + t(2, -1, 4)$</button><button type="button" data-o="b"><b>b)</b> $(1, 2, 0) + t(3, 1, 4)$</button><button type="button" data-o="c"><b>c)</b> $(2, -1, 4) + t(1, 2, 0)$</button><button type="button" data-o="d"><b>d)</b> $(1, 2, 0) + t(4, 3, 4)$</button></div>
+      <p class="fb" data-o="a">Correcta: director $B - A = (2, -1, 4)$ y punto A.</p><p class="fb" data-o="b">Usa B como director; esa recta no pasa por B.</p><p class="fb" data-o="c">Intercambia punto y director.</p><p class="fb" data-o="d">Suma A + B en vez de restar.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">5. ¿Cuál es el área entre la parábola $y = 4 - x^2$ y el eje X?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 32/3</button><button type="button" data-o="b"><b>b)</b> 16/3</button><button type="button" data-o="c"><b>c)</b> 8</button><button type="button" data-o="d"><b>d)</b> 64/3</button></div>
+      <p class="fb" data-o="a">Correcta: $\int_{-2}^{2}(4 - x^2)\,dx = 16 - 16/3 = 32/3$.</p><p class="fb" data-o="b">Es solo la mitad (de 0 a 2).</p><p class="fb" data-o="c">Toma la mitad del rectángulo de 4 por 4 que encierra la parábola; el segmento parabólico ocupa 2/3 de ese rectángulo, no la mitad.</p><p class="fb" data-o="d">Es el doble del área.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">6. La región bajo $y = x$ entre $x = 0$ y $x = 2$ gira en torno al eje X. ¿Cuál es el volumen?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> $8\pi/3$</button><button type="button" data-o="b"><b>b)</b> $2\pi$</button><button type="button" data-o="c"><b>c)</b> $4\pi$</button><button type="button" data-o="d"><b>d)</b> $16\pi/3$</button></div>
+      <p class="fb" data-o="a">Correcta: $\pi\int_0^2 x^2\,dx = 8\pi/3$, el volumen de un cono de radio 2 y altura 2.</p><p class="fb" data-o="b">Es $\pi$ por el área del triángulo; falta elevar al cuadrado.</p><p class="fb" data-o="c">Integra $x$ en vez de $x^2$ y multiplica por $2\pi$.</p><p class="fb" data-o="d">Usa cascarones en torno al eje Y ($2\pi\int_0^2 x\cdot x\,dx$): es el volumen de otro sólido.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">7. ¿Cuál es el centro de masa de una lámina de densidad constante con forma de triángulo de vértices (0, 0), (2, 0) y (0, 2)?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> (2/3, 2/3)</button><button type="button" data-o="b"><b>b)</b> (1, 1)</button><button type="button" data-o="c"><b>c)</b> (1/3, 1/3)</button><button type="button" data-o="d"><b>d)</b> (4/3, 4/3)</button></div>
+      <p class="fb" data-o="a">Correcta: es el promedio de los vértices, (0 + 2 + 0)/3 en cada coordenada.</p><p class="fb" data-o="b">Es el punto medio de la hipotenusa, que queda en el borde.</p><p class="fb" data-o="c">Usa los vértices de un triángulo de catetos 1.</p><p class="fb" data-o="d">Queda fuera del triángulo: x + y = 8/3 &gt; 2.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">8. ¿Qué forma tienen las curvas de nivel $f(x,y) = k$, con $k &gt; 0$, de $f(x, y) = x^2 + 4y^2$?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> Elipses centradas en el origen</button><button type="button" data-o="b"><b>b)</b> Circunferencias centradas en el origen</button><button type="button" data-o="c"><b>c)</b> Hipérbolas</button><button type="button" data-o="d"><b>d)</b> Rectas paralelas</button></div>
+      <p class="fb" data-o="a">Correcta: $x^2/k + y^2/(k/4) = 1$, con semiejes distintos.</p><p class="fb" data-o="b">Serían circunferencias si los coeficientes de $x^2$ e $y^2$ fueran iguales.</p><p class="fb" data-o="c">Las hipérbolas aparecen con signos distintos o con $xy$.</p><p class="fb" data-o="d">Las rectas aparecen con funciones lineales.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">9. Sea $f(x, y) = x^2y$. ¿En qué dirección crece más rápido f en el punto (1, −1)?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> (−2, 1)</button><button type="button" data-o="b"><b>b)</b> (2, 1)</button><button type="button" data-o="c"><b>c)</b> (2, −1)</button><button type="button" data-o="d"><b>d)</b> (1, −1)</button></div>
+      <p class="fb" data-o="a">Correcta: $\nabla f = (2xy, x^2) = (-2, 1)$.</p><p class="fb" data-o="b">Olvida el signo de y en $2xy$.</p><p class="fb" data-o="c">Es $-\nabla f$, la dirección de mayor decrecimiento.</p><p class="fb" data-o="d">Es el punto, no el gradiente.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">10. ¿Cuánto vale $\int_0^1\int_0^2 (x + y)\,dy\,dx$?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 3</button><button type="button" data-o="b"><b>b)</b> 2</button><button type="button" data-o="c"><b>c)</b> 4</button><button type="button" data-o="d"><b>d)</b> 1,5</button></div>
+      <p class="fb" data-o="a">Correcta: la integral interior da $2x + 2$ y luego $\int_0^1 (2x + 2)\,dx = 1 + 2 = 3$.</p><p class="fb" data-o="b">Integra solo la parte en y.</p><p class="fb" data-o="c">Usa 2 como límite de las dos integrales.</p><p class="fb" data-o="d">Es el resultado dividido por el área del rectángulo (el promedio de x + y).</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="u01-registro" data-block="registro" data-title="Registro de errores">
+  <div class="sec-head"><h2>Registro de errores</h2><button type="button" class="master" data-sec="u01-registro" data-unit="u01" aria-pressed="false">Marcar como dominado</button></div>
+  <p>Cada pregunta que falles (aquí, en la guía oficial o en un simulacro) va a una tabla en tu cuaderno con estas columnas. Repásala el día antes del módulo 1.</p>
+  <div class="formulas"><div class="tbl-scroll"><table><thead><tr><th>Columna</th><th>Qué anotar</th><th>Ejemplo</th></tr></thead>
+  <tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Tabla de errores</th></tr>
+   <tr><td>Fuente</td><td>Dónde estaba la pregunta</td><td>Guía 1'2027 P4</td></tr>
+   <tr><td>Tema</td><td>Sección de esta unidad</td><td>Integrales múltiples</td></tr>
+   <tr><td>Causa</td><td>Concepto, cálculo, lectura del enunciado o tiempo</td><td>Concepto: los límites de la integral interior no calzaban con el orden dx dy</td></tr>
+   <tr><td>Regla</td><td>La frase que te evita repetirlo</td><td>Los límites de la integral de adentro pueden depender solo de la variable de afuera</td></tr></tbody></table></div></div>
+</section>
+
+<section class="sec" id="u01-formulas" data-block="formulas" data-title="Tarjeta de fórmulas">
+  <div class="sec-head"><h2>Tarjeta de fórmulas</h2><button type="button" class="master" data-sec="u01-formulas" data-unit="u01" aria-pressed="false">Marcar como dominado</button></div>
+  <div class="formulas"><div class="tbl-scroll"><table><thead><tr><th>Fórmula</th><th>Significado</th><th>Válida si</th></tr></thead>
+  <tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Cálculo I</th></tr><tr><td>$f' &gt; 0$ / $f' &lt; 0$</td><td>crece / decrece</td><td>en un intervalo</td></tr><tr><td>$f'' &gt; 0$ / $f'' &lt; 0$</td><td>cóncava hacia arriba / abajo</td><td>inflexión si $f''$ cambia de signo</td></tr><tr><td>$\lim_{x\to\pm\infty} f = L$</td><td>asíntota horizontal y = L</td><td>límite finito</td></tr></tbody><tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Cálculo II</th></tr><tr><td>$\int_a^b (f - g)\,dx$</td><td>área entre curvas</td><td>f arriba de g en todo el intervalo</td></tr><tr><td>$\pi\int_a^b f^2\,dx$</td><td>volumen por discos, eje X</td><td>región pegada al eje</td></tr><tr><td>$2\pi\int_a^b x f\,dx$</td><td>volumen por cascarones, eje Y</td><td>$x \ge 0$</td></tr><tr><td>$\int_1^\infty x^{-p}dx$, $\sum n^{-p}$</td><td>convergen</td><td>$p &gt; 1$</td></tr><tr><td>$\sum_{n\ge0} ar^n = a/(1-r)$</td><td>serie geométrica</td><td>$|r| &lt; 1$</td></tr><tr><td>$P_0 + t\mathbf v$</td><td>recta en el espacio</td><td>$\mathbf v$ director</td></tr><tr><td>$\mathbf n\cdot(X - P_0) = 0$</td><td>plano</td><td>$\mathbf n$ normal</td></tr></tbody><tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Cálculo III</th></tr><tr><td>$\iint_D f\,dA$</td><td>volumen bajo $z = f$</td><td>$f \ge 0$ en D</td></tr><tr><td>$\bar x = \frac1M\iint x\rho\,dA$</td><td>centro de masa</td><td>$M = \iint\rho\,dA$</td></tr><tr><td>$dA = r\,dr\,d\theta$</td><td>polares</td><td>regiones circulares</td></tr><tr><td>$\nabla f = (f_x, f_y, f_z)$</td><td>dirección de mayor crecimiento</td><td>f diferenciable</td></tr><tr><td>$D_{\mathbf u}f = \nabla f\cdot\mathbf u$</td><td>derivada direccional</td><td>$|\mathbf u| = 1$</td></tr></tbody></table></div></div>
+</section>
+</section>
+
+</template>
 <template id="tpl-u04" data-unit="u04">
 <!-- Generado por scripts/gen_unit.py desde unidades/src/u04.py. Editar el .py, no este archivo. -->
 <section class="unit" id="u04" data-num="PE" data-title="Probabilidades y Estadística">
@@ -1435,7 +1719,7 @@ window.MathJax = {
 </section>
 
 </template>
-<script type="application/json" id="guide-data">{"units":[{"id":"u04","num":"PE","title":"Probabilidades y Estadística","sections":["u04-mapa","u04-t1","u04-t2","u04-t3","u04-t4","u04-t5","u04-t6","u04-t7","u04-ejemplos","u04-errores","u04-practica","u04-registro","u04-formulas"],"study":["u04-t1","u04-t2","u04-t3","u04-t4","u04-t5","u04-t6","u04-t7","u04-ejemplos","u04-errores","u04-practica","u04-registro","u04-formulas"]},{"id":"u05","num":"QUI","title":"Química","sections":["u05-mapa","u05-t1","u05-t2","u05-t3","u05-t4","u05-t5","u05-ejemplos","u05-errores","u05-practica","u05-registro","u05-formulas"],"study":["u05-t1","u05-t2","u05-t3","u05-t4","u05-t5","u05-ejemplos","u05-errores","u05-practica","u05-registro","u05-formulas"]},{"id":"u06","num":"DIN","title":"Dinámica","sections":["u06-mapa","u06-t1","u06-t2","u06-t3","u06-t4","u06-t5","u06-t6","u06-ejemplos","u06-errores","u06-practica","u06-registro","u06-formulas"],"study":["u06-t1","u06-t2","u06-t3","u06-t4","u06-t5","u06-t6","u06-ejemplos","u06-errores","u06-practica","u06-registro","u06-formulas"]},{"id":"u07","num":"TER","title":"Termodinámica","sections":["u07-mapa","u07-t1","u07-t2","u07-t3","u07-t4","u07-t5","u07-t6","u07-ejemplos","u07-errores","u07-practica","u07-registro","u07-formulas"],"study":["u07-t1","u07-t2","u07-t3","u07-t4","u07-t5","u07-t6","u07-ejemplos","u07-errores","u07-practica","u07-registro","u07-formulas"]},{"id":"u08","num":"EYM","title":"Electricidad y Magnetismo","sections":["u08-mapa","u08-t1","u08-t2","u08-t3","u08-t4","u08-t5","u08-t6","u08-ejemplos","u08-errores","u08-practica","u08-registro","u08-formulas"],"study":["u08-t1","u08-t2","u08-t3","u08-t4","u08-t5","u08-t6","u08-ejemplos","u08-errores","u08-practica","u08-registro","u08-formulas"]}],"ids":{"u04":"u04","u04-mapa":"u04","u04-t1":"u04","u04-t2":"u04","u04-t3":"u04","u04-t4":"u04","u04-t5":"u04","u04-t6":"u04","u04-t7":"u04","u04-ejemplos":"u04","u04-e1":"u04","u04-e2":"u04","u04-e3":"u04","u04-e4":"u04","u04-e5":"u04","u04-e6":"u04","u04-e7":"u04","u04-e8":"u04","u04-errores":"u04","u04-practica":"u04","u04-crono":"u04","u04-quiz-1":"u04","u04-registro":"u04","u04-formulas":"u04","u05":"u05","u05-mapa":"u05","u05-t1":"u05","u05-t2":"u05","u05-t3":"u05","u05-t4":"u05","u05-t5":"u05","u05-ejemplos":"u05","u05-e1":"u05","u05-e2":"u05","u05-e3":"u05","u05-e4":"u05","u05-e5":"u05","u05-e6":"u05","u05-e7":"u05","u05-e8":"u05","u05-errores":"u05","u05-practica":"u05","u05-crono":"u05","u05-quiz-1":"u05","u05-registro":"u05","u05-formulas":"u05","u06":"u06","u06-mapa":"u06","u06-t1":"u06","u06-t2":"u06","u06-t3":"u06","u06-t4":"u06","u06-t5":"u06","u06-t6":"u06","u06-ejemplos":"u06","u06-e1":"u06","u06-e2":"u06","u06-e3":"u06","u06-e4":"u06","u06-e5":"u06","u06-e6":"u06","u06-e7":"u06","u06-e8":"u06","u06-errores":"u06","u06-practica":"u06","u06-crono":"u06","u06-quiz-1":"u06","u06-registro":"u06","u06-formulas":"u06","u07":"u07","u07-mapa":"u07","u07-t1":"u07","u07-t2":"u07","u07-t3":"u07","u07-t4":"u07","u07-t5":"u07","u07-t6":"u07","u07-ejemplos":"u07","u07-e1":"u07","u07-e2":"u07","u07-e3":"u07","u07-e4":"u07","u07-e5":"u07","u07-e6":"u07","u07-e7":"u07","u07-e8":"u07","u07-errores":"u07","u07-practica":"u07","u07-crono":"u07","u07-quiz-1":"u07","u07-registro":"u07","u07-formulas":"u07","u08":"u08","u08-mapa":"u08","u08-t1":"u08","u08-t2":"u08","u08-t3":"u08","u08-t4":"u08","u08-t5":"u08","u08-t6":"u08","u08-ejemplos":"u08","u08-e1":"u08","u08-e2":"u08","u08-e3":"u08","u08-e4":"u08","u08-e5":"u08","u08-e6":"u08","u08-e7":"u08","u08-e8":"u08","u08-errores":"u08","u08-practica":"u08","u08-crono":"u08","u08-quiz-1":"u08","u08-registro":"u08","u08-formulas":"u08"}}</script>
+<script type="application/json" id="guide-data">{"units":[{"id":"u01","num":"C1-3","title":"Cálculo I, II y III","sections":["u01-mapa","u01-t1","u01-t2","u01-t3","u01-t4","u01-t5","u01-t6","u01-t7","u01-ejemplos","u01-errores","u01-practica","u01-registro","u01-formulas"],"study":["u01-t1","u01-t2","u01-t3","u01-t4","u01-t5","u01-t6","u01-t7","u01-ejemplos","u01-errores","u01-practica","u01-registro","u01-formulas"]},{"id":"u04","num":"PE","title":"Probabilidades y Estadística","sections":["u04-mapa","u04-t1","u04-t2","u04-t3","u04-t4","u04-t5","u04-t6","u04-t7","u04-ejemplos","u04-errores","u04-practica","u04-registro","u04-formulas"],"study":["u04-t1","u04-t2","u04-t3","u04-t4","u04-t5","u04-t6","u04-t7","u04-ejemplos","u04-errores","u04-practica","u04-registro","u04-formulas"]},{"id":"u05","num":"QUI","title":"Química","sections":["u05-mapa","u05-t1","u05-t2","u05-t3","u05-t4","u05-t5","u05-ejemplos","u05-errores","u05-practica","u05-registro","u05-formulas"],"study":["u05-t1","u05-t2","u05-t3","u05-t4","u05-t5","u05-ejemplos","u05-errores","u05-practica","u05-registro","u05-formulas"]},{"id":"u06","num":"DIN","title":"Dinámica","sections":["u06-mapa","u06-t1","u06-t2","u06-t3","u06-t4","u06-t5","u06-t6","u06-ejemplos","u06-errores","u06-practica","u06-registro","u06-formulas"],"study":["u06-t1","u06-t2","u06-t3","u06-t4","u06-t5","u06-t6","u06-ejemplos","u06-errores","u06-practica","u06-registro","u06-formulas"]},{"id":"u07","num":"TER","title":"Termodinámica","sections":["u07-mapa","u07-t1","u07-t2","u07-t3","u07-t4","u07-t5","u07-t6","u07-ejemplos","u07-errores","u07-practica","u07-registro","u07-formulas"],"study":["u07-t1","u07-t2","u07-t3","u07-t4","u07-t5","u07-t6","u07-ejemplos","u07-errores","u07-practica","u07-registro","u07-formulas"]},{"id":"u08","num":"EYM","title":"Electricidad y Magnetismo","sections":["u08-mapa","u08-t1","u08-t2","u08-t3","u08-t4","u08-t5","u08-t6","u08-ejemplos","u08-errores","u08-practica","u08-registro","u08-formulas"],"study":["u08-t1","u08-t2","u08-t3","u08-t4","u08-t5","u08-t6","u08-ejemplos","u08-errores","u08-practica","u08-registro","u08-formulas"]}],"ids":{"u01":"u01","u01-mapa":"u01","u01-t1":"u01","u01-t2":"u01","u01-t3":"u01","u01-t4":"u01","u01-t5":"u01","u01-t6":"u01","u01-t7":"u01","u01-ejemplos":"u01","u01-e1":"u01","u01-e2":"u01","u01-e3":"u01","u01-e4":"u01","u01-e5":"u01","u01-e6":"u01","u01-e7":"u01","u01-e8":"u01","u01-errores":"u01","u01-practica":"u01","u01-crono":"u01","u01-quiz-1":"u01","u01-registro":"u01","u01-formulas":"u01","u04":"u04","u04-mapa":"u04","u04-t1":"u04","u04-t2":"u04","u04-t3":"u04","u04-t4":"u04","u04-t5":"u04","u04-t6":"u04","u04-t7":"u04","u04-ejemplos":"u04","u04-e1":"u04","u04-e2":"u04","u04-e3":"u04","u04-e4":"u04","u04-e5":"u04","u04-e6":"u04","u04-e7":"u04","u04-e8":"u04","u04-errores":"u04","u04-practica":"u04","u04-crono":"u04","u04-quiz-1":"u04","u04-registro":"u04","u04-formulas":"u04","u05":"u05","u05-mapa":"u05","u05-t1":"u05","u05-t2":"u05","u05-t3":"u05","u05-t4":"u05","u05-t5":"u05","u05-ejemplos":"u05","u05-e1":"u05","u05-e2":"u05","u05-e3":"u05","u05-e4":"u05","u05-e5":"u05","u05-e6":"u05","u05-e7":"u05","u05-e8":"u05","u05-errores":"u05","u05-practica":"u05","u05-crono":"u05","u05-quiz-1":"u05","u05-registro":"u05","u05-formulas":"u05","u06":"u06","u06-mapa":"u06","u06-t1":"u06","u06-t2":"u06","u06-t3":"u06","u06-t4":"u06","u06-t5":"u06","u06-t6":"u06","u06-ejemplos":"u06","u06-e1":"u06","u06-e2":"u06","u06-e3":"u06","u06-e4":"u06","u06-e5":"u06","u06-e6":"u06","u06-e7":"u06","u06-e8":"u06","u06-errores":"u06","u06-practica":"u06","u06-crono":"u06","u06-quiz-1":"u06","u06-registro":"u06","u06-formulas":"u06","u07":"u07","u07-mapa":"u07","u07-t1":"u07","u07-t2":"u07","u07-t3":"u07","u07-t4":"u07","u07-t5":"u07","u07-t6":"u07","u07-ejemplos":"u07","u07-e1":"u07","u07-e2":"u07","u07-e3":"u07","u07-e4":"u07","u07-e5":"u07","u07-e6":"u07","u07-e7":"u07","u07-e8":"u07","u07-errores":"u07","u07-practica":"u07","u07-crono":"u07","u07-quiz-1":"u07","u07-registro":"u07","u07-formulas":"u07","u08":"u08","u08-mapa":"u08","u08-t1":"u08","u08-t2":"u08","u08-t3":"u08","u08-t4":"u08","u08-t5":"u08","u08-t6":"u08","u08-ejemplos":"u08","u08-e1":"u08","u08-e2":"u08","u08-e3":"u08","u08-e4":"u08","u08-e5":"u08","u08-e6":"u08","u08-e7":"u08","u08-e8":"u08","u08-errores":"u08","u08-practica":"u08","u08-crono":"u08","u08-quiz-1":"u08","u08-registro":"u08","u08-formulas":"u08"}}</script>
 </main>
 </div>
 <script src="js/00-guide.js"></script>
