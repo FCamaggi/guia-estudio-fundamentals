@@ -1,0 +1,324 @@
+<!-- Generado por scripts/gen_unit.py desde unidades/src/u10.py. Editar el .py, no este archivo. -->
+<section class="unit" id="u10" data-num="COM" data-title="Computación">
+  <header class="unit-head"><span class="unit-num">COM</span><h1>Computación</h1><span class="unit-weight">12 preguntas de 32 en el módulo 3 (unas 8 de Python y 4 de hojas de cálculo) · unos 43 minutos</span></header>
+
+<section class="sec" id="u10-mapa" data-block="mapa" data-title="Mapa de la unidad">
+  <h2>Mapa de la unidad</h2>
+  <div class="key"><b>Idea central.</b> Computación son 12 preguntas: unas 8 de Python (qué imprime un código, qué hace una línea, cuál es el primer error, qué diferencia hay entre dos funciones) y unas 4 de hojas de cálculo (qué devuelve una fórmula o cuál fórmula hace algo). No se programa: se lee. Lo que da puntos es simular el código a mano con una tabla de variables y conocer bien los operadores, la sangría y unas diez funciones de Excel.</div>
+  <div class="goals"><div class="goals-t">Al terminar deberías poder</div><ul><li>Distinguir los tipos int, float, str y bool, y evaluar expresiones con /, //, %, ** y operadores lógicos.</li><li>Seguir if, for, while, break y return, contando cuántas veces se ejecuta una línea.</li><li>Reconocer errores de sintaxis y de ejecución y cuál aparece primero.</li><li>Usar funciones, strings (índices y cortes), listas, diccionarios y archivos.</li><li>Leer una clase: qué crea una instancia, qué es self, qué cambia un método.</li><li>Calcular el resultado de fórmulas con SI, Y, O, SUMA, CONTAR, CONTAR.SI, BUSCARV y funciones de texto, y saber cómo cambian al copiarlas.</li></ul></div>
+  <div class="exam-map"><h3>Qué pregunta el examen</h3><ul><li>Tipos y operadores (IIC1103 unidad 1): tipo de una variable, resultado de una operación con %, // o /.</li><li>Control de flujo y errores (unidad 2): seguir asignaciones, qué hace una línea de una clase, primer error de un código.</li><li>Funciones, listas y ciclos (unidad 3): contar impresiones en ciclos anidados, qué operación calcula una función, diferencia entre dos funciones.</li><li>Hojas de cálculo (TRANS): fórmula con SI e Y, BUSCARV, funciones de texto, una fórmula que se pueda copiar hacia abajo.</li><li>Para practicar con preguntas oficiales: Guía 1'2027 P46 a P51 y Guía 2'2026 P46 a P51 (en tu repo privado).</li></ul></div>
+  <div class="why"><b>Cómo simular código:</b> dibuja una tabla con una columna por variable y una fila por cada línea que se ejecuta. Es más rápido que razonar en la cabeza y evita perder la cuenta en los ciclos.</div>
+</section>
+
+<section class="sec" id="u10-t1" data-block="teoria" data-title="Tipos, operadores y expresiones">
+  <h2>Tipos, operadores y expresiones</h2>
+  <ul><li><b>Tipos:</b> <code>int</code> (5), <code>float</code> (5.0), <code>str</code> ("5"), <code>bool</code> (<code>True</code>, <code>False</code>). Una comparación como <code>10 &gt; 5</code> es un <code>bool</code>.</li>
+<li><b>División:</b> <code>/</code> siempre da float (<code>7 / 7</code> es 1.0); <code>//</code> es división entera (<code>17 // 5</code> es 3); <code>%</code> es el resto (<code>17 % 5</code> es 2); <code>**</code> es potencia.</li>
+<li><b>Prioridad:</b> paréntesis, luego <code>**</code>, luego <code>* / // %</code>, luego <code>+ -</code>, luego comparaciones, luego <code>not</code>, <code>and</code>, <code>or</code>. Así <code>2 + 3 * 2 ** 2</code> es 14.</li>
+<li><b>Conversiones:</b> <code>int(&#x27;7&#x27;)</code> es 7, <code>str(7)</code> es '7', <code>int(3.9)</code> es 3 (trunca). <code>&#x27;3&#x27; + 4</code> es error de tipo; <code>&#x27;ab&#x27; * 3</code> es 'ababab'.</li>
+<li><b>Asignación:</b> <code>a = a % 2</code> usa el valor anterior de a. <code>a += 1</code> equivale a <code>a = a + 1</code>.</li></ul>
+<div class="why"><b>Atajo para el resto:</b> <code>n % 2</code> es 0 si n es par; <code>n % 10</code> es la última cifra; <code>(b + 13) % 10</code> primero suma y después saca la última cifra.</div>
+  
+</section>
+<section class="sec" id="u10-t2" data-block="teoria" data-title="Control de flujo y errores">
+  <h2>Control de flujo y errores</h2>
+  <p>En Python la <b>sangría</b> define los bloques. Una línea pertenece al <code>if</code>, <code>for</code> o <code>def</code> de arriba solo si está más adentro que él.</p><code class="cb">for i in range(2):          # i toma 0 y 1
+    for j in range(i, 5):   # j va de i a 4
+        print(&quot;Hola&quot;)
+    return True             # dentro del for externo: corta en la primera vuelta</code><ul><li><code>range(n)</code> da 0 a n − 1; <code>range(a, b)</code> da a a b − 1; <code>range(a, b, p)</code> avanza de p en p. El número de vueltas de <code>range(a, b)</code> es b − a.</li>
+<li><code>break</code> sale del ciclo más cercano; <code>continue</code> salta a la siguiente vuelta; <code>return</code> sale de la función entera, aunque esté dentro de un ciclo.</li>
+<li><code>while condición:</code> repite mientras la condición sea verdadera. Si nada la cambia, el ciclo es infinito.</li>
+<li>Solo se ejecuta la primera rama verdadera de un <code>if / elif / else</code>.</li></ul>
+<p><b>Errores:</b></p>
+<ul><li><b>De sintaxis</b> (<code>SyntaxError</code>, <code>IndentationError</code>): Python los detecta al leer el archivo, <b>antes</b> de ejecutar nada. Ejemplos: <code>if x = 3:</code> (debe ser <code>==</code>), <code>x =&gt; y</code> (debe ser <code>&gt;=</code>), falta de dos puntos, sangría inconsistente.</li>
+<li><b>De ejecución</b> (aparecen al llegar a la línea): <code>ZeroDivisionError</code>, <code>NameError</code> (variable no definida), <code>TypeError</code> (<code>&#x27;3&#x27; + 4</code>), <code>IndexError</code> (índice fuera de la lista), <code>KeyError</code> (clave que no está en el diccionario).</li></ul>
+<div class="why"><b>"¿Cuál es el primer error?":</b> recorre el código de arriba abajo buscando primero errores de sintaxis; solo si no hay, piensa en lo que falla al ejecutar.</div>
+  
+</section>
+<section class="sec" id="u10-t3" data-block="teoria" data-title="Funciones, strings, listas y diccionarios">
+  <h2>Funciones, strings, listas y diccionarios</h2>
+  <ul><li><b>Funciones:</b> <code>def f(x):</code> define; <code>return</code> devuelve un valor. Si una función termina sin <code>return</code>, devuelve <code>None</code>. Las variables creadas dentro son locales.</li>
+<li><b>Strings:</b> el primer índice es 0 y <code>s[-1]</code> es el último. <code>s[a:b]</code> va de a hasta b − 1. <code>len(s)</code>, <code>s.upper()</code>, <code>s.lower()</code>, <code>s.split(&#x27;,&#x27;)</code>, <code>&#x27;,&#x27;.join(lista)</code>, <code>s.strip()</code>. Los strings no se pueden modificar: <code>s.upper()</code> devuelve uno nuevo.</li>
+<li><b>Listas:</b> <code>append(x)</code> agrega al final, <code>pop()</code> saca el último, <code>x in lista</code> pregunta si está, <code>sorted(lista)</code> devuelve una copia ordenada, <code>lista.sort()</code> ordena la misma lista. Las listas sí se modifican.</li>
+<li><b>Alias:</b> <code>b = a</code> no copia la lista: a y b son la misma. Para copiar, <code>b = a[:]</code> o <code>b = list(a)</code>.</li>
+<li><b>Comprensión de listas:</b> <code>[x * x for x in range(5) if x % 2 == 1]</code> es [1, 9].</li>
+<li><b>Diccionarios:</b> <code>d[&#x27;clave&#x27;] = valor</code> crea o cambia; <code>d.get(&#x27;k&#x27;, 0)</code> devuelve 0 si la clave no está; <code>for k in d:</code> recorre las claves.</li></ul><code class="cb">def f2(y):                  # todos los pares i-j, con repetidos
+    x1 = []
+    for i in y:
+        for j in y:
+            x1.append(str(i) + &#x27;-&#x27; + str(j))
+    return x1
+# Si antes de append se pregunta  if d not in x1:  el resultado es el mismo sin duplicados.</code>
+  
+</section>
+<section class="sec" id="u10-t4" data-block="teoria" data-title="Clases, archivos y recursión">
+  <h2>Clases, archivos y recursión</h2>
+  <code class="cb">class Cuenta:
+    tasa = 0.01                    # atributo de clase: compartido
+    def __init__(self, saldo):     # se ejecuta al crear la instancia
+        self.saldo = saldo         # atributo de la instancia
+    def depositar(self, monto):
+        self.saldo += monto
+
+c = Cuenta(100)                    # crea (inicializa) una instancia
+c.depositar(50)                    # c.saldo pasa a 150</code><ul><li><code>x = Test()</code> crea una instancia nueva. <code>self</code> es la instancia sobre la que se llama el método.</li>
+<li>Asignar <code>x.opt = 2</code> cambia el atributo solo para esa instancia; las demás siguen viendo el valor de la clase.</li>
+<li><b>Archivos:</b> <code>with open(&#x27;datos.txt&#x27;) as f:</code> abre y cierra solo; <code>for linea in f:</code> recorre línea por línea; cada línea trae <code>\n</code> al final, por eso se usa <code>linea.strip().split(&#x27;,&#x27;)</code>. El modo <code>&#x27;w&#x27;</code> borra y escribe; <code>&#x27;a&#x27;</code> agrega al final.</li>
+<li><b>Recursión:</b> una función que se llama a sí misma con un caso más chico y tiene un <b>caso base</b> que la detiene. Sin caso base, se repite hasta un error de recursión.</li></ul><code class="cb">def g(n):
+    if n &lt;= 1:          # caso base
+        return 1
+    return n + g(n - 1) # g(4) = 4 + 3 + 2 + 1 = 10</code>
+  
+</section>
+<section class="sec" id="u10-t5" data-block="teoria" data-title="Hojas de cálculo">
+  <h2>Hojas de cálculo</h2>
+  <p>En el Excel en español los argumentos se separan con punto y coma. Las funciones que más se preguntan (entre paréntesis, el nombre en inglés):</p>
+<div class="formulas"><table><thead><tr><th>Función</th><th>Qué devuelve</th><th>Ejemplo</th></tr></thead><tbody>
+<tr><td><code>SI(cond;a;b)</code> (IF)</td><td>a si la condición es verdadera, b si no</td><td><code>=SI(A1&gt;=4;&quot;Aprueba&quot;;&quot;Reprueba&quot;)</code></td></tr>
+<tr><td><code>Y(...)</code>, <code>O(...)</code> (AND, OR)</td><td>VERDADERO si se cumplen todas / alguna</td><td><code>=Y(A1&gt;0;B1&gt;0)</code></td></tr>
+<tr><td><code>SUMA</code>, <code>PROMEDIO</code>, <code>MAX</code>, <code>MIN</code></td><td>Operan sobre un rango</td><td><code>=SUMA(D2:M2)</code></td></tr>
+<tr><td><code>CONTAR</code> (COUNT)</td><td>Cuántas celdas tienen <b>números</b></td><td><code>=CONTAR(D2:M2)</code></td></tr>
+<tr><td><code>CONTARA</code> (COUNTA)</td><td>Cuántas celdas no están vacías</td><td><code>=CONTARA(B:B)</code></td></tr>
+<tr><td><code>CONTAR.SI</code>, <code>SUMAR.SI</code></td><td>Cuentan o suman las que cumplen un criterio</td><td><code>=CONTAR.SI(B2:B9;&quot;&gt;=4&quot;)</code></td></tr>
+<tr><td><code>BUSCARV(valor;rango;col;0)</code> (VLOOKUP)</td><td>Busca el valor en la <b>primera columna</b> del rango y devuelve la columna número col del rango; 0 o FALSO pide coincidencia exacta</td><td><code>=BUSCARV(E4;A:C;2;0)</code></td></tr>
+<tr><td><code>IZQUIERDA</code>, <code>DERECHA</code>, <code>EXTRAE</code>, <code>LARGO</code></td><td>Primeros n caracteres, últimos n, n desde una posición, largo</td><td><code>=IZQUIERDA(&quot;Excel&quot;;2)</code> es Ex</td></tr>
+<tr><td><code>MAYUSC</code>, <code>MINUSC</code>, <code>CONCAT</code>, <code>&amp;</code></td><td>Mayúsculas, minúsculas, unir textos</td><td><code>=A1&amp;&quot; - &quot;&amp;B1</code></td></tr>
+</tbody></table></div>
+<p><b>Referencias al copiar:</b> una referencia relativa (<code>B2</code>) se mueve con la celda: copiada una columna a la derecha y tres filas abajo queda <code>C5</code>. El signo <code>$</code> la fija: <code>$E$1</code> no cambia nunca, <code>$E1</code> fija la columna y <code>E$1</code> fija la fila.</p>
+<div class="why"><b>BUSCARV:</b> el número de columna se cuenta desde la primera columna del rango, no desde la columna A de la hoja. Si el valor buscado no está en la primera columna del rango, BUSCARV no sirve. BUSCARH busca en la primera fila, no en la primera columna.</div>
+  
+</section>
+
+<section class="sec" id="u10-ejemplos" data-block="ejemplos" data-title="Preguntas resueltas">
+  <h2>Preguntas resueltas</h2>
+  <p>Preguntas propias con el mismo formato y nivel que las del examen. Intenta cada una con cronómetro antes de abrir los pasos.</p>
+
+  <div class="prob" id="u10-e1" data-kind="ejemplo" data-diff="1">
+    <div class="prob-head"><span class="tag">Pregunta 1</span><span class="ptitle">División entera, resto y división</span><span class="diff">dificultad 1/3</span></div>
+    <p class="stmt">¿Qué imprime este código?<code class="cb">a = 17
+b = 5
+print(a // b, a % b, a / b)</code></p>
+    <ol class="alts"><li><b>a)</b> 3 2 3.4</li><li><b>b)</b> 3.4 2 3</li><li><b>c)</b> 3 3 3.4</li><li><b>d)</b> 3 2 3</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Hay un resultado de cada operador, en ese orden.</div>
+    <ol class="reveal">
+      <li class="hint">17 = 3 · 5 + 2.</li>
+      <li><span class="rl">Paso 1 · //</span><p class="do"><b>Qué hago:</b> <code>17 // 5</code> es 3.</p></li><li><span class="rl">Paso 2 · %</span><p class="do"><b>Qué hago:</b> Resto 2.</p></li><li><span class="rl">Paso 3 · /</span><p class="do"><b>Qué hago:</b> 3.4, siempre float.</p></li>
+      <li class="final">Respuesta: <b>a)</b> 3 2 3.4.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) cambia el orden. c) confunde el resto con el cociente. d) trata / como división entera.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u10-e2" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 2</span><span class="ptitle">Contar vueltas de ciclos anidados</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">¿Cuántas veces se imprime un asterisco?<code class="cb">for i in range(1, 4):
+    for j in range(i):
+        print(&quot;*&quot;)</code></p>
+    <ol class="alts"><li><b>a)</b> 6</li><li><b>b)</b> 9</li><li><b>c)</b> 3</li><li><b>d)</b> 10</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> El ciclo interno depende de i, así que no es 3 · 3.</div>
+    <ol class="reveal">
+      <li class="hint">i vale 1, 2 y 3.</li>
+      <li><span class="rl">Paso 1 · Vueltas internas</span><p class="do"><b>Qué hago:</b> i = 1: 1 vez; i = 2: 2 veces; i = 3: 3 veces.</p></li><li><span class="rl">Paso 2 · Total</span><p class="do"><b>Qué hago:</b> 1 + 2 + 3 = 6.</p></li>
+      <li class="final">Respuesta: <b>a)</b> 6.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) supone 3 vueltas internas siempre. c) cuenta solo el ciclo externo. d) incluye i = 4, pero range(1, 4) termina en 3.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u10-e3" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 3</span><span class="ptitle">return dentro de un ciclo</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">¿Qué devuelve <code>f([1, 5, 2, 7])</code>?<code class="cb">def f(xs):
+    for x in xs:
+        if x &gt; 3:
+            return x
+    return -1</code></p>
+    <ol class="alts"><li><b>a)</b> 5</li><li><b>b)</b> 7</li><li><b>c)</b> −1</li><li><b>d)</b> [5, 7]</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> return termina la función la primera vez que se ejecuta.</div>
+    <ol class="reveal">
+      <li class="hint">Recorre la lista en orden.</li>
+      <li><span class="rl">Paso 1 · x = 1</span><p class="do"><b>Qué hago:</b> No es mayor que 3.</p></li><li><span class="rl">Paso 2 · x = 5</span><p class="do"><b>Qué hago:</b> Es mayor que 3: devuelve 5 y la función termina.</p></li>
+      <li class="final">Respuesta: <b>a)</b> 5.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) supone que sigue hasta el último mayor que 3. c) el return −1 solo se ejecuta si ninguno es mayor que 3. d) la función devuelve un número, no arma una lista.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u10-e4" data-kind="ejemplo" data-diff="1">
+    <div class="prob-head"><span class="tag">Pregunta 4</span><span class="ptitle">Cortes de strings</span><span class="diff">dificultad 1/3</span></div>
+    <p class="stmt">¿Qué imprime este código?<code class="cb">s = &quot;Fundamentals&quot;
+print(s[2:6] + s[-3:])</code></p>
+    <ol class="alts"><li><b>a)</b> ndamals</li><li><b>b)</b> ndamentals</li><li><b>c)</b> undaals</li><li><b>d)</b> ndametal</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> s[2:6] tiene 4 letras y s[-3:] las últimas 3.</div>
+    <ol class="reveal">
+      <li class="hint">F es el índice 0.</li>
+      <li><span class="rl">Paso 1 · s[2:6]</span><p class="do"><b>Qué hago:</b> Índices 2, 3, 4, 5: n, d, a, m.</p></li><li><span class="rl">Paso 2 · s[-3:]</span><p class="do"><b>Qué hago:</b> Las tres últimas: a, l, s.</p></li><li><span class="rl">Paso 3 · Unir</span><p class="do"><b>Qué hago:</b> ndam + als = ndamals.</p></li>
+      <li class="final">Respuesta: <b>a)</b> ndamals.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) toma s[2:] completo. c) empieza en el índice 1. d) no corresponde a ningún corte de los pedidos.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u10-e5" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 5</span><span class="ptitle">Alias de listas</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">¿Qué imprime este código?<code class="cb">a = [1, 2, 3]
+b = a
+b.append(4)
+print(len(a))</code></p>
+    <ol class="alts"><li><b>a)</b> 4</li><li><b>b)</b> 3</li><li><b>c)</b> Error, porque a no se modificó</li><li><b>d)</b> 1</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> b = a no crea una lista nueva.</div>
+    <ol class="reveal">
+      <li class="hint">a y b apuntan al mismo objeto.</li>
+      <li><span class="rl">Paso 1 · Alias</span><p class="do"><b>Qué hago:</b> b es otro nombre para la misma lista.</p></li><li><span class="rl">Paso 2 · Modificar</span><p class="do"><b>Qué hago:</b> append agrega 4 a esa lista; a también la ve.</p></li>
+      <li class="final">Respuesta: <b>a)</b> 4.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) supone que b = a copia. c) no hay error. d) no tiene relación con el código.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u10-e6" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 6</span><span class="ptitle">Clases e instancias</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">¿Qué imprime este código?<code class="cb">class Cuenta:
+    def __init__(self, saldo):
+        self.saldo = saldo
+    def depositar(self, m):
+        self.saldo += m
+
+c = Cuenta(100)
+c.depositar(50)
+d = Cuenta(10)
+print(c.saldo + d.saldo)</code></p>
+    <ol class="alts"><li><b>a)</b> 160</li><li><b>b)</b> 60</li><li><b>c)</b> 260</li><li><b>d)</b> 150</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Cada instancia tiene su propio saldo.</div>
+    <ol class="reveal">
+      <li class="hint">El depósito solo afecta a c.</li>
+      <li><span class="rl">Paso 1 · c</span><p class="do"><b>Qué hago:</b> Empieza en 100 y queda en 150.</p></li><li><span class="rl">Paso 2 · d</span><p class="do"><b>Qué hago:</b> Empieza y queda en 10.</p></li><li><span class="rl">Paso 3 · Suma</span><p class="do"><b>Qué hago:</b> 150 + 10 = 160.</p></li>
+      <li class="final">Respuesta: <b>a)</b> 160.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) aplica el depósito a d. c) suma el depósito dos veces. d) olvida el saldo de d.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u10-e7" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 7</span><span class="ptitle">Recursión</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">¿Qué devuelve <code>g(4)</code>?<code class="cb">def g(n):
+    if n &lt;= 1:
+        return 1
+    return n + g(n - 1)</code></p>
+    <ol class="alts"><li><b>a)</b> 10</li><li><b>b)</b> 24</li><li><b>c)</b> 4</li><li><b>d)</b> La función nunca termina.</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Cada llamada suma n y baja en uno hasta el caso base.</div>
+    <ol class="reveal">
+      <li class="hint">Desarrolla: g(4) = 4 + g(3).</li>
+      <li><span class="rl">Paso 1 · Desarrollar</span><p class="do"><b>Qué hago:</b> 4 + 3 + 2 + g(1).</p></li><li><span class="rl">Paso 2 · Caso base</span><p class="do"><b>Qué hago:</b> g(1) = 1, total 10.</p></li>
+      <li class="final">Respuesta: <b>a)</b> 10.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) multiplica (sería el factorial). c) devuelve solo n. d) hay caso base para n ≤ 1.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u10-e8" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 8</span><span class="ptitle">Copiar una fórmula con referencias absolutas</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">La celda C2 contiene <code>=B2*$E$1</code>. Si se copia C2 en D5, ¿qué fórmula queda en D5?</p>
+    <ol class="alts"><li><b>a)</b> <code>=C5*$E$1</code></li><li><b>b)</b> <code>=B5*$E$1</code></li><li><b>c)</b> <code>=C5*$F$4</code></li><li><b>d)</b> <code>=B2*$E$1</code></li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Se mueve una columna a la derecha y tres filas abajo.</div>
+    <ol class="reveal">
+      <li class="hint">Lo que lleva <code>$</code> no se mueve.</li>
+      <li><span class="rl">Paso 1 · Relativa</span><p class="do"><b>Qué hago:</b> B2 se mueve igual que la celda: C5.</p></li><li><span class="rl">Paso 2 · Absoluta</span><p class="do"><b>Qué hago:</b> <code>$E$1</code> queda igual.</p></li>
+      <li class="final">Respuesta: <b>a)</b> <code>=C5*$E$1</code>.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) mueve solo las filas. c) mueve también la referencia absoluta. d) no mueve nada.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+</section>
+
+<section class="sec" id="u10-errores" data-block="errores" data-title="Trampas típicas">
+  <h2>Trampas típicas</h2>
+  <div class="trap"><b>Leer / como división entera.</b> <code>/</code> siempre da float en Python 3: <code>6 / 3</code> es 2.0. La división entera es <code>//</code>.</div><div class="trap"><b>Ignorar la sangría.</b> Un <code>return</code> o un <code>print</code> un nivel más afuera cambia por completo cuántas veces se ejecuta. Mira la columna en que empieza cada línea.</div><div class="trap"><b>Confundir el primer error.</b> Los errores de sintaxis se detectan antes de ejecutar, aunque una línea anterior fuera a dividir por cero. Primero busca <code>=</code> en lugar de <code>==</code>, <code>=&gt;</code>, dos puntos faltantes o sangría mala.</div><div class="trap"><b>range incluye el final.</b> <code>range(1, 4)</code> es 1, 2, 3. El último número nunca entra.</div><div class="trap"><b>Copiar una lista con =.</b> <code>b = a</code> no copia: cualquier cambio en b se ve en a.</div><div class="trap"><b>CONTAR frente a CONTARA y la columna de BUSCARV.</b> CONTAR solo cuenta números. En BUSCARV la columna se cuenta dentro del rango y el valor buscado debe estar en su primera columna.</div>
+</section>
+
+<section class="sec" id="u10-practica" data-block="practica" data-title="Práctica cronometrada">
+  <h2>Práctica cronometrada</h2>
+  <p>10 preguntas en 36 minutos, el ritmo del módulo 3 (3,6 minutos por pregunta). Usa solo la Casio fx-82MS y el FE Handbook. Inicia el reloj, responde todo y recién después mira la corrección de cada una.</p>
+  <div class="simulacro" id="u10-crono" data-minutes="36" data-total="10">
+    <div class="sim-bar"><div><span class="eb-lbl">Tiempo</span> <span class="sim-time"></span></div>
+      <div class="eb-btns"><button type="button" class="sim-start primary">Iniciar</button><button type="button" class="sim-reset">Reiniciar</button></div></div>
+  </div>
+  <div class="quiz" id="u10-quiz-1">
+    <div class="q" data-correct="a">
+      <p class="qt">1. Después de <code>x = 7 / 7</code>, ¿de qué tipo es x?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> <code>float</code></button><button type="button" data-o="b"><b>b)</b> <code>int</code></button><button type="button" data-o="c"><b>c)</b> <code>bool</code></button><button type="button" data-o="d"><b>d)</b> <code>str</code></button></div>
+      <p class="fb" data-o="a">Correcta: / siempre devuelve float (1.0).</p><p class="fb" data-o="b">Para obtener int se usa //.</p><p class="fb" data-o="c">Solo las comparaciones dan bool.</p><p class="fb" data-o="d">No hay comillas.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">2. ¿Qué imprime <code>print(2 + 3 * 2 ** 2)</code>?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 14</button><button type="button" data-o="b"><b>b)</b> 100</button><button type="button" data-o="c"><b>c)</b> 20</button><button type="button" data-o="d"><b>d)</b> 38</button></div>
+      <p class="fb" data-o="a">Correcta: 2 ** 2 = 4, 3 · 4 = 12, 2 + 12 = 14.</p><p class="fb" data-o="b">Evalúa de izquierda a derecha: (2 + 3) · 2 elevado a 2.</p><p class="fb" data-o="c">Hace (2 + 3) · 2 ** 2.</p><p class="fb" data-o="d">Calcula (3 · 2) ** 2 = 36 y después suma 2.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">3. ¿Qué imprime <code>print(5 &gt; 3 and not (2 == 2))</code>?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> <code>False</code></button><button type="button" data-o="b"><b>b)</b> <code>True</code></button><button type="button" data-o="c"><b>c)</b> <code>None</code></button><button type="button" data-o="d"><b>d)</b> Error de sintaxis</button></div>
+      <p class="fb" data-o="a">Correcta: True and not True es True and False.</p><p class="fb" data-o="b">Olvida el not.</p><p class="fb" data-o="c">Una expresión lógica da True o False.</p><p class="fb" data-o="d">La sintaxis es correcta.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">4. ¿Qué imprime este código?<code class="cb">n = 10
+c = 0
+while n &gt; 1:
+    n = n // 2
+    c += 1
+print(c)</code></p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 3</button><button type="button" data-o="b"><b>b)</b> 4</button><button type="button" data-o="c"><b>c)</b> 5</button><button type="button" data-o="d"><b>d)</b> Nunca termina</button></div>
+      <p class="fb" data-o="a">Correcta: n pasa por 5, 2 y 1.</p><p class="fb" data-o="b">Cuenta una vuelta extra con n = 1, pero la condición es n > 1.</p><p class="fb" data-o="c">Divide de a uno o cuenta mal.</p><p class="fb" data-o="d">n baja en cada vuelta.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">5. ¿Qué pasa al ejecutar este programa?<code class="cb">print(1 / 0)
+if x = 3:
+    print(x)</code></p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> SyntaxError en la línea 2, sin imprimir nada.</button><button type="button" data-o="b"><b>b)</b> ZeroDivisionError en la línea 1.</button><button type="button" data-o="c"><b>c)</b> NameError en la línea 2, porque x no está definida.</button><button type="button" data-o="d"><b>d)</b> Imprime infinito y después falla la línea 2.</button></div>
+      <p class="fb" data-o="a">Correcta: Python revisa la sintaxis de todo el archivo antes de ejecutar.</p><p class="fb" data-o="b">La línea 1 nunca llega a ejecutarse.</p><p class="fb" data-o="c">Antes de buscar x, falla la sintaxis de = en el if.</p><p class="fb" data-o="d">Python no imprime infinito al dividir por cero.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">6. ¿Qué imprime <code>print(len(&quot;a,b,,c&quot;.split(&quot;,&quot;)))</code>?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 4</button><button type="button" data-o="b"><b>b)</b> 3</button><button type="button" data-o="c"><b>c)</b> 5</button><button type="button" data-o="d"><b>d)</b> 6</button></div>
+      <p class="fb" data-o="a">Correcta: queda ['a', 'b', '', 'c'], con un string vacío entre las dos comas.</p><p class="fb" data-o="b">Olvida el string vacío.</p><p class="fb" data-o="c">Cuenta las comas más uno de más.</p><p class="fb" data-o="d">Es el largo del string original.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">7. ¿Qué lista produce <code>[x * x for x in range(5) if x % 2 == 1]</code>?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> [1, 9]</button><button type="button" data-o="b"><b>b)</b> [0, 4, 16]</button><button type="button" data-o="c"><b>c)</b> [1, 9, 25]</button><button type="button" data-o="d"><b>d)</b> [1, 3]</button></div>
+      <p class="fb" data-o="a">Correcta: los impares 1 y 3 al cuadrado.</p><p class="fb" data-o="b">Son los pares.</p><p class="fb" data-o="c">Incluye el 5, que range(5) no tiene.</p><p class="fb" data-o="d">No los eleva al cuadrado.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">8. ¿Qué imprime este código?<code class="cb">d = {&quot;a&quot;: 1}
+d[&quot;b&quot;] = d.get(&quot;a&quot;, 0) + 5
+print(d[&quot;b&quot;])</code></p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 6</button><button type="button" data-o="b"><b>b)</b> 5</button><button type="button" data-o="c"><b>c)</b> KeyError</button><button type="button" data-o="d"><b>d)</b> 1</button></div>
+      <p class="fb" data-o="a">Correcta: d.get('a', 0) es 1 porque la clave existe.</p><p class="fb" data-o="b">Usa el valor por defecto 0, que solo aplica si la clave no está.</p><p class="fb" data-o="c">get nunca lanza KeyError; y 'b' se crea antes de leerla.</p><p class="fb" data-o="d">Es d['a'].</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">9. El rango B1:B8 tiene 5 celdas con números, 2 con texto y 1 vacía. ¿Qué devuelve <code>=CONTARA(B1:B8)</code>?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 7</button><button type="button" data-o="b"><b>b)</b> 5</button><button type="button" data-o="c"><b>c)</b> 8</button><button type="button" data-o="d"><b>d)</b> 2</button></div>
+      <p class="fb" data-o="a">Correcta: cuenta las no vacías.</p><p class="fb" data-o="b">Es lo que devuelve CONTAR.</p><p class="fb" data-o="c">La vacía no se cuenta.</p><p class="fb" data-o="d">Son solo los textos.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">10. ¿Qué devuelve <code>=IZQUIERDA(&quot;Santiago&quot;;3)&amp;&quot;-&quot;&amp;LARGO(&quot;Chile&quot;)</code>?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> San-5</button><button type="button" data-o="b"><b>b)</b> ago-5</button><button type="button" data-o="c"><b>c)</b> San-Chile</button><button type="button" data-o="d"><b>d)</b> San5</button></div>
+      <p class="fb" data-o="a">Correcta: tres primeras letras, un guion y el largo de Chile.</p><p class="fb" data-o="b">Eso sería DERECHA.</p><p class="fb" data-o="c">LARGO devuelve un número.</p><p class="fb" data-o="d">Falta el guion que se concatena.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="u10-registro" data-block="registro" data-title="Registro de errores">
+  <h2>Registro de errores</h2>
+  <p>Cada pregunta que falles (aquí, en la guía oficial o en un simulacro) va a una tabla en tu cuaderno con estas columnas. Repásala el día antes del módulo 3.</p>
+  <div class="formulas"><table><thead><tr><th>Columna</th><th>Qué anotar</th><th>Ejemplo</th></tr></thead>
+  <tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Tabla de errores</th></tr>
+   <tr><td>Fuente</td><td>Dónde estaba la pregunta</td><td>Guía 2'2026 P48</td></tr>
+   <tr><td>Tema</td><td>Sección de esta unidad</td><td>Control de flujo</td></tr>
+   <tr><td>Causa</td><td>Concepto, cálculo, lectura del enunciado o tiempo</td><td>Lectura: no vi que el return estaba dentro del for externo</td></tr>
+   <tr><td>Regla</td><td>La frase que te evita repetirlo</td><td>Antes de contar iteraciones, marca con el dedo dónde termina cada bloque por su sangría</td></tr></tbody></table></div>
+</section>
+
+<section class="sec" id="u10-formulas" data-block="formulas" data-title="Tarjeta de fórmulas">
+  <h2>Tarjeta de fórmulas</h2>
+  <div class="formulas"><table><thead><tr><th>Fórmula</th><th>Significado</th><th>Válida si</th></tr></thead>
+  <tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Python</th></tr><tr><td><code>/</code> · <code>//</code> · <code>%</code> · <code>**</code></td><td>División (float) · división entera · resto · potencia</td><td>Números</td></tr><tr><td><code>range(a, b, p)</code></td><td>De a hasta b − 1, de p en p; b − a vueltas si p = 1</td><td>Enteros</td></tr><tr><td><code>s[a:b]</code> · <code>s[-1]</code></td><td>Corte de a a b − 1 · último elemento</td><td>Strings y listas</td></tr><tr><td><code>d.get(k, v)</code></td><td>Valor de k, o v si k no está</td><td>Diccionarios</td></tr><tr><td><code>b = a[:]</code></td><td>Copia de una lista (<code>b = a</code> es alias)</td><td>Listas</td></tr><tr><td><code>x = Clase()</code></td><td>Crea una instancia y ejecuta __init__</td><td>Clases</td></tr></tbody><tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Hojas de cálculo</th></tr><tr><td><code>=SI(cond;a;b)</code></td><td>a si la condición se cumple, si no b</td><td>Excel en español</td></tr><tr><td><code>=BUSCARV(v;rango;col;0)</code></td><td>Busca v en la primera columna del rango y devuelve la columna col</td><td>Coincidencia exacta con 0</td></tr><tr><td><code>=CONTAR(r)</code> · <code>=CONTARA(r)</code></td><td>Celdas con números · celdas no vacías</td><td>Siempre</td></tr><tr><td><code>$E$1</code> · <code>$E1</code> · <code>E$1</code></td><td>Fija fila y columna · solo columna · solo fila</td><td>Al copiar</td></tr></tbody></table></div>
+</section>
+</section>
