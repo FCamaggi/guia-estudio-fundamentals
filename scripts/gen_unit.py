@@ -2,7 +2,8 @@
 """Render a unit fragment (unidades/uNN-slug.html) from its data file (unidades/src/uNN.py).
 
 The data file defines a dict UNIT with: id, num, title, weight, file, mapa, teoria, ejemplos,
-trampas, practica, formulas, and optionally module (1, 2 or 3; default 2). Text fields are HTML (MathJax with $...$). Contract: SPEC-PEDAGOGICO.md.
+trampas, practica, formulas, and optionally module (1, 2 or 3; default 2) and formulas_head
+(three column titles for the formula card). Text fields are HTML (MathJax with $...$). Contract: SPEC-PEDAGOGICO.md.
 
     python3 scripts/gen_unit.py unidades/src/u05.py
 """
@@ -158,10 +159,11 @@ def formulas(u: dict) -> str:
     for name, rows in u["formulas"]:
         trs = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in rows)
         fams.append(f'<tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">{name}</th></tr>{trs}</tbody>')
+    head = "".join(f"<th>{h}</th>" for h in u.get("formulas_head", ["Fórmula", "Significado", "Válida si"]))
     return f"""
 <section class="sec" id="{u['id']}-formulas" data-block="formulas" data-title="Tarjeta de fórmulas">
   <h2>Tarjeta de fórmulas</h2>
-  <div class="formulas"><table><thead><tr><th>Fórmula</th><th>Significado</th><th>Válida si</th></tr></thead>
+  <div class="formulas"><table><thead><tr>{head}</tr></thead>
   {''.join(fams)}</table></div>
 </section>"""
 
