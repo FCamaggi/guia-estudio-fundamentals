@@ -1,0 +1,236 @@
+<!-- Generado por scripts/gen_sim.py desde unidades/src/s05.py. Editar el .py, no este archivo. -->
+<section class="unit" id="s05" data-num="S5" data-title="Simulacro M3 Ingeniería 1">
+  <header class="unit-head"><span class="unit-num">S5</span><h1>Simulacro M3 Ingeniería 1</h1><span class="unit-weight">32 preguntas · 1 h 55 min</span></header>
+  <div class="simulacro" id="s05-crono" data-minutes="115" data-total="32">
+    <div class="sim-bar"><div><span class="eb-lbl">Tiempo</span> <span class="sim-time"></span></div><div class="eb-btns"><button type="button" class="sim-start primary">Iniciar</button><button type="button" class="sim-reset">Reiniciar</button></div><div class="eb-score"><span class="ex-count"></span></div></div>
+  <div class="examen" id="s05-ex" data-sim="s05" data-module="3" data-n="32" data-meta="26">
+
+  <section class="sec" id="s05-instr" data-title="Instrucciones">
+  <h2>Instrucciones</h2>
+  <div class="key"><b>Cómo rendirlo.</b> 32 preguntas en 1 h 55 min, igual que el M3 Ingeniería real (jueves 25 de febrero, 12:10). Ten a mano solo la Casio fx-82MS, el FE Handbook 10.1, lápiz y hojas en blanco. Pulsa Iniciar, responde en orden y no abras nada más. Las incorrectas no descuentan, así que no dejes ninguna en blanco: antes de que se acabe el tiempo, marca algo en todas.</div>
+  <p>Según el plan de estudio, este simulacro va en la <b>semana 7</b> (15 al 21 de febrero), después de las tres unidades de M3. Es el módulo con menos tiempo por pregunta (3 minutos y 36 segundos): no ejecutes el código en tu cabeza línea por línea si puedes reconocer el patrón, y deja las de VAN para el final si te atrasas.</p>
+  <div class="formulas"><table><thead><tr><th>Ramo</th><th>Preguntas</th><th>Temas</th></tr></thead><tbody><tr><td>Economía</td><td>12</td><td>Costo de oportunidad y hundido, equilibrio, impuestos y pérdida social, excedente, elasticidad, monopolio, VAN, perpetuidades, inflación</td></tr><tr><td>Computación</td><td>12</td><td>Python (operadores, strings, ciclos, listas, diccionarios, recursión, clases y excepciones) y hojas de cálculo (referencias, SUMAR.SI, BUSCARV, SI anidado)</td></tr><tr><td>Ética</td><td>8</td><td>Relativismo, Aristóteles, Kant, utilitarismo, Rawls, Jonas, Código de Ética del Colegio de Ingenieros</td></tr></tbody></table></div>
+  <p>Al terminar, pulsa <b>Corregir</b> al final de la página. Verás tu puntaje, el desglose por ramo, la solución de cada pregunta con el enlace a la sección de la guía que conviene repasar y tu total estimado de los tres módulos contra los 66 de 110 que se necesitan para aprobar. Las preguntas son propias, escritas con el mismo formato y temario que las guías oficiales.</p>
+  </section>
+
+  <section class="sec" id="s05-r1" data-title="Economía (1 a 12)">
+  <h2>Economía · preguntas 1 a 12</h2>
+    <div class="q exq" id="s05-q1" data-correct="c" data-ramo="Economía" data-sec="u09-t1">
+      <p class="qt">1. Ana gana \$800.000 al mes y deja su trabajo durante un año para estudiar un magíster cuyo arancel anual es \$6.000.000. Sus gastos de comida y arriendo no cambian. ¿Cuál es el costo de oportunidad de estudiar ese año?</p>
+      <div class="opts"><button type="button" data-o="a">\$6.000.000</button><button type="button" data-o="b">\$9.600.000</button><button type="button" data-o="c">\$15.600.000</button><button type="button" data-o="d">\$18.000.000</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>Costo de oportunidad = lo que paga más lo que deja de ganar: $6{,}0 + 12 \times 0{,}8 = 15{,}6$ millones. Comida y arriendo no cuentan porque los paga estudie o no.</p><p>a) olvida el sueldo que deja de ganar; b) olvida el arancel; d) suma además gastos que no cambian con la decisión.</p><p class="ex-rev">Repasar: <a href="#u09-t1">U09, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s05-q2" data-correct="d" data-ramo="Economía" data-sec="u09-t1">
+      <p class="qt">2. Una empresa ya gastó \$2 millones en un proyecto que no se puede recuperar. Terminarlo cuesta \$3 millones más y generaría ingresos por \$4 millones; abandonarlo no genera ingresos. ¿Qué conviene?</p>
+      <div class="opts"><button type="button" data-o="a">Abandonarlo, porque el costo total (\$5 millones) supera los ingresos.</button><button type="button" data-o="b">Abandonarlo, porque ya perdió \$2 millones.</button><button type="button" data-o="c">Da lo mismo: en ambos casos pierde \$2 millones.</button><button type="button" data-o="d">Terminarlo, porque los ingresos que faltan superan el costo que falta.</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>Los \$2 millones son un costo hundido: se pagaron con cualquier decisión. En el margen, terminar cuesta 3 y da 4: gana 1 más que abandonar (resultado total −1 contra −2).</p><p>a) y b) cuentan el costo hundido; c) calcula mal el caso de terminar.</p><p class="ex-rev">Repasar: <a href="#u09-t1">U09, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s05-q3" data-correct="a" data-ramo="Economía" data-sec="u09-t2">
+      <p class="qt">3. La demanda de un bien es $Q_d = 100 - 2P$ y la oferta es $Q_s = 20 + 2P$. ¿Cuál es el equilibrio?</p>
+      <div class="opts"><button type="button" data-o="a">$P = 20$, $Q = 60$</button><button type="button" data-o="b">$P = 30$, $Q = 40$</button><button type="button" data-o="c">$P = 40$, $Q = 20$</button><button type="button" data-o="d">$P = 60$, $Q = 20$</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p>$100 - 2P = 20 + 2P \Rightarrow 4P = 80 \Rightarrow P = 20$ y $Q = 100 - 40 = 60$. Comprobación con la oferta: $20 + 40 = 60$.</p><p>b) resuelve $100 - 2P = 2P + 20$ con un signo cambiado; c) y d) confunden precio y cantidad.</p><p class="ex-rev">Repasar: <a href="#u09-t2">U09, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s05-q4" data-correct="c" data-ramo="Economía" data-sec="u09-t4">
+      <p class="qt">4. En el mercado anterior ($Q_d = 100 - 2P$, $Q_s = 20 + 2P$) se cobra a los vendedores un impuesto de \$10 por unidad. ¿Qué precio pagan ahora los consumidores?</p>
+      <div class="opts"><button type="button" data-o="a">\$15</button><button type="button" data-o="b">\$20</button><button type="button" data-o="c">\$25</button><button type="button" data-o="d">\$30</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>Los vendedores reciben $P - 10$: $Q_s = 20 + 2(P - 10) = 2P$. Igualando con la demanda: $100 - 2P = 2P \Rightarrow P = 25$. Los vendedores reciben 15 y se transan 50 unidades. El impuesto se reparte por mitades porque las pendientes son iguales.</p><p>a) es lo que reciben los vendedores; d) supone que todo el impuesto lo pagan los consumidores; b) es el precio sin impuesto.</p><p class="ex-rev">Repasar: <a href="#u09-t4">U09, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s05-q5" data-correct="a" data-ramo="Economía" data-sec="u09-t4">
+      <p class="qt">5. En la situación de la pregunta anterior (impuesto de \$10, la cantidad baja de 60 a 50 unidades), ¿cuál es la pérdida de eficiencia (pérdida social) del impuesto?</p>
+      <div class="opts"><button type="button" data-o="a">\$50</button><button type="button" data-o="b">\$100</button><button type="button" data-o="c">\$500</button><button type="button" data-o="d">\$600</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p>Triángulo de pérdida social: $\tfrac12 \times \text{impuesto} \times \Delta Q = \tfrac12 \times 10 \times 10 = 50$.</p><p>b) olvida el ½; c) es la recaudación ($10 \times 50$); d) multiplica el impuesto por la cantidad sin impuesto.</p><p class="ex-rev">Repasar: <a href="#u09-t4">U09, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s05-q6" data-correct="b" data-ramo="Economía" data-sec="u09-t4">
+      <p class="qt">6. Con la demanda $Q_d = 100 - 2P$ y el equilibrio sin impuesto ($P = 20$, $Q = 60$), ¿cuánto vale el excedente del consumidor?</p>
+      <div class="opts"><button type="button" data-o="a">\$600</button><button type="button" data-o="b">\$900</button><button type="button" data-o="c">\$1200</button><button type="button" data-o="d">\$1800</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>La demanda corta el eje del precio en $P = 50$ (donde $Q_d = 0$). Excedente: $\tfrac12 \times (50 - 20) \times 60 = 900$.</p><p>d) olvida el ½; c) usa el precio máximo como 60; a) usa como altura el precio de equilibrio.</p><p class="ex-rev">Repasar: <a href="#u09-t4">U09, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s05-q7" data-correct="d" data-ramo="Economía" data-sec="u09-t3">
+      <p class="qt">7. Un cine sube el precio de la entrada un 10 % y el número de entradas vendidas cae un 25 %. ¿Qué se puede concluir?</p>
+      <div class="opts"><button type="button" data-o="a">La demanda es inelástica y el ingreso total sube.</button><button type="button" data-o="b">La demanda es elástica y el ingreso total sube.</button><button type="button" data-o="c">La demanda tiene elasticidad unitaria y el ingreso no cambia.</button><button type="button" data-o="d">La demanda es elástica y el ingreso total baja.</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>Elasticidad: $-25\,\%/10\,\% = -2{,}5$, mayor que 1 en valor absoluto: demanda elástica. El ingreso cambia en el factor $1{,}10 \times 0{,}75 = 0{,}825$: baja un 17,5 %.</p><p>a) invierte la clasificación; b) olvida que con demanda elástica subir el precio baja el ingreso.</p><p class="ex-rev">Repasar: <a href="#u09-t3">U09, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s05-q8" data-correct="a" data-ramo="Economía" data-sec="u09-t3">
+      <p class="qt">8. Con la demanda $Q_d = 100 - 2P$, ¿cuál es la elasticidad precio de la demanda en el punto $P = 20$?</p>
+      <div class="opts"><button type="button" data-o="a">−0,67</button><button type="button" data-o="b">−1,5</button><button type="button" data-o="c">−2</button><button type="button" data-o="d">−40</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p>$\varepsilon = \dfrac{dQ}{dP}\cdot\dfrac{P}{Q} = -2 \times \dfrac{20}{60} = -0{,}67$. Es inelástica en ese punto.</p><p>c) es solo la pendiente; b) invierte la fórmula, $(dP/dQ)(Q/P) = -0{,}5 \times 3$; d) olvida dividir por $Q$.</p><p class="ex-rev">Repasar: <a href="#u09-t3">U09, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s05-q9" data-correct="c" data-ramo="Economía" data-sec="u09-t5">
+      <p class="qt">9. Un monopolista enfrenta la demanda $P = 100 - Q$ y tiene costo marginal constante igual a 20. ¿Qué precio cobra para maximizar su utilidad?</p>
+      <div class="opts"><button type="button" data-o="a">\$20</button><button type="button" data-o="b">\$40</button><button type="button" data-o="c">\$60</button><button type="button" data-o="d">\$80</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>Ingreso marginal: $IMg = 100 - 2Q$. Iguala $IMg = CMg$: $100 - 2Q = 20 \Rightarrow Q = 40$. El precio sale de la demanda: $P = 100 - 40 = 60$.</p><p>b) es la cantidad; a) es el precio de competencia perfecta ($P = CMg$); d) resta el costo marginal al intercepto de la demanda.</p><p class="ex-rev">Repasar: <a href="#u09-t5">U09, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s05-q10" data-correct="b" data-ramo="Economía" data-sec="u09-t6">
+      <p class="qt">10. Un proyecto requiere invertir \$1000 hoy y entrega \$600 al final de cada uno de los próximos 2 años. Con tasa de descuento de 10 % anual, ¿cuál es su VAN?</p>
+      <div class="opts"><button type="button" data-o="a">−\$91</button><button type="button" data-o="b">\$41</button><button type="button" data-o="c">\$91</button><button type="button" data-o="d">\$200</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>$VAN = -1000 + \dfrac{600}{1{,}1} + \dfrac{600}{1{,}1^2} = -1000 + 545{,}5 + 495{,}9 = 41{,}3$. Con la Casio, o con el factor $P/A$ de la p. 230 del FE Handbook: $600 \times 1{,}7355 - 1000$.</p><p>d) no descuenta; c) descuenta los 1200 como un solo flujo en el año 1; a) cambia el signo de ese error.</p><p class="ex-rev">Repasar: <a href="#u09-t6">U09, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s05-q11" data-correct="c" data-ramo="Economía" data-sec="u09-t6">
+      <p class="qt">11. Un bono paga \$50.000 al final de cada año, para siempre, y el pago crece 3 % al año. Con tasa de descuento de 8 %, ¿cuánto vale hoy?</p>
+      <div class="opts"><button type="button" data-o="a">\$454.545</button><button type="button" data-o="b">\$625.000</button><button type="button" data-o="c">\$1.000.000</button><button type="button" data-o="d">\$1.666.667</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>Perpetuidad creciente: $VP = \dfrac{C_1}{r - g} = \dfrac{50.000}{0{,}08 - 0{,}03} = 1.000.000$.</p><p>b) ignora el crecimiento ($50.000/0{,}08$); a) divide por $r + g$; d) divide por $g$.</p><p class="ex-rev">Repasar: <a href="#u09-t6">U09, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s05-q12" data-correct="b" data-ramo="Economía" data-sec="u09-t6">
+      <p class="qt">12. Un depósito ofrece una tasa nominal de 12 % anual y se espera una inflación de 4 % anual. ¿Cuál es la tasa real?</p>
+      <div class="opts"><button type="button" data-o="a">3,0 %</button><button type="button" data-o="b">7,7 %</button><button type="button" data-o="c">8,0 %</button><button type="button" data-o="d">16,5 %</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>Relación de Fisher, la misma del FE Handbook (p. 231, $d = i + f + i f$): $1 + 0{,}12 = (1 + i)(1{,}04) \Rightarrow i = 1{,}12/1{,}04 - 1 = 7{,}7\,\%$.</p><p>c) es la resta aproximada, que ignora el término cruzado; d) suma en vez de despejar; a) divide 12 por 4.</p><p class="ex-rev">Repasar: <a href="#u09-t6">U09, sección de la guía</a></p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="s05-r2" data-title="Computación (13 a 24)">
+  <h2>Computación · preguntas 13 a 24</h2>
+    <div class="q exq" id="s05-q13" data-correct="b" data-ramo="Computación" data-sec="u10-t1">
+      <p class="qt">13. ¿Qué imprime <code>print(7 // 2 + 7 % 2 * 2 ** 2)</code>?</p>
+      <div class="opts"><button type="button" data-o="a">5</button><button type="button" data-o="b">7</button><button type="button" data-o="c">11</button><button type="button" data-o="d">19</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>Orden: primero <code>**</code> (<code>2 ** 2 = 4</code>), luego <code>//</code>, <code>%</code> y <code>*</code> de izquierda a derecha (<code>7 // 2 = 3</code>, <code>7 % 2 = 1</code>, <code>1 * 4 = 4</code>), y al final la suma: 3 + 4 = 7.</p><p>c) suma antes de multiplicar; a) usa <code>2 * 2</code> como 2; d) evalúa todo de izquierda a derecha.</p><p class="ex-rev">Repasar: <a href="#u10-t1">U10, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s05-q14" data-correct="d" data-ramo="Computación" data-sec="u10-t1">
+      <p class="qt">14. ¿Qué valor queda en <code>x</code> después de <code>x = &quot;3&quot; * 2 + &quot;1&quot;</code>?</p>
+      <div class="opts"><button type="button" data-o="a">El entero 7</button><button type="button" data-o="b">El string "7"</button><button type="button" data-o="c">Se produce un TypeError</button><button type="button" data-o="d">El string "331"</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>Con strings, <code>*</code> repite y <code>+</code> concatena: <code>&quot;3&quot; * 2</code> es <code>&quot;33&quot;</code> y al sumar <code>&quot;1&quot;</code> queda <code>&quot;331&quot;</code>.</p><p>c) daría error solo si se sumara un string con un entero; a) y b) tratan el texto como número.</p><p class="ex-rev">Repasar: <a href="#u10-t1">U10, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s05-q15" data-correct="a" data-ramo="Computación" data-sec="u10-t2">
+      <p class="qt">15. ¿Qué imprime el siguiente código?<code class="cb">s = 0
+for i in range(1, 10, 3):
+    s += i
+print(s)</code></p>
+      <div class="opts"><button type="button" data-o="a">12</button><button type="button" data-o="b">18</button><button type="button" data-o="c">22</button><button type="button" data-o="d">45</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p><code>range(1, 10, 3)</code> entrega 1, 4 y 7 (el 10 no se incluye). Suma: 12.</p><p>c) incluye el 10; d) suma todos los enteros del 1 al 9; b) parte en 0 (0 + 3 + 6 + 9).</p><p class="ex-rev">Repasar: <a href="#u10-t2">U10, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s05-q16" data-correct="c" data-ramo="Computación" data-sec="u10-t2">
+      <p class="qt">16. ¿Qué imprime el siguiente código?<code class="cb">n = 20
+c = 0
+while n &gt; 1:
+    if n % 2 == 0:
+        n = n // 2
+    else:
+        n = 3 * n + 1
+    c += 1
+print(c)</code></p>
+      <div class="opts"><button type="button" data-o="a">5</button><button type="button" data-o="b">6</button><button type="button" data-o="c">7</button><button type="button" data-o="d">8</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>Secuencia: 20, 10, 5, 16, 8, 4, 2, 1. Son 7 pasos hasta llegar a 1, y el ciclo termina porque la condición pide $n &gt; 1$.</p><p>d) cuenta también el valor inicial; b) se detiene en 2; a) olvida el paso por 16.</p><p class="ex-rev">Repasar: <a href="#u10-t2">U10, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s05-q17" data-correct="a" data-ramo="Computación" data-sec="u10-t3">
+      <p class="qt">17. ¿Qué imprime el siguiente código?<code class="cb">a = [1, 2, 3]
+b = a
+b.append(4)
+c = a[:]
+c.append(5)
+print(len(a), len(b), len(c))</code></p>
+      <div class="opts"><button type="button" data-o="a">4 4 5</button><button type="button" data-o="b">3 4 5</button><button type="button" data-o="c">4 4 4</button><button type="button" data-o="d">3 4 4</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p><code>b = a</code> no copia: <code>a</code> y <code>b</code> son la misma lista, que queda con 4 elementos. <code>a[:]</code> sí crea una copia, así que <code>c</code> llega a 5 sin cambiar <code>a</code>.</p><p>b) supone que <code>b = a</code> copia; c) supone que <code>a[:]</code> no copia y además olvida el append.</p><p class="ex-rev">Repasar: <a href="#u10-t3">U10, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s05-q18" data-correct="d" data-ramo="Computación" data-sec="u10-t3">
+      <p class="qt">18. ¿Qué imprime el siguiente código?<code class="cb">conteo = {}
+for letra in &quot;banana&quot;:
+    conteo[letra] = conteo.get(letra, 0) + 1
+print(conteo[&quot;a&quot;] * 10 + conteo[&quot;n&quot;])</code></p>
+      <div class="opts"><button type="button" data-o="a">5</button><button type="button" data-o="b">23</button><button type="button" data-o="c">31</button><button type="button" data-o="d">32</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>El diccionario queda <code>{&#x27;b&#x27;: 1, &#x27;a&#x27;: 3, &#x27;n&#x27;: 2}</code>. Entonces $3 \times 10 + 2 = 32$.</p><p>b) intercambia los conteos de a y n; c) cuenta la b en lugar de la n; a) suma 3 + 2.</p><p class="ex-rev">Repasar: <a href="#u10-t3">U10, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s05-q19" data-correct="a" data-ramo="Computación" data-sec="u10-t4">
+      <p class="qt">19. ¿Qué imprime el siguiente código?<code class="cb">def f(n):
+    if n &lt;= 1:
+        return 1
+    return n * f(n - 2)
+
+print(f(7))</code></p>
+      <div class="opts"><button type="button" data-o="a">105</button><button type="button" data-o="b">5040</button><button type="button" data-o="c">945</button><button type="button" data-o="d">15</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p>$f(7) = 7 \cdot f(5) = 7 \cdot 5 \cdot f(3) = 7 \cdot 5 \cdot 3 \cdot f(1) = 105$. Es el doble factorial de 7.</p><p>b) es $7!$, como si bajara de a 1; c) es $9 \cdot 7 \cdot 5 \cdot 3$; d) suma en vez de multiplicar (7 + 5 + 3).</p><p class="ex-rev">Repasar: <a href="#u10-t4">U10, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s05-q20" data-correct="c" data-ramo="Computación" data-sec="u10-t4">
+      <p class="qt">20. ¿Qué imprime el siguiente código?<code class="cb">class Cuenta:
+    def __init__(self, saldo):
+        self.saldo = saldo
+
+    def retirar(self, monto):
+        if monto &gt; self.saldo:
+            raise ValueError(&quot;sin fondos&quot;)
+        self.saldo -= monto
+
+c = Cuenta(100)
+try:
+    c.retirar(30)
+    c.retirar(80)
+except ValueError:
+    c.saldo += 5
+print(c.saldo)</code></p>
+      <div class="opts"><button type="button" data-o="a">−10</button><button type="button" data-o="b">70</button><button type="button" data-o="c">75</button><button type="button" data-o="d">105</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>El primer retiro deja el saldo en 70. El segundo pide 80 &gt; 70 y lanza <code>ValueError</code> antes de descontar, así que el saldo sigue en 70. El <code>except</code> suma 5: imprime 75.</p><p>a) descuenta los 80 a pesar del error; b) olvida el bloque <code>except</code>; d) supone que el error ocurre en el primer retiro.</p><p class="ex-rev">Repasar: <a href="#u10-t4">U10, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s05-q21" data-correct="b" data-ramo="Computación" data-sec="u10-t5">
+      <p class="qt">21. En una hoja de cálculo, la celda C2 contiene <code>=A2*$B$1</code>. Se copia C2 y se pega en D3. ¿Qué fórmula queda en D3?</p>
+      <div class="opts"><button type="button" data-o="a"><code>=A2*$B$1</code></button><button type="button" data-o="b"><code>=B3*$B$1</code></button><button type="button" data-o="c"><code>=B3*$C$2</code></button><button type="button" data-o="d"><code>=A3*$B$1</code></button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>Al copiar una columna a la derecha y una fila hacia abajo, las referencias relativas se desplazan igual: <code>A2</code> pasa a <code>B3</code>. La referencia <code>$B$1</code> es absoluta y no cambia.</p><p>c) desplaza también la absoluta; d) mueve solo la fila; a) no mueve nada.</p><p class="ex-rev">Repasar: <a href="#u10-t5">U10, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s05-q22" data-correct="c" data-ramo="Computación" data-sec="u10-t5">
+      <p class="qt">22. En una hoja, el rango A1:A5 contiene Norte, Sur, Norte, Este, Norte, y el rango B1:B5 contiene 10, 20, 30, 40, 50. ¿Qué entrega <code>=SUMAR.SI(A1:A5;&quot;Norte&quot;;B1:B5)</code> (SUMIF en inglés)?</p>
+      <div class="opts"><button type="button" data-o="a">3</button><button type="button" data-o="b">30</button><button type="button" data-o="c">90</button><button type="button" data-o="d">150</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>Suma los valores de B en las filas donde A dice Norte: filas 1, 3 y 5, es decir 10 + 30 + 50 = 90.</p><p>a) cuenta las filas (eso hace <code>CONTAR.SI</code>); d) suma todo B; b) entrega el promedio.</p><p class="ex-rev">Repasar: <a href="#u10-t5">U10, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s05-q23" data-correct="b" data-ramo="Computación" data-sec="u10-t5">
+      <p class="qt">23. Las celdas A2:C5 tienen una tabla con código, producto y precio: (101, Tornillo, 50), (102, Tuerca, 30), (103, Perno, 80), (104, Arandela, 10). ¿Qué entrega <code>=BUSCARV(103;A2:C5;3;FALSO)</code>?</p>
+      <div class="opts"><button type="button" data-o="a">Perno</button><button type="button" data-o="b">80</button><button type="button" data-o="c">10</button><button type="button" data-o="d">103</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>Busca 103 en la primera columna del rango (coincidencia exacta por <code>FALSO</code>) y devuelve la columna 3 de esa fila: el precio, 80.</p><p>a) es la columna 2; c) toma la última fila; d) devuelve la columna 1.</p><p class="ex-rev">Repasar: <a href="#u10-t5">U10, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s05-q24" data-correct="b" data-ramo="Computación" data-sec="u10-t5">
+      <p class="qt">24. La celda B2 vale 3,7. ¿Qué entrega <code>=SI(B2&gt;=4;&quot;Aprobado&quot;;SI(B2&gt;=3,5;&quot;Examen&quot;;&quot;Reprobado&quot;))</code>?</p>
+      <div class="opts"><button type="button" data-o="a">Aprobado</button><button type="button" data-o="b">Examen</button><button type="button" data-o="c">Reprobado</button><button type="button" data-o="d">Un error, porque hay dos SI</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>b)</b></p><p>3,7 no cumple $\ge 4$, así que se evalúa el segundo <code>SI</code>: 3,7 sí cumple $\ge 3{,}5$ y entrega Examen.</p><p>a) redondea 3,7 a 4; c) se queda con el último valor; d) los <code>SI</code> anidados son válidos.</p><p class="ex-rev">Repasar: <a href="#u10-t5">U10, sección de la guía</a></p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="s05-r3" data-title="Ética (25 a 32)">
+  <h2>Ética · preguntas 25 a 32</h2>
+    <div class="q exq" id="s05-q25" data-correct="d" data-ramo="Ética" data-sec="u11-t1">
+      <p class="qt">25. Un ingeniero afirma: «Aceptar regalos de proveedores es correcto aquí, porque en este país todos lo hacen; lo que está bien depende de lo que acepta cada sociedad». ¿Qué posición expresa?</p>
+      <div class="opts"><button type="button" data-o="a">Utilitarismo</button><button type="button" data-o="b">Ética de la virtud</button><button type="button" data-o="c">Deontología kantiana</button><button type="button" data-o="d">Relativismo cultural</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>Hacer depender lo correcto de lo que acepta cada sociedad es relativismo cultural. Su problema: no permite criticar prácticas aceptadas (como el soborno) ni hablar de progreso moral.</p><p>a) juzgaría por las consecuencias para todos; b) por el carácter; c) por un deber universal.</p><p class="ex-rev">Repasar: <a href="#u11-t1">U11, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s05-q26" data-correct="d" data-ramo="Ética" data-sec="u11-t2">
+      <p class="qt">26. Según Aristóteles, la valentía es:</p>
+      <div class="opts"><button type="button" data-o="a">No sentir miedo nunca.</button><button type="button" data-o="b">Obedecer la ley aunque sea peligroso.</button><button type="button" data-o="c">La acción que produce más felicidad para el mayor número.</button><button type="button" data-o="d">El término medio entre la cobardía y la temeridad, elegido con prudencia.</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>Para Aristóteles la virtud es un hábito que se adquiere practicando y consiste en un término medio entre dos vicios, uno por defecto (cobardía) y otro por exceso (temeridad), fijado por la prudencia.</p><p>a) describe la temeridad o la insensibilidad; b) confunde virtud con obediencia; c) es el criterio utilitarista.</p><p class="ex-rev">Repasar: <a href="#u11-t2">U11, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s05-q27" data-correct="a" data-ramo="Ética" data-sec="u11-t3">
+      <p class="qt">27. Una ingeniera podría cerrar un contrato más rápido si le dice al cliente que una prueba se hizo cuando no se hizo. Lo rechaza pensando: «si todos mintieran cuando les conviene, nadie podría confiar en un informe». ¿Qué criterio ético usa?</p>
+      <div class="opts"><button type="button" data-o="a">El imperativo categórico de Kant (universalizar la máxima)</button><button type="button" data-o="b">El cálculo utilitarista de consecuencias</button><button type="button" data-o="c">El velo de ignorancia de Rawls</button><button type="button" data-o="d">El relativismo cultural</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p>Probar si la máxima de la acción se puede querer como ley universal es la primera formulación del imperativo categórico. Una mentira universalizada destruye la confianza que la hace posible, así que el deber es no mentir.</p><p>b) miraría el balance de beneficios; c) es un método para elegir principios de justicia; d) dependería de la costumbre.</p><p class="ex-rev">Repasar: <a href="#u11-t3">U11, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s05-q28" data-correct="c" data-ramo="Ética" data-sec="u11-t3">
+      <p class="qt">28. Para elegir el trazado de una carretera, un equipo compara las alternativas sumando los beneficios y los daños para todas las personas afectadas, y elige la de mayor bienestar total. ¿Qué enfoque aplica?</p>
+      <div class="opts"><button type="button" data-o="a">Ética de la virtud</button><button type="button" data-o="b">Deontología kantiana</button><button type="button" data-o="c">Utilitarismo</button><button type="button" data-o="d">Teoría de la justicia de Rawls</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>Elegir la acción que produce el mayor bienestar total para el conjunto de afectados es el criterio utilitarista (Bentham, Mill). Su crítica clásica: puede justificar cargar un daño grande sobre unos pocos si el total mejora.</p><p>d) pondría primero a los menos aventajados; b) se fijaría en deberes y en no tratar a nadie solo como medio.</p><p class="ex-rev">Repasar: <a href="#u11-t3">U11, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s05-q29" data-correct="a" data-ramo="Ética" data-sec="u11-t3">
+      <p class="qt">29. Según el principio de la diferencia de John Rawls, una desigualdad económica es aceptable si:</p>
+      <div class="opts"><button type="button" data-o="a">Beneficia a los miembros menos aventajados de la sociedad.</button><button type="button" data-o="b">Es el resultado de un mercado libre.</button><button type="button" data-o="c">Aumenta el bienestar total, aunque empeore a algunos.</button><button type="button" data-o="d">La aprueba la mayoría de los votantes.</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>a)</b></p><p>Detrás del velo de ignorancia, Rawls deduce que las desigualdades solo son justas si mejoran la situación de los menos aventajados (y si los cargos están abiertos a todos con igualdad de oportunidades).</p><p>c) es utilitarismo; b) y d) no son criterios de Rawls.</p><p class="ex-rev">Repasar: <a href="#u11-t3">U11, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s05-q30" data-correct="d" data-ramo="Ética" data-sec="u11-t4">
+      <p class="qt">30. Una empresa evalúa liberar un organismo modificado cuyos efectos en el ecosistema a largo plazo son inciertos y podrían ser irreversibles. Según Hans Jonas, ¿cómo debería decidir?</p>
+      <div class="opts"><button type="button" data-o="a">Seguir adelante mientras no se haya demostrado un daño.</button><button type="button" data-o="b">Decidir solo según la rentabilidad, porque el futuro no se puede prever.</button><button type="button" data-o="c">Dejar la decisión a los consumidores.</button><button type="button" data-o="d">Dar más peso al pronóstico de daño grave que al optimista y actuar con precaución.</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>Jonas pide una ética de la responsabilidad hacia las generaciones futuras: ante efectos de gran alcance e inciertos, la «heurística del temor» da prioridad al pronóstico malo. Es la base del principio de precaución.</p><p>a) invierte la carga de la prueba; b) y c) ignoran la responsabilidad por efectos que no se pueden revertir.</p><p class="ex-rev">Repasar: <a href="#u11-t4">U11, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s05-q31" data-correct="d" data-ramo="Ética" data-sec="u11-t5">
+      <p class="qt">31. Un ingeniero integra la comisión que evalúa las ofertas de una licitación. Una de las empresas que postulan es de su hermano. Según el Código de Ética del Colegio de Ingenieros, lo que corresponde es:</p>
+      <div class="opts"><button type="button" data-o="a">Evaluar con especial cuidado para no favorecerlo.</button><button type="button" data-o="b">Evaluar normalmente, porque la empresa es de su hermano y no suya.</button><button type="button" data-o="c">Avisarle a su hermano para que mejore la oferta.</button><button type="button" data-o="d">Declarar el conflicto de interés a tiempo y apartarse de la evaluación de esa oferta.</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>d)</b></p><p>El código pide evitar los conflictos de interés o declararlos oportunamente, y mantener independencia de criterio. Aunque crea que puede ser imparcial, debe informarlo y no participar en esa evaluación.</p><p>a) y b) ocultan el conflicto; c) además rompe la confidencialidad y la competencia leal.</p><p class="ex-rev">Repasar: <a href="#u11-t5">U11, sección de la guía</a></p></div>
+    </div>
+    <div class="q exq" id="s05-q32" data-correct="c" data-ramo="Ética" data-sec="u11-t5">
+      <p class="qt">32. Durante una inspección, una ingeniera detecta una falla en una estructura que pone en riesgo a sus usuarios. El cliente le pide que no lo incluya en el informe para no retrasar la entrega. Según el Código de Ética, ¿qué es INCORRECTO?</p>
+      <div class="opts"><button type="button" data-o="a">Informar el riesgo al cliente y advertirle de las consecuencias de ignorarlo.</button><button type="button" data-o="b">Incluir la falla en el informe, que debe ser objetivo y veraz.</button><button type="button" data-o="c">Omitir la falla por lealtad y confidencialidad con el cliente.</button><button type="button" data-o="d">Negarse a firmar un informe que no refleje lo observado.</button></div>
+      <div class="ex-sol"><p class="ex-ans">Respuesta: <b>c)</b></p><p>La lealtad y la confidencialidad con el mandante tienen un límite: no pueden ir contra la seguridad de las personas ni contra la veracidad del informe. Omitir la falla es lo incorrecto.</p><p>a), b) y d) son deberes que el código pide: advertir riesgos, informar con veracidad y responder por lo que se firma.</p><p class="ex-rev">Repasar: <a href="#u11-t5">U11, sección de la guía</a></p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="s05-correccion" data-title="Corrección">
+  <h2>Corrección</h2>
+  <p>Corrige cuando se acabe el tiempo o cuando termines. Después de corregir ya no puedes cambiar respuestas; con <b>Borrar respuestas</b> lo puedes volver a rendir, pero el resultado guardado es el de la primera corrección.</p>
+  <div class="ex-bar"><button type="button" class="ex-grade primary">Corregir</button><button type="button" class="ex-clear">Borrar respuestas</button></div>
+  <div class="ex-result" aria-live="polite"></div>
+  <details class="ex-key"><summary>Pauta rápida (solo letras)</summary><p class="ex-keys">1 c · 2 d · 3 a · 4 c · 5 a · 6 b · 7 d · 8 a · 9 c · 10 b · 11 c · 12 b · 13 b · 14 d · 15 a · 16 c · 17 a · 18 d · 19 a · 20 c · 21 b · 22 c · 23 b · 24 b · 25 d · 26 d · 27 a · 28 c · 29 a · 30 d · 31 d · 32 c</p><p class="muted">Distribución de respuestas: a) 8, b) 7, c) 9, d) 8.</p></details>
+  </section>
+  </div>
+  </div>
+</section>
