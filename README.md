@@ -15,7 +15,7 @@ python3 scripts/build_figures.py        # figuras SVG desde figuras/src/
 python3 scripts/build.py                # index.html y dist/guia-examen.html
 ```
 
-Estado (27 dic 2026): unidades de M2 listas (Química, Dinámica, Termodinámica, Electricidad y Magnetismo). Faltan M1, M3 y los simulacros.
+Estado (27 dic 2026): unidades de M2 listas (Química, Dinámica, Termodinámica, Electricidad y Magnetismo) y de M1 (Cálculo I, II y III, Ecuaciones Diferenciales, Álgebra Lineal, Probabilidades y Estadística). Faltan M3 y los simulacros.
 
 ## Escribir o editar una unidad
 
@@ -23,6 +23,7 @@ Cada unidad se escribe como datos en `unidades/src/uNN.py` (teoría, preguntas r
 
 ```sh
 python3 scripts/gen_unit.py unidades/src/u05.py   # escribe unidades/u05-quimica.html
+# "module": 1, 2 o 3 en el .py fija el ritmo de la práctica (5, 4,3 o 3,6 min por pregunta)
 python3 scripts/build.py
 ```
 

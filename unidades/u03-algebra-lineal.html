@@ -1,0 +1,256 @@
+<!-- Generado por scripts/gen_unit.py desde unidades/src/u03.py. Editar el .py, no este archivo. -->
+<section class="unit" id="u03" data-num="AL" data-title="Álgebra Lineal">
+  <header class="unit-head"><span class="unit-num">AL</span><h1>Álgebra Lineal</h1><span class="unit-weight">4 preguntas de 30 en el módulo 1 · unos 20 minutos</span></header>
+
+<section class="sec" id="u03-mapa" data-block="mapa" data-title="Mapa de la unidad">
+  <h2>Mapa de la unidad</h2>
+  <div class="key"><b>Idea central.</b> Álgebra Lineal trae 4 preguntas y casi todas son de propiedades: cuánto vale un determinante después de una operación, cuál es una base de un subespacio, qué matriz representa una transformación, qué afirmación sobre matrices es siempre verdadera. Con las propiedades claras se responden en dos o tres minutos sin hacer cuentas largas.</div>
+  <div class="goals"><div class="goals-t">Al terminar deberías poder</div><ul><li>Escalonar una matriz, calcular su rango y decidir si un sistema tiene una, infinitas o ninguna solución.</li><li>Usar las propiedades del determinante y de la inversa, la transpuesta y el producto.</li><li>Encontrar una base y la dimensión de un subespacio escrito con parámetros.</li><li>Armar la matriz de una transformación lineal en la base canónica, aunque te den las imágenes de otra base.</li><li>Calcular valores y vectores propios, y saber cuándo una matriz es diagonalizable o definida positiva.</li></ul></div>
+  <div class="exam-map"><h3>Qué pregunta el examen</h3><ul><li>Sistemas y escalonamiento (indicadores 1 y 2): rango, número de soluciones según un parámetro, inversa.</li><li>Propiedades de matrices y determinantes (indicador 4): det(kA), det(AB), afirmaciones del tipo I, II y III sobre matrices simétricas, elementales o definidas positivas.</li><li>Subespacios y bases (indicador 6 y 7): base de un subespacio dado con parámetros.</li><li>Transformaciones lineales y cambio de base (indicador 9): matriz de T a partir de las imágenes de unos vectores.</li><li>Valores propios, diagonalización y simétricas (indicador 12).</li><li>Para practicar con preguntas oficiales: Guía 1'2027 P8 y P9, Guía 2'2026 P8 y P9 (en tu repo privado).</li></ul></div>
+  
+</section>
+
+<section class="sec" id="u03-t1" data-block="teoria" data-title="Sistemas lineales, escalonamiento e inversa">
+  <h2>Sistemas lineales, escalonamiento e inversa</h2>
+  <p>Para resolver o analizar $A\mathbf x = \mathbf b$ se escalona la matriz aumentada $[A\,|\,\mathbf b]$ con operaciones elementales (intercambiar filas, multiplicar una fila por un número distinto de 0, sumar a una fila un múltiplo de otra). El <b>rango</b> es el número de pivotes.</p>
+<ul><li>Rango de A = rango de $[A|\mathbf b]$ = número de incógnitas: <b>solución única</b>.</li>
+<li>Rango de A = rango de $[A|\mathbf b]$ &lt; número de incógnitas: <b>infinitas soluciones</b>, con tantos parámetros libres como incógnitas menos rango.</li>
+<li>Rango de A &lt; rango de $[A|\mathbf b]$ (aparece una fila $0 = c$ con $c \ne 0$): <b>sin solución</b>.</li></ul>
+<p><b>Interpretación geométrica:</b> en 3 variables cada ecuación es un plano. Solución única es un punto común; infinitas es una recta o un plano común; sin solución, planos paralelos o que se cortan de a pares sin punto común.</p><div class="eq key"><div class="lbl">Inversa 2x2</div>$$\begin{pmatrix}a & b\\ c & d\end{pmatrix}^{-1} = \frac{1}{ad - bc}\begin{pmatrix}d & -b\\ -c & a\end{pmatrix}$$<div class="note">A es invertible si y solo si $\det A \ne 0$, si y solo si su rango es n, si y solo si $A\mathbf x = \mathbf 0$ solo tiene la solución nula.</div></div><div class="why"><b>Atajo para sistemas con parámetro:</b> escalona dejando el parámetro en la última fila. El valor que anula el pivote es el único caso especial; después miras si esa fila queda $0 = 0$ (infinitas) o $0 = c$ (ninguna).</div>
+  <p class="hb"><b>FE Handbook 10.1:</b> Mathematics, Matrices y Matrix Properties (p. 57 y 58).</p>
+</section>
+<section class="sec" id="u03-t2" data-block="teoria" data-title="Determinantes y propiedades de matrices">
+  <h2>Determinantes y propiedades de matrices</h2>
+  <p>Para A y B de tamaño $n\times n$:</p><div class="eq key"><div class="lbl">Propiedades del determinante</div>$$\det(kA) = k^n\det A,\quad \det(AB) = \det A\,\det B,\quad \det(A^T) = \det A,\quad \det(A^{-1}) = \frac{1}{\det A}$$<div class="note">Intercambiar dos filas cambia el signo; multiplicar una fila por k multiplica el determinante por k; sumar a una fila un múltiplo de otra no lo cambia. El determinante de una triangular es el producto de la diagonal.</div></div><p><b>Afirmaciones que se repiten:</b></p>
+<ul><li>$AB \ne BA$ en general, aunque $\det(AB) = \det(BA)$.</li>
+<li>La suma de dos simétricas es simétrica; el producto de dos simétricas <b>no siempre</b> es simétrico ($(AB)^T = B^TA^T = BA$).</li>
+<li>La suma de dos definidas positivas es definida positiva: $\mathbf x^T(A + B)\mathbf x = \mathbf x^TA\mathbf x + \mathbf x^TB\mathbf x &gt; 0$.</li>
+<li>La inversa de una matriz elemental es elemental (la operación inversa es del mismo tipo).</li>
+<li>$(AB)^{-1} = B^{-1}A^{-1}$ y $(AB)^T = B^TA^T$: el orden se invierte.</li>
+<li>$\det(A + B) \ne \det A + \det B$ en general.</li></ul>
+<div class="why"><b>Para afirmaciones "siempre verdaderas":</b> busca un contraejemplo 2x2 sencillo (matrices diagonales o con un solo 1 fuera de la diagonal). Un contraejemplo basta para descartar.</div>
+  <p class="hb"><b>FE Handbook 10.1:</b> Determinants y Matrix Properties (p. 58).</p>
+</section>
+<section class="sec" id="u03-t3" data-block="teoria" data-title="Subespacios, bases y dimensión">
+  <h2>Subespacios, bases y dimensión</h2>
+  <p>Un subespacio escrito como $H = \{a\mathbf v_1 + b\mathbf v_2 + \dots\}$ es el conjunto generado por esos vectores. Una <b>base</b> es un conjunto que lo genera y es linealmente independiente; la <b>dimensión</b> es cuántos vectores tiene.</p>
+<p><b>Método:</b> separa el vector general por parámetro. Por ejemplo, $\begin{pmatrix}a + c + d\\ b + c\\ a + b + 2c + d\end{pmatrix} = a\begin{pmatrix}1\\0\\1\end{pmatrix} + b\begin{pmatrix}0\\1\\1\end{pmatrix} + c\begin{pmatrix}1\\1\\2\end{pmatrix} + d\begin{pmatrix}1\\0\\1\end{pmatrix}$. Pon esos vectores como columnas, escalona y quédate con las columnas pivote: ahí, $(1,1,2) = (1,0,1) + (0,1,1)$ y $d$ repite el primero, así que la base es $\{(1,0,1), (0,1,1)\}$ y la dimensión es 2.</p><div class="eq key"><div class="lbl">Rango y nulidad</div>$$\dim\text{Col}(A) = \operatorname{rango}(A),\qquad \operatorname{rango}(A) + \dim\text{Nul}(A) = n\ \ (\text{número de columnas})$$</div><ul><li>En $\mathbb R^n$, más de $n$ vectores siempre son dependientes; $n$ vectores son base si y solo si la matriz que forman tiene determinante distinto de 0.</li>
+<li>Una base candidata tiene que estar dentro del subespacio: comprueba que cada vector se obtenga con algunos valores de los parámetros.</li></ul>
+  <p class="hb"><b>FE Handbook 10.1:</b> No hay sección específica; se apoya en Matrices (p. 57).</p>
+</section>
+<section class="sec" id="u03-t4" data-block="teoria" data-title="Transformaciones lineales y cambio de base">
+  <h2>Transformaciones lineales y cambio de base</h2>
+  <p>La matriz de $T:\mathbb R^n \to \mathbb R^m$ en las bases canónicas tiene como columnas las imágenes de los vectores canónicos: $[T] = [\,T(\mathbf e_1)\ \cdots\ T(\mathbf e_n)\,]$, de tamaño $m\times n$.</p><div class="eq key"><div class="lbl">Si te dan las imágenes de otra base</div>$$[T]\,P = Y\ \Rightarrow\ [T] = Y\,P^{-1}$$<div class="note">P tiene como columnas los vectores dados y Y las imágenes correspondientes. Muchas veces es más rápido escribir cada $\mathbf e_i$ como combinación de los vectores dados y usar linealidad.</div></div><p><b>Ejemplo de linealidad:</b> si $T(1,0,0) = (1,2)$, $T(0,1,0) = (1,3)$ y $T(1,1,1) = (1,4)$, entonces $T(0,0,1) = T(1,1,1) - T(1,0,0) - T(0,1,0) = (-1,-1)$, y la matriz es $\begin{pmatrix}1 & 1 & -1\\ 2 & 3 & -1\end{pmatrix}$.</p>
+<p><b>Cambio de base:</b> si B tiene como columnas los vectores de una base, las coordenadas de $\mathbf x$ en esa base son $[\mathbf x]_B = B^{-1}\mathbf x$, y la matriz de T en esa base es $B^{-1}[T]B$.</p>
+<div class="why"><b>Control rápido:</b> la matriz de $T:\mathbb R^3 \to \mathbb R^2$ es 2x3. Las alternativas 3x2 se descartan sin calcular.</div>
+  <p class="hb"><b>FE Handbook 10.1:</b> Matrices (p. 57) para el producto y la inversa.</p>
+</section>
+<section class="sec" id="u03-t5" data-block="teoria" data-title="Valores propios, diagonalización y matrices simétricas">
+  <h2>Valores propios, diagonalización y matrices simétricas</h2>
+  <p>$\lambda$ es valor propio de A si existe $\mathbf v \ne \mathbf 0$ con $A\mathbf v = \lambda\mathbf v$.</p><div class="eq key"><div class="lbl">Polinomio característico</div>$$\det(A - \lambda I) = 0,\qquad \text{en 2x2: } \lambda^2 - (\operatorname{tr}A)\,\lambda + \det A = 0$$<div class="note">La suma de los valores propios es la traza y su producto es el determinante. En una triangular, los valores propios son la diagonal.</div></div><ul><li><b>Diagonalizable:</b> $A = PDP^{-1}$ con D diagonal de valores propios y P de vectores propios. Pasa si A tiene n vectores propios independientes; en particular, si tiene n valores propios distintos. Entonces $A^k = PD^kP^{-1}$.</li>
+<li><b>Simétrica real:</b> siempre tiene valores propios reales, es diagonalizable y sus vectores propios de valores distintos son ortogonales ($A = QDQ^T$ con Q ortogonal).</li>
+<li><b>Definida positiva:</b> simétrica con todos los valores propios positivos (equivale a $\mathbf x^TA\mathbf x &gt; 0$ para todo $\mathbf x \ne 0$). En 2x2: $a &gt; 0$ y $\det A &gt; 0$.</li></ul>
+<div class="why"><b>Control rápido:</b> para verificar un vector propio, multiplica. $\begin{pmatrix}4 & 1\\ 2 & 3\end{pmatrix}\begin{pmatrix}1\\1\end{pmatrix} = \begin{pmatrix}5\\5\end{pmatrix}$, así que $(1,1)$ es vector propio de valor 5.</div>
+  <p class="hb"><b>FE Handbook 10.1:</b> Matrix Properties (p. 58). Los valores propios no tienen sección propia.</p>
+</section>
+
+<section class="sec" id="u03-ejemplos" data-block="ejemplos" data-title="Preguntas resueltas">
+  <h2>Preguntas resueltas</h2>
+  <p>Preguntas propias con el mismo formato y nivel que las del examen. Intenta cada una con cronómetro antes de abrir los pasos.</p>
+
+  <div class="prob" id="u03-e1" data-kind="ejemplo" data-diff="1">
+    <div class="prob-head"><span class="tag">Pregunta 1</span><span class="ptitle">Inversa de una 2x2</span><span class="diff">dificultad 1/3</span></div>
+    <p class="stmt">¿Cuál es la inversa de $A = \begin{pmatrix}2 & 1\\ 5 & 3\end{pmatrix}$?</p>
+    <ol class="alts"><li><b>a)</b> $\begin{pmatrix}3 & -1\\ -5 & 2\end{pmatrix}$</li><li><b>b)</b> $\begin{pmatrix}3 & 1\\ 5 & 2\end{pmatrix}$</li><li><b>c)</b> $\begin{pmatrix}2 & 5\\ 1 & 3\end{pmatrix}$</li><li><b>d)</b> $\begin{pmatrix}-3 & 1\\ 5 & -2\end{pmatrix}$</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> El determinante es 6 − 5 = 1, así que la inversa tiene números enteros.</div>
+    <ol class="reveal">
+      <li class="hint">Intercambia la diagonal, cambia el signo de la otra diagonal y divide por el determinante.</li>
+      <li><span class="rl">Paso 1 · Determinante</span><p class="do"><b>Qué hago:</b> $2\cdot 3 - 1\cdot 5 = 1$.</p></li><li><span class="rl">Paso 2 · Fórmula</span><p class="do"><b>Qué hago:</b> $\begin{pmatrix}3 & -1\\ -5 & 2\end{pmatrix}$.</p></li><li><span class="rl">Paso 3 · Control</span><p class="do"><b>Qué hago:</b> $A\cdot A^{-1} = \begin{pmatrix}6-5 & -2+2\\ 15-15 & -5+6\end{pmatrix} = I$.</p></li>
+      <li class="final">Respuesta: <b>a)</b> $\begin{pmatrix}3 & -1\\ -5 & 2\end{pmatrix}$.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) no cambia los signos. c) es la transpuesta. d) cambia todos los signos: es $-A^{-1}$.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u03-e2" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 2</span><span class="ptitle">Sistema con parámetro</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">Considere el sistema $x + y + z = 1$, $x + 2y + 3z = 2$, $2x + 3y + kz = 3$. ¿Para qué valor de k tiene infinitas soluciones?</p>
+    <ol class="alts"><li><b>a)</b> k = 4</li><li><b>b)</b> k = 2</li><li><b>c)</b> k = 3</li><li><b>d)</b> Para ningún valor de k</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Escalonando, el parámetro queda solo en la última fila: ese pivote decide.</div>
+    <ol class="reveal">
+      <li class="hint">Resta la fila 1 a la 2 y dos veces la fila 1 a la 3, y después la nueva fila 2 a la 3.</li>
+      <li><span class="rl">Paso 1 · Escalonar</span><p class="do"><b>Qué hago:</b> $F_2 - F_1$: $(0, 1, 2 \mid 1)$. $F_3 - 2F_1$: $(0, 1, k - 2 \mid 1)$.</p></li><li><span class="rl">Paso 2 · Última fila</span><p class="do"><b>Qué hago:</b> $F_3 - F_2$: $(0, 0, k - 4 \mid 0)$.</p></li><li><span class="rl">Paso 3 · Decidir</span><p class="do"><b>Qué hago:</b> Si $k = 4$ la fila queda $0 = 0$: rango 2 con 3 incógnitas, infinitas soluciones.</p><p><b>Por qué:</b> Si $k \ne 4$ hay solución única. Nunca queda $0 = c$ con $c \ne 0$.</p></li>
+      <li class="final">Respuesta: <b>a)</b> k = 4.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) es el valor que anula un término intermedio ($k - 2$), no el pivote final. c) no anula nada. d) sí existe: k = 4.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u03-e3" data-kind="ejemplo" data-diff="1">
+    <div class="prob-head"><span class="tag">Pregunta 3</span><span class="ptitle">Determinante de kA</span><span class="diff">dificultad 1/3</span></div>
+    <p class="stmt">A es una matriz 4x4 con $\det A = 2$. ¿Cuánto vale $\det(3A)$?</p>
+    <ol class="alts"><li><b>a)</b> 162</li><li><b>b)</b> 6</li><li><b>c)</b> 24</li><li><b>d)</b> 54</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Multiplicar A por 3 multiplica cada una de las 4 filas por 3.</div>
+    <ol class="reveal">
+      <li class="hint">$\det(kA) = k^n\det A$.</li>
+      <li><span class="rl">Paso 1 · Propiedad</span><p class="do"><b>Qué hago:</b> $\det(3A) = 3^4\det A = 81 \cdot 2$.</p><p><b>Por qué:</b> Cada fila aporta un factor 3.</p></li><li><span class="rl">Paso 2 · Resultado</span><p class="do"><b>Qué hago:</b> 162.</p></li>
+      <li class="final">Respuesta: <b>a)</b> 162.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) multiplica solo una vez por 3. c) usa $3 \cdot 4 \cdot 2$. d) usa $3^3$, como si fuera 3x3.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u03-e4" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 4</span><span class="ptitle">Combinar propiedades del determinante</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">A y B son 3x3 con $\det A = 3$ y $\det B = -2$. ¿Cuánto vale $\det(2A^{-1}B^T)$?</p>
+    <ol class="alts"><li><b>a)</b> −16/3</li><li><b>b)</b> −4/3</li><li><b>c)</b> −12</li><li><b>d)</b> 16/3</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> El resultado es negativo, porque solo B aporta un signo menos.</div>
+    <ol class="reveal">
+      <li class="hint">Separa: $\det(2I)\cdot\det(A^{-1})\cdot\det(B^T)$.</li>
+      <li><span class="rl">Paso 1 · Factor 2</span><p class="do"><b>Qué hago:</b> $2^3 = 8$.</p><p><b>Por qué:</b> 3x3.</p></li><li><span class="rl">Paso 2 · Inversa y transpuesta</span><p class="do"><b>Qué hago:</b> $\det A^{-1} = 1/3$, $\det B^T = -2$.</p></li><li><span class="rl">Paso 3 · Producto</span><p class="do"><b>Qué hago:</b> $8 \cdot (1/3)\cdot(-2) = -16/3$.</p></li>
+      <li class="final">Respuesta: <b>a)</b> −16/3.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) usa 2 en vez de $2^3$. c) usa $\det A$ en vez de su recíproco. d) pierde el signo de B.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u03-e5" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 5</span><span class="ptitle">Base de un subespacio</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">Sea $H = \left\{\begin{pmatrix}a + 2b\\ b - c\\ a + b + c\end{pmatrix} : a, b, c \in \mathbb R\right\}$. ¿Cuál es una base de H?</p>
+    <ol class="alts"><li><b>a)</b> $\{(1,0,1),\ (0,-1,1)\}$</li><li><b>b)</b> $\{(1,0,1),\ (2,1,1),\ (0,-1,1)\}$</li><li><b>c)</b> $\{(1,0,0),\ (0,1,0)\}$</li><li><b>d)</b> $\{(1,0,1)\}$</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Tres parámetros no garantizan dimensión 3: revisa si los vectores son independientes.</div>
+    <ol class="reveal">
+      <li class="hint">Separa por parámetro y mira si alguno es combinación de los otros.</li>
+      <li><span class="rl">Paso 1 · Separar</span><p class="do"><b>Qué hago:</b> $a(1,0,1) + b(2,1,1) + c(0,-1,1)$.</p></li><li><span class="rl">Paso 2 · Dependencia</span><p class="do"><b>Qué hago:</b> $(2,1,1) = 2(1,0,1) - (0,-1,1)$.</p><p><b>Por qué:</b> El vector de b sobra.</p></li><li><span class="rl">Paso 3 · Base</span><p class="do"><b>Qué hago:</b> $\{(1,0,1), (0,-1,1)\}$, dimensión 2.</p><p><b>Por qué:</b> Son independientes: no son múltiplos.</p></li>
+      <li class="final">Respuesta: <b>a)</b> $\{(1,0,1), (0,-1,1)\}$.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) genera H pero es dependiente. c) esos vectores no están en H: todo vector de H cumple $x - y - z = 0$ (el plano generado por la base correcta), y $(1,0,0)$ y $(0,1,0)$ no lo cumplen. d) tiene un solo vector: la dimensión es 2.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u03-e6" data-kind="ejemplo" data-diff="3">
+    <div class="prob-head"><span class="tag">Pregunta 6</span><span class="ptitle">Matriz de una transformación desde otra base</span><span class="diff">dificultad 3/3</span></div>
+    <p class="stmt">$T:\mathbb R^2 \to \mathbb R^2$ es lineal con $T(1,1) = (3,1)$ y $T(1,-1) = (1,3)$. ¿Cuál es su matriz en la base canónica?</p>
+    <ol class="alts"><li><b>a)</b> $\begin{pmatrix}2 & 1\\ 2 & -1\end{pmatrix}$</li><li><b>b)</b> $\begin{pmatrix}3 & 1\\ 1 & 3\end{pmatrix}$</li><li><b>c)</b> $\begin{pmatrix}2 & 2\\ 1 & -1\end{pmatrix}$</li><li><b>d)</b> $\begin{pmatrix}4 & 2\\ 4 & -2\end{pmatrix}$</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> La matriz pedida tiene como columnas $T(1,0)$ y $T(0,1)$, que no son los datos.</div>
+    <ol class="reveal">
+      <li class="hint">$(1,0) = \frac12[(1,1) + (1,-1)]$ y $(0,1) = \frac12[(1,1) - (1,-1)]$.</li>
+      <li><span class="rl">Paso 1 · Primera columna</span><p class="do"><b>Qué hago:</b> $T(1,0) = \frac12[(3,1) + (1,3)] = (2, 2)$.</p><p><b>Por qué:</b> Linealidad.</p></li><li><span class="rl">Paso 2 · Segunda columna</span><p class="do"><b>Qué hago:</b> $T(0,1) = \frac12[(3,1) - (1,3)] = (1, -1)$.</p></li><li><span class="rl">Paso 3 · Control</span><p class="do"><b>Qué hago:</b> $\begin{pmatrix}2 & 1\\ 2 & -1\end{pmatrix}\begin{pmatrix}1\\1\end{pmatrix} = \begin{pmatrix}3\\1\end{pmatrix}$ ✓</p></li>
+      <li class="final">Respuesta: <b>a)</b> $\begin{pmatrix}2 & 1\\ 2 & -1\end{pmatrix}$.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) pone las imágenes dadas como columnas, como si los vectores dados fueran los canónicos. c) es la transpuesta. d) olvida dividir por 2.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u03-e7" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 7</span><span class="ptitle">Valores y vectores propios</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">Sea $A = \begin{pmatrix}4 & 1\\ 2 & 3\end{pmatrix}$. ¿Cuál afirmación es CORRECTA?</p>
+    <ol class="alts"><li><b>a)</b> Sus valores propios son 5 y 2, y $(1,1)$ es vector propio de 5.</li><li><b>b)</b> Sus valores propios son 4 y 3.</li><li><b>c)</b> Sus valores propios son 5 y 2, y $(1,1)$ es vector propio de 2.</li><li><b>d)</b> No es diagonalizable.</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> La traza es 7 y el determinante 10: los valores propios suman 7 y multiplican 10.</div>
+    <ol class="reveal">
+      <li class="hint">$\lambda^2 - 7\lambda + 10 = 0$.</li>
+      <li><span class="rl">Paso 1 · Polinomio</span><p class="do"><b>Qué hago:</b> $\lambda^2 - 7\lambda + 10 = (\lambda - 5)(\lambda - 2)$.</p></li><li><span class="rl">Paso 2 · Vector</span><p class="do"><b>Qué hago:</b> $A(1,1) = (5,5) = 5(1,1)$.</p></li>
+      <li class="final">Respuesta: <b>a)</b> Valores propios 5 y 2; $(1,1)$ corresponde a 5.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) lee la diagonal, pero A no es triangular. c) asigna mal el vector. d) dos valores propios distintos garantizan que es diagonalizable.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u03-e8" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 8</span><span class="ptitle">Matrices simétricas</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">A es una matriz real simétrica de 3x3. ¿Cuál afirmación es SIEMPRE verdadera?</p>
+    <ol class="alts"><li><b>a)</b> Sus valores propios son reales y A es diagonalizable.</li><li><b>b)</b> A es invertible.</li><li><b>c)</b> Sus valores propios son positivos.</li><li><b>d)</b> $A^2 = I$.</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Piensa en contraejemplos simples: la matriz nula es simétrica.</div>
+    <ol class="reveal">
+      <li class="hint">Teorema espectral.</li>
+      <li><span class="rl">Paso 1 · Teorema espectral</span><p class="do"><b>Qué hago:</b> Toda simétrica real se escribe $A = QDQ^T$ con Q ortogonal y D real.</p></li><li><span class="rl">Paso 2 · Descartar</span><p class="do"><b>Qué hago:</b> La matriz nula es simétrica, no invertible, con valores propios 0, y $0^2 \ne I$.</p><p><b>Por qué:</b> Un contraejemplo descarta b), c) y d).</p></li>
+      <li class="final">Respuesta: <b>a)</b> Valores propios reales y diagonalizable.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) la matriz nula es simétrica y no invertible. c) eso es ser definida positiva, que es más fuerte. d) solo vale para algunas matrices, como reflexiones.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+</section>
+
+<section class="sec" id="u03-errores" data-block="errores" data-title="Trampas típicas">
+  <h2>Trampas típicas</h2>
+  <div class="trap"><b>det(kA) = k det(A).</b> Es $k^n\det A$. En una 3x3, $\det(2A) = 8\det A$. La alternativa con un solo factor k siempre está.</div><div class="trap"><b>Contar parámetros como dimensión.</b> Un subespacio con 4 parámetros puede tener dimensión 2. Hay que eliminar los vectores dependientes antes de contar.</div><div class="trap"><b>Producto de simétricas.</b> La suma de simétricas es simétrica; el producto no siempre. Prueba con $\begin{pmatrix}1 & 0\\ 0 & 0\end{pmatrix}$ y $\begin{pmatrix}0 & 1\\ 1 & 0\end{pmatrix}$.</div><div class="trap"><b>Matriz de T con las imágenes dadas.</b> Si te dan T de vectores que no son canónicos, las imágenes no son las columnas de la matriz canónica. Hay que pasar por linealidad o por $YP^{-1}$.</div><div class="trap"><b>Leer valores propios en la diagonal.</b> Solo vale en matrices triangulares o diagonales. En otro caso usa traza y determinante.</div><div class="trap"><b>Olvidar invertir el orden.</b> $(AB)^{-1} = B^{-1}A^{-1}$ y $(AB)^T = B^TA^T$.</div>
+</section>
+
+<section class="sec" id="u03-practica" data-block="practica" data-title="Práctica cronometrada">
+  <h2>Práctica cronometrada</h2>
+  <p>10 preguntas en 50 minutos, el ritmo del módulo 1 (5 minutos por pregunta). Usa solo la Casio fx-82MS y el FE Handbook. Inicia el reloj, responde todo y recién después mira la corrección de cada una.</p>
+  <div class="simulacro" id="u03-crono" data-minutes="50" data-total="10">
+    <div class="sim-bar"><div><span class="eb-lbl">Tiempo</span> <span class="sim-time"></span></div>
+      <div class="eb-btns"><button type="button" class="sim-start primary">Iniciar</button><button type="button" class="sim-reset">Reiniciar</button></div></div>
+  </div>
+  <div class="quiz" id="u03-quiz-1">
+    <div class="q" data-correct="a">
+      <p class="qt">1. ¿Cuál es el rango de $\begin{pmatrix}1 & 2 & 3\\ 2 & 4 & 6\\ 1 & 0 & 1\end{pmatrix}$?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 2</button><button type="button" data-o="b"><b>b)</b> 3</button><button type="button" data-o="c"><b>c)</b> 1</button><button type="button" data-o="d"><b>d)</b> 0</button></div>
+      <p class="fb" data-o="a">Correcta: la segunda fila es el doble de la primera y la tercera no es múltiplo de la primera.</p><p class="fb" data-o="b">Las dos primeras filas son dependientes.</p><p class="fb" data-o="c">Las filas 1 y 3 no son proporcionales.</p><p class="fb" data-o="d">Solo la matriz nula tiene rango 0.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">2. El sistema $x + 2y = 3$, $2x + 4y = k$ no tiene solución cuando:</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> k ≠ 6</button><button type="button" data-o="b"><b>b)</b> k = 6</button><button type="button" data-o="c"><b>c)</b> k = 0</button><button type="button" data-o="d"><b>d)</b> nunca</button></div>
+      <p class="fb" data-o="a">Correcta: las rectas son paralelas y solo coinciden si k = 6.</p><p class="fb" data-o="b">Con k = 6 son la misma recta: infinitas soluciones.</p><p class="fb" data-o="c">Con k = 0 tampoco hay solución, pero no es el único caso.</p><p class="fb" data-o="d">Para k distinto de 6 no hay solución.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">3. ¿Cuánto vale el determinante de $\begin{pmatrix}2 & 5 & 7\\ 0 & -1 & 4\\ 0 & 0 & 3\end{pmatrix}$?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> −6</button><button type="button" data-o="b"><b>b)</b> 6</button><button type="button" data-o="c"><b>c)</b> −30</button><button type="button" data-o="d"><b>d)</b> 4</button></div>
+      <p class="fb" data-o="a">Correcta: es triangular, así que es $2 \cdot (-1) \cdot 3$.</p><p class="fb" data-o="b">Pierde el signo de −1.</p><p class="fb" data-o="c">Multiplica también los elementos fuera de la diagonal.</p><p class="fb" data-o="d">Suma la diagonal (es la traza).</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">4. A y B son 2x2 con $\det A = 4$ y $\det B = 0{,}5$. ¿Cuánto vale $\det(A^{-1}B)$?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 0,125</button><button type="button" data-o="b"><b>b)</b> 2</button><button type="button" data-o="c"><b>c)</b> 8</button><button type="button" data-o="d"><b>d)</b> −2</button></div>
+      <p class="fb" data-o="a">Correcta: $(1/4)(0{,}5) = 0{,}125$.</p><p class="fb" data-o="b">Es $\det(AB)$.</p><p class="fb" data-o="c">Es $\det A / \det B$.</p><p class="fb" data-o="d">La inversa no cambia el signo.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">5. Para matrices cuadradas A y B del mismo tamaño, ¿cuál afirmación es siempre verdadera?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> $\det(A^T) = \det A$</button><button type="button" data-o="b"><b>b)</b> $AB = BA$</button><button type="button" data-o="c"><b>c)</b> $\det(A + B) = \det A + \det B$</button><button type="button" data-o="d"><b>d)</b> $(AB)^{-1} = A^{-1}B^{-1}$</button></div>
+      <p class="fb" data-o="a">Correcta: transponer no cambia el determinante.</p><p class="fb" data-o="b">El producto de matrices no es conmutativo en general.</p><p class="fb" data-o="c">El determinante no es lineal en la suma.</p><p class="fb" data-o="d">El orden se invierte: $B^{-1}A^{-1}$.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">6. ¿Los vectores $(1,0,1)$, $(0,1,1)$ y $(1,1,2)$ forman una base de $\mathbb R^3$?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> No, porque el tercero es la suma de los dos primeros.</button><button type="button" data-o="b"><b>b)</b> Sí, porque son 3 vectores en $\mathbb R^3$.</button><button type="button" data-o="c"><b>c)</b> Sí, porque ninguno es múltiplo de otro.</button><button type="button" data-o="d"><b>d)</b> No, porque tienen componentes repetidas.</button></div>
+      <p class="fb" data-o="a">Correcta: son dependientes y el determinante de la matriz que forman es 0.</p><p class="fb" data-o="b">Tres vectores no bastan: tienen que ser independientes.</p><p class="fb" data-o="c">Que no sean múltiplos de a pares no asegura independencia.</p><p class="fb" data-o="d">Las componentes repetidas no importan.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">7. ¿Cuál es la matriz canónica de la rotación de 90° en sentido antihorario en $\mathbb R^2$?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> $\begin{pmatrix}0 & -1\\ 1 & 0\end{pmatrix}$</button><button type="button" data-o="b"><b>b)</b> $\begin{pmatrix}0 & 1\\ -1 & 0\end{pmatrix}$</button><button type="button" data-o="c"><b>c)</b> $\begin{pmatrix}1 & 0\\ 0 & -1\end{pmatrix}$</button><button type="button" data-o="d"><b>d)</b> $\begin{pmatrix}-1 & 0\\ 0 & -1\end{pmatrix}$</button></div>
+      <p class="fb" data-o="a">Correcta: $\mathbf e_1 \mapsto (0,1)$ y $\mathbf e_2 \mapsto (-1,0)$.</p><p class="fb" data-o="b">Es la rotación en sentido horario.</p><p class="fb" data-o="c">Es la reflexión respecto del eje X.</p><p class="fb" data-o="d">Es la rotación de 180°.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">8. ¿Cuáles son los valores propios de $\begin{pmatrix}3 & 1\\ 0 & -2\end{pmatrix}$?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 3 y −2</button><button type="button" data-o="b"><b>b)</b> 3 y 1</button><button type="button" data-o="c"><b>c)</b> 1 y −6</button><button type="button" data-o="d"><b>d)</b> 3 y 2</button></div>
+      <p class="fb" data-o="a">Correcta: en una triangular son los elementos de la diagonal.</p><p class="fb" data-o="b">Toma la primera fila.</p><p class="fb" data-o="c">Son la traza y el determinante, no los valores propios.</p><p class="fb" data-o="d">Pierde el signo.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">9. ¿Cuál de estas matrices es definida positiva?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> $\begin{pmatrix}2 & 1\\ 1 & 2\end{pmatrix}$</button><button type="button" data-o="b"><b>b)</b> $\begin{pmatrix}1 & 2\\ 2 & 1\end{pmatrix}$</button><button type="button" data-o="c"><b>c)</b> $\begin{pmatrix}0 & 1\\ 1 & 0\end{pmatrix}$</button><button type="button" data-o="d"><b>d)</b> $\begin{pmatrix}-1 & 0\\ 0 & 2\end{pmatrix}$</button></div>
+      <p class="fb" data-o="a">Correcta: valores propios 1 y 3, o bien $a = 2 &gt; 0$ y $\det = 3 &gt; 0$.</p><p class="fb" data-o="b">Su determinante es −3: tiene un valor propio negativo.</p><p class="fb" data-o="c">Valores propios 1 y −1.</p><p class="fb" data-o="d">Tiene un valor propio negativo en la diagonal.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">10. Una matriz A de 3x5 tiene rango 3. ¿Cuál es la dimensión de su espacio nulo?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> 2</button><button type="button" data-o="b"><b>b)</b> 3</button><button type="button" data-o="c"><b>c)</b> 0</button><button type="button" data-o="d"><b>d)</b> 5</button></div>
+      <p class="fb" data-o="a">Correcta: rango + nulidad = número de columnas = 5.</p><p class="fb" data-o="b">Es el rango.</p><p class="fb" data-o="c">Solo si el rango fuera 5, imposible con 3 filas.</p><p class="fb" data-o="d">Es el número de columnas.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="u03-registro" data-block="registro" data-title="Registro de errores">
+  <h2>Registro de errores</h2>
+  <p>Cada pregunta que falles (aquí, en la guía oficial o en un simulacro) va a una tabla en tu cuaderno con estas columnas. Repásala el día antes del módulo 1.</p>
+  <div class="formulas"><table><thead><tr><th>Columna</th><th>Qué anotar</th><th>Ejemplo</th></tr></thead>
+  <tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Tabla de errores</th></tr>
+   <tr><td>Fuente</td><td>Dónde estaba la pregunta</td><td>Guía 1'2027 P9</td></tr>
+   <tr><td>Tema</td><td>Sección de esta unidad</td><td>Determinantes</td></tr>
+   <tr><td>Causa</td><td>Concepto, cálculo, lectura del enunciado o tiempo</td><td>Concepto: puse det(2A) = 2 det(A)</td></tr>
+   <tr><td>Regla</td><td>La frase que te evita repetirlo</td><td>Al multiplicar una matriz n×n por k, el determinante se multiplica por kⁿ</td></tr></tbody></table></div>
+</section>
+
+<section class="sec" id="u03-formulas" data-block="formulas" data-title="Tarjeta de fórmulas">
+  <h2>Tarjeta de fórmulas</h2>
+  <div class="formulas"><table><thead><tr><th>Fórmula</th><th>Significado</th><th>Válida si</th></tr></thead>
+  <tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Sistemas e inversa</th></tr><tr><td>rango(A) = rango([A|b]) = n</td><td>solución única</td><td>n incógnitas</td></tr><tr><td>rango(A) = rango([A|b]) &lt; n</td><td>infinitas soluciones</td><td>n − rango parámetros</td></tr><tr><td>rango(A) &lt; rango([A|b])</td><td>sin solución</td><td>fila 0 = c</td></tr><tr><td>$\frac{1}{ad-bc}\begin{pmatrix}d & -b\\ -c & a\end{pmatrix}$</td><td>inversa 2x2</td><td>$ad - bc \ne 0$</td></tr></tbody><tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Determinantes</th></tr><tr><td>$\det(kA) = k^n\det A$</td><td>escalar por matriz</td><td>A de n×n</td></tr><tr><td>$\det(AB) = \det A\det B$</td><td>producto</td><td>cuadradas</td></tr><tr><td>$\det A^{-1} = 1/\det A$</td><td>inversa</td><td>A invertible</td></tr><tr><td>$\det A^T = \det A$</td><td>transpuesta</td><td>siempre</td></tr></tbody><tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Subespacios y transformaciones</th></tr><tr><td>rango + nulidad = n</td><td>teorema del rango</td><td>n columnas</td></tr><tr><td>$[T] = [T(\mathbf e_1) \cdots T(\mathbf e_n)]$</td><td>matriz canónica</td><td>T lineal</td></tr><tr><td>$[T] = YP^{-1}$</td><td>desde imágenes de otra base</td><td>P invertible</td></tr></tbody><tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Valores propios</th></tr><tr><td>$\det(A - \lambda I) = 0$</td><td>valores propios</td><td>A cuadrada</td></tr><tr><td>$\lambda_1 + \lambda_2 = \operatorname{tr}A$, $\lambda_1\lambda_2 = \det A$</td><td>atajo 2x2</td><td>siempre</td></tr><tr><td>$A = PDP^{-1}$</td><td>diagonalización</td><td>n vectores propios independientes</td></tr><tr><td>$A = QDQ^T$</td><td>simétrica real</td><td>Q ortogonal</td></tr></tbody></table></div>
+</section>
+</section>
