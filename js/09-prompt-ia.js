@@ -224,10 +224,10 @@
     lines.push("", "## Mi duda", doubt || (stuck ? "No entiendo de dónde sale este paso ni por qué se hace así." : "Explícame este contenido."));
     lines.push(
       "",
-      "Actúa como tutor de física universitaria. " +
+      "Actúa como tutor universitario de este ramo. " +
         (stuck
           ? "Explícame ese paso en concreto: qué principio o ley se aplica, de dónde sale cada término, y qué pasos algebraicos intermedios se omitieron. "
-          : "Explícame la idea física y cómo se usa en un problema de examen. ") +
+          : "Explícame la idea y cómo se usa en una pregunta de examen. ") +
         "Usa la misma notación del material, que está en LaTeX. No resuelvas el resto del problema salvo que te lo pida. " +
         "Termina con una pregunta corta para comprobar que entendí."
     );
