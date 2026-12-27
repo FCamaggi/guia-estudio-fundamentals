@@ -1,0 +1,258 @@
+<!-- Generado por scripts/gen_unit.py desde unidades/src/u02.py. Editar el .py, no este archivo. -->
+<section class="unit" id="u02" data-num="EDO" data-title="Ecuaciones Diferenciales">
+  <header class="unit-head"><span class="unit-num">EDO</span><h1>Ecuaciones Diferenciales</h1><span class="unit-weight">4 preguntas de 30 en el módulo 1 · unos 20 minutos</span></header>
+
+<section class="sec" id="u02-mapa" data-block="mapa" data-title="Mapa de la unidad">
+  <h2>Mapa de la unidad</h2>
+  <div class="key"><b>Idea central.</b> Ecuaciones Diferenciales trae 4 preguntas y casi ninguna pide resolver una ecuación larga. Lo que más sale es plantear el modelo (un estanque de mezcla, enfriamiento, crecimiento), clasificar una ecuación (orden y si es lineal) y reconocer qué soluciones puede tener una lineal con coeficientes constantes a partir de las raíces de su ecuación característica.</div>
+  <div class="goals"><div class="goals-t">Al terminar deberías poder</div><ul><li>Escribir la EDO de un problema de mezcla, enfriamiento o crecimiento a partir del enunciado.</li><li>Decir el orden de una EDO y si es lineal o no lineal.</li><li>Resolver una EDO separable y una lineal de primer orden con factor integrante.</li><li>Escribir la solución general de una lineal homogénea con coeficientes constantes según sus raíces, y decidir si una función puede ser solución.</li><li>Resolver un sistema lineal 2x2 con valores y vectores propios y reconocer su comportamiento.</li></ul></div>
+  <div class="exam-map"><h3>Qué pregunta el examen</h3><ul><li>Modelar (indicador 2): un estanque con entrada y salida de salmuera, una ley de enfriamiento o una tasa proporcional a algo. Se elige la ecuación correcta entre cuatro.</li><li>Clasificar y elegir método (indicador 3): orden, linealidad, cuál ecuación es de segundo orden no lineal.</li><li>Lineales con coeficientes constantes y sistemas (indicador 6): cuál función NO puede ser solución de una ecuación de cierto orden, solución general, sistemas 2x2.</li><li>Para practicar con preguntas oficiales: Guía 1'2027 P6 y P7, Guía 2'2026 P6 y P7 (en tu repo privado).</li></ul></div>
+  
+</section>
+
+<section class="sec" id="u02-t1" data-block="teoria" data-title="Modelar con ecuaciones diferenciales">
+  <h2>Modelar con ecuaciones diferenciales</h2>
+  <p>Una EDO de modelo dice cómo cambia una cantidad: <b>tasa de cambio = lo que entra − lo que sale</b>, o <b>tasa proporcional a algo</b>. El trabajo es traducir cada frase a un término.</p><div class="eq key"><div class="lbl">Estanque de mezcla</div>$$\frac{dy}{dt} = c_{\text{in}}\,q_{\text{in}} - \frac{y(t)}{V(t)}\,q_{\text{out}},\qquad V(t) = V_0 + (q_{\text{in}} - q_{\text{out}})\,t$$<div class="note">$y$ es la cantidad de sal (kg), $c_{\text{in}}$ la concentración que entra (kg/L), $q$ los caudales (L/min). Si los caudales son iguales, el volumen es constante.</div></div><ul><li><b>Enfriamiento de Newton:</b> la tasa es proporcional a la diferencia con el ambiente: $T' = -k(T - A) = k(A - T)$, con $k &gt; 0$. Si el enunciado dice "proporcional al cubo de la diferencia", es $T' = k(A - T)^3$: el signo tiene que hacer que T se acerque a A.</li>
+<li><b>Crecimiento exponencial:</b> $P' = kP$, solución $P = P_0e^{kt}$.</li>
+<li><b>Logístico:</b> $P' = kP(1 - P/M)$, crece casi exponencial al principio y se estabiliza en la capacidad $M$.</li></ul>
+<div class="why"><b>Control de signo:</b> pregúntate qué pasa si T es mayor que A. El cuerpo se enfría, así que $T'$ tiene que ser negativo. Reemplaza en cada alternativa y descarta las que dan el signo contrario.</div>
+  <p class="hb"><b>FE Handbook 10.1:</b> Differential Equations (p. 51 y 52) muestra las formas estándar; el modelo hay que plantearlo.</p>
+</section>
+<section class="sec" id="u02-t2" data-block="teoria" data-title="Clasificar una EDO">
+  <h2>Clasificar una EDO</h2>
+  <ul><li><b>Orden:</b> la derivada más alta que aparece.</li>
+<li><b>Lineal:</b> la función y sus derivadas aparecen solo a la primera potencia, multiplicadas por funciones de x (no de y), y nunca dentro de otra función. La forma general es $a_n(x)y^{(n)} + \dots + a_1(x)y' + a_0(x)y = g(x)$.</li>
+<li><b>Homogénea</b> (en el sentido lineal): $g(x) = 0$.</li></ul>
+<p>Hace <b>no lineal</b> a una ecuación cualquiera de estos términos: $y^2$, $y\,y'$, $(y')^2$, $\sin y$, $e^y$, $\tan(xy)$, $\sqrt y$. En cambio $\sin(x)\,y'$, $e^x y$ o $x^2 y''$ son lineales: los coeficientes pueden ser cualquier función de x.</p><div class="why"><b>Atajo:</b> busca la y "atrapada". Si y aparece dentro de una función, multiplicada por sí misma o por una derivada, la ecuación es no lineal. Si solo aparece sola, multiplicada por funciones de x, es lineal.</div>
+  <p class="hb"><b>FE Handbook 10.1:</b> Differential Equations (p. 51) define la forma lineal de orden n.</p>
+</section>
+<section class="sec" id="u02-t3" data-block="teoria" data-title="Primer orden: separables y lineales">
+  <h2>Primer orden: separables y lineales</h2>
+  <p><b>Separable:</b> si $y' = g(x)h(y)$, se separa e integra a cada lado.</p><div class="eq key"><div class="lbl">Separable</div>$$\int \frac{dy}{h(y)} = \int g(x)\,dx + C$$<div class="note">Ejemplo: $y' = 2xy \Rightarrow \ln|y| = x^2 + C \Rightarrow y = Ce^{x^2}$.</div></div><div class="eq key"><div class="lbl">Lineal de primer orden</div>$$y' + p(x)\,y = q(x),\qquad \mu(x) = e^{\int p(x)\,dx},\qquad y = \frac{1}{\mu}\left(\int \mu\,q\,dx + C\right)$$<div class="note">Con p y q constantes: $y' + ay = b \Rightarrow y = \frac{b}{a} + Ce^{-at}$. El valor $b/a$ es el equilibrio al que tiende la solución si $a &gt; 0$.</div></div><p><b>Equilibrios</b> de una autónoma $y' = f(y)$: los valores con $f(y) = 0$. Es estable si $f$ pasa de positiva a negativa al cruzarlo (las soluciones cercanas se acercan).</p>
+<div class="why"><b>Control rápido:</b> deriva la alternativa y reemplázala en la ecuación junto con la condición inicial. Suele tomar menos tiempo que resolver.</div>
+  <p class="hb"><b>FE Handbook 10.1:</b> First-Order Linear Homogeneous and Nonhomogeneous Differential Equations (p. 51).</p>
+</section>
+<section class="sec" id="u02-t4" data-block="teoria" data-title="Lineales homogéneas con coeficientes constantes">
+  <h2>Lineales homogéneas con coeficientes constantes</h2>
+  <p>Para $a_ny^{(n)} + \dots + a_1y' + a_0y = 0$ se prueba $y = e^{rx}$ y sale la <b>ecuación característica</b> $a_nr^n + \dots + a_1r + a_0 = 0$. Cada raíz aporta soluciones:</p>
+<ul><li>Raíz real $r$ simple: $e^{rx}$.</li>
+<li>Raíz real $r$ con multiplicidad $m$: $e^{rx}, xe^{rx}, \dots, x^{m-1}e^{rx}$.</li>
+<li>Par complejo $\alpha \pm \beta i$: $e^{\alpha x}\cos\beta x$ y $e^{\alpha x}\sin\beta x$.</li></ul><div class="eq key"><div class="lbl">Segundo orden</div>$$y'' + by' + cy = 0:\quad r = \frac{-b\pm\sqrt{b^2-4c}}{2}\ \Rightarrow\ \begin{cases} C_1e^{r_1x} + C_2e^{r_2x} & \Delta &gt; 0\\ (C_1 + C_2x)e^{rx} & \Delta = 0\\ e^{\alpha x}(C_1\cos\beta x + C_2\sin\beta x) & \Delta &lt; 0\end{cases}$$</div><p><b>¿Puede ser solución?</b> Una ecuación de orden $n$ tiene exactamente $n$ raíces contando multiplicidad. Para que una función sea solución, las raíces que necesita tienen que caber en $n$:</p>
+<ul><li>$x + x^2$ necesita $r = 0$ triple (1, x, x²): cabe en orden 3.</li>
+<li>$x^5 e^{-x}$ necesita $r = -1$ con multiplicidad 6: no cabe en orden 3.</li>
+<li>$\sin x + e^{x}$ necesita $\pm i$ y $1$: tres raíces, cabe en orden 3.</li></ul>
+<div class="why"><b>Atajo:</b> cuenta cuántas raíces (con multiplicidad) pide cada término y súmalas. Si la suma supera el orden, esa función no puede ser solución.</div>
+  <p class="hb"><b>FE Handbook 10.1:</b> Second-order linear homogeneous differential equations with constant coefficients (p. 51 y 52).</p>
+</section>
+<section class="sec" id="u02-t5" data-block="teoria" data-title="No homogéneas y sistemas lineales">
+  <h2>No homogéneas y sistemas lineales</h2>
+  <p><b>No homogénea:</b> $y = y_h + y_p$. La parte particular se prueba con la forma del lado derecho (coeficientes indeterminados):</p>
+<ul><li>$g = $ polinomio de grado k: $y_p$ polinomio de grado k.</li>
+<li>$g = e^{ax}$: $y_p = Ae^{ax}$, multiplicado por x si $a$ ya es raíz característica.</li>
+<li>$g = \cos\omega x$ o $\sin\omega x$: $y_p = A\cos\omega x + B\sin\omega x$.</li></ul><div class="eq key"><div class="lbl">Sistema lineal</div>$$\mathbf x' = A\mathbf x,\qquad \mathbf x(t) = c_1e^{\lambda_1t}\mathbf v_1 + c_2e^{\lambda_2t}\mathbf v_2$$<div class="note">$\lambda_i$ y $\mathbf v_i$ son valores y vectores propios de A (si son distintos). El caso 3x3 es igual con tres términos.</div></div><ul><li>Valores propios negativos: todas las soluciones van a 0 (estable).</li>
+<li>Uno positivo y uno negativo: punto silla (inestable).</li>
+<li>Complejos $\alpha \pm \beta i$: oscila; si $\alpha &lt; 0$ la oscilación se amortigua, si $\alpha = 0$ son órbitas cerradas (centro).</li></ul>
+<div class="why"><b>Control rápido:</b> en una solución de sistema, cada vector que acompaña a $e^{\lambda t}$ tiene que cumplir $A\mathbf v = \lambda\mathbf v$. Multiplica y verás de inmediato si la alternativa es correcta.</div>
+  <p class="hb"><b>FE Handbook 10.1:</b> Differential Equations (p. 52) y Laplace Transforms (p. 56) como método alternativo.</p>
+</section>
+
+<section class="sec" id="u02-ejemplos" data-block="ejemplos" data-title="Preguntas resueltas">
+  <h2>Preguntas resueltas</h2>
+  <p>Preguntas propias con el mismo formato y nivel que las del examen. Intenta cada una con cronómetro antes de abrir los pasos.</p>
+
+  <div class="prob" id="u02-e1" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 1</span><span class="ptitle">Estanque de salmuera</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">Un estanque tiene 200 L de agua pura. Entra salmuera con 0,5 kg de sal por litro a 4 L/min y la mezcla, bien agitada, sale a 4 L/min. Si $y(t)$ es la sal en el estanque (kg), ¿qué ecuación modela la situación?</p>
+    <ol class="alts"><li><b>a)</b> $y' = 2 - \dfrac{y}{50}$</li><li><b>b)</b> $y' = 0{,}5 - \dfrac{y}{200}$</li><li><b>c)</b> $y' = 2 - 4y$</li><li><b>d)</b> $y' = 4 - \dfrac{y}{50}$</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Entra sal a razón de 0,5 × 4 kg/min. Lo que sale depende de la concentración del estanque, y/200.</div>
+    <ol class="reveal">
+      <li class="hint">Entrada = concentración × caudal. Salida = (y/V) × caudal.</li>
+      <li><span class="rl">Paso 1 · Entrada</span><p class="do"><b>Qué hago:</b> $0{,}5 \times 4 = 2$ kg/min.</p></li><li><span class="rl">Paso 2 · Salida</span><p class="do"><b>Qué hago:</b> $\dfrac{y}{200}\times 4 = \dfrac{y}{50}$ kg/min.</p><p><b>Por qué:</b> Como entra y sale lo mismo, el volumen sigue en 200 L.</p></li><li><span class="rl">Paso 3 · Balance</span><p class="do"><b>Qué hago:</b> $y' = 2 - y/50$.</p></li>
+      <li class="final">Respuesta: <b>a)</b> $y' = 2 - y/50$.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) no multiplica por el caudal. c) olvida dividir por el volumen. d) usa el caudal (4) como entrada de sal.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u02-e2" data-kind="ejemplo" data-diff="1">
+    <div class="prob-head"><span class="tag">Pregunta 2</span><span class="ptitle">¿Cuál es lineal de segundo orden?</span><span class="diff">dificultad 1/3</span></div>
+    <p class="stmt">¿Cuál de las siguientes ecuaciones es de segundo orden y lineal?</p>
+    <ol class="alts"><li><b>a)</b> $y'' + x^2y' + e^xy = \sin x$</li><li><b>b)</b> $y'' + y\,y' = 0$</li><li><b>c)</b> $y' + y^2 = x$</li><li><b>d)</b> $(y'')^2 + y = 0$</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Busca la que tenga y'' y donde y nunca quede multiplicada por sí misma ni por una derivada.</div>
+    <ol class="reveal">
+      <li class="hint">Los coeficientes pueden depender de x; lo que no puede pasar es que y o sus derivadas aparezcan en productos o potencias.</li>
+      <li><span class="rl">Paso 1 · Orden</span><p class="do"><b>Qué hago:</b> c) es de primer orden; las otras tres tienen y''.</p></li><li><span class="rl">Paso 2 · Linealidad</span><p class="do"><b>Qué hago:</b> b) tiene $y\,y'$ y d) tiene $(y'')^2$: no lineales. a) solo tiene $y''$, $y'$, $y$ multiplicados por funciones de x.</p></li>
+      <li class="final">Respuesta: <b>a)</b> $y'' + x^2y' + e^xy = \sin x$.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) el producto $y\,y'$ la hace no lineal. c) es de primer orden y además no lineal. d) la derivada al cuadrado la hace no lineal.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u02-e3" data-kind="ejemplo" data-diff="1">
+    <div class="prob-head"><span class="tag">Pregunta 3</span><span class="ptitle">Separable con condición inicial</span><span class="diff">dificultad 1/3</span></div>
+    <p class="stmt">¿Cuál es la solución de $y' = 2xy$ con $y(0) = 3$?</p>
+    <ol class="alts"><li><b>a)</b> $y = 3e^{x^2}$</li><li><b>b)</b> $y = e^{x^2} + 2$</li><li><b>c)</b> $y = 3e^{2x}$</li><li><b>d)</b> $y = 3 + x^2$</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Las cuatro valen 3 en x = 0: hay que derivar o resolver.</div>
+    <ol class="reveal">
+      <li class="hint">Separa: $dy/y = 2x\,dx$.</li>
+      <li><span class="rl">Paso 1 · Integrar</span><p class="do"><b>Qué hago:</b> $\ln|y| = x^2 + C \Rightarrow y = Ke^{x^2}$.</p></li><li><span class="rl">Paso 2 · Condición</span><p class="do"><b>Qué hago:</b> $y(0) = K = 3$.</p></li>
+      <li class="final">Respuesta: <b>a)</b> $y = 3e^{x^2}$.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) suma la constante en vez de multiplicarla; no cumple la ecuación. c) integra $2$ en vez de $2x$. d) cumple $y' = 2x$, no $y' = 2xy$.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u02-e4" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 4</span><span class="ptitle">Lineal de primer orden con coeficientes constantes</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">¿Cuál es la solución de $y' + 2y = 4$ con $y(0) = 0$?</p>
+    <ol class="alts"><li><b>a)</b> $y = 2(1 - e^{-2t})$</li><li><b>b)</b> $y = 4(1 - e^{-2t})$</li><li><b>c)</b> $y = 2e^{-2t}$</li><li><b>d)</b> $y = 2(1 - e^{2t})$</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Cuando t crece la solución tiene que tender al equilibrio $4/2 = 2$.</div>
+    <ol class="reveal">
+      <li class="hint">$y = b/a + Ce^{-at}$.</li>
+      <li><span class="rl">Paso 1 · Forma general</span><p class="do"><b>Qué hago:</b> $y = 2 + Ce^{-2t}$.</p><p><b>Por qué:</b> Equilibrio $4/2 = 2$ más la homogénea.</p></li><li><span class="rl">Paso 2 · Condición</span><p class="do"><b>Qué hago:</b> $0 = 2 + C \Rightarrow C = -2$.</p></li>
+      <li class="final">Respuesta: <b>a)</b> $y = 2(1 - e^{-2t})$.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) tiende a 4, que no es el equilibrio. c) vale 2 en t = 0. d) tiene el exponente con el signo cambiado y se aleja del equilibrio.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u02-e5" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 5</span><span class="ptitle">Raíces complejas</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">¿Cuál es la solución general de $y'' + 2y' + 5y = 0$?</p>
+    <ol class="alts"><li><b>a)</b> $e^{-x}(C_1\cos 2x + C_2\sin 2x)$</li><li><b>b)</b> $C_1e^{-x} + C_2e^{2x}$</li><li><b>c)</b> $e^{x}(C_1\cos 2x + C_2\sin 2x)$</li><li><b>d)</b> $C_1\cos 5x + C_2\sin 5x$</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> El discriminante $4 - 20$ es negativo: la solución oscila.</div>
+    <ol class="reveal">
+      <li class="hint">Resuelve $r^2 + 2r + 5 = 0$.</li>
+      <li><span class="rl">Paso 1 · Raíces</span><p class="do"><b>Qué hago:</b> $r = \dfrac{-2 \pm \sqrt{-16}}{2} = -1 \pm 2i$.</p></li><li><span class="rl">Paso 2 · Solución</span><p class="do"><b>Qué hago:</b> $\alpha = -1$, $\beta = 2$: $e^{-x}(C_1\cos 2x + C_2\sin 2x)$.</p></li>
+      <li class="final">Respuesta: <b>a)</b> $e^{-x}(C_1\cos 2x + C_2\sin 2x)$.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) trata la parte real y la imaginaria como dos raíces reales. c) cambia el signo de la parte real. d) usa $\beta = 5$ e ignora el término $2y'$.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u02-e6" data-kind="ejemplo" data-diff="3">
+    <div class="prob-head"><span class="tag">Pregunta 6</span><span class="ptitle">¿Cuál no puede ser solución?</span><span class="diff">dificultad 3/3</span></div>
+    <p class="stmt">Considere $y''' + Ay'' + By' + Cy = 0$, con A, B y C constantes. ¿Cuál de las siguientes NO puede ser solución para ningún valor de A, B y C?</p>
+    <ol class="alts"><li><b>a)</b> $y = e^{2x} + xe^{2x}$</li><li><b>b)</b> $y = 1 + x + x^2$</li><li><b>c)</b> $y = \sin x + e^{x}$</li><li><b>d)</b> $y = x^3 + 1$</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Una ecuación de tercer orden tiene tres raíces características. Cuenta cuántas necesita cada alternativa.</div>
+    <ol class="reveal">
+      <li class="hint">$x^k$ necesita la raíz 0 con multiplicidad $k + 1$.</li>
+      <li><span class="rl">Paso 1 · Contar raíces</span><p class="do"><b>Qué hago:</b> a) 2 doble (2 raíces). b) 0 triple (3). c) $\pm i$ y 1 (3).</p><p><b>Por qué:</b> Todas caben en tres.</p></li><li><span class="rl">Paso 2 · La que no cabe</span><p class="do"><b>Qué hago:</b> d) $x^3$ exige la raíz 0 con multiplicidad 4.</p><p><b>Por qué:</b> Necesita 1, x, x², x³ como soluciones: cuatro raíces.</p></li>
+      <li class="final">Respuesta: <b>d)</b> $y = x^3 + 1$.</li>
+      <li class="check"><b>Las otras alternativas:</b> a) cabe con raíz 2 doble más cualquier otra raíz. b) es exactamente la raíz 0 triple ($y''' = 0$). c) sale de $(r - 1)(r^2 + 1) = 0$.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u02-e7" data-kind="ejemplo" data-diff="2">
+    <div class="prob-head"><span class="tag">Pregunta 7</span><span class="ptitle">Enfriamiento de Newton</span><span class="diff">dificultad 2/3</span></div>
+    <p class="stmt">Un café a 90 °C se deja en una sala a 20 °C y sigue la ley de enfriamiento de Newton. A los 10 minutos está a 55 °C. ¿A qué temperatura estará a los 20 minutos?</p>
+    <ol class="alts"><li><b>a)</b> 37,5 °C</li><li><b>b)</b> 20,0 °C</li><li><b>c)</b> 27,5 °C</li><li><b>d)</b> 45,0 °C</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> La diferencia con la sala (70 °C) se redujo a la mitad en 10 minutos.</div>
+    <ol class="reveal">
+      <li class="hint">$T - 20 = 70e^{-kt}$; no hace falta calcular k.</li>
+      <li><span class="rl">Paso 1 · Forma</span><p class="do"><b>Qué hago:</b> $T(t) = 20 + 70e^{-kt}$.</p><p><b>Por qué:</b> Solución de $T' = -k(T - 20)$.</p></li><li><span class="rl">Paso 2 · Usar el dato</span><p class="do"><b>Qué hago:</b> $55 - 20 = 35 = 70e^{-10k} \Rightarrow e^{-10k} = 1/2$.</p></li><li><span class="rl">Paso 3 · A los 20 min</span><p class="do"><b>Qué hago:</b> $T = 20 + 70 \cdot (1/2)^2 = 37{,}5$ °C.</p></li>
+      <li class="final">Respuesta: <b>a)</b> 37,5 °C.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) supone enfriamiento lineal: bajó 35 °C en 10 minutos y bajaría otros 35. c) divide 55 por 2, como si la temperatura (y no la diferencia con la sala) se redujera a la mitad. d) toma la mitad de la temperatura inicial.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+
+  <div class="prob" id="u02-e8" data-kind="ejemplo" data-diff="3">
+    <div class="prob-head"><span class="tag">Pregunta 8</span><span class="ptitle">Sistema 2x2 con valores propios</span><span class="diff">dificultad 3/3</span></div>
+    <p class="stmt">¿Cuál es la solución general de $\mathbf x' = A\mathbf x$ con $A = \begin{pmatrix}1 & 2\\ 2 & 1\end{pmatrix}$?</p>
+    <ol class="alts"><li><b>a)</b> $c_1e^{3t}\begin{pmatrix}1\\1\end{pmatrix} + c_2e^{-t}\begin{pmatrix}1\\-1\end{pmatrix}$</li><li><b>b)</b> $c_1e^{3t}\begin{pmatrix}1\\-1\end{pmatrix} + c_2e^{-t}\begin{pmatrix}1\\1\end{pmatrix}$</li><li><b>c)</b> $c_1e^{t}\begin{pmatrix}1\\2\end{pmatrix} + c_2e^{t}\begin{pmatrix}2\\1\end{pmatrix}$</li><li><b>d)</b> $c_1e^{-3t}\begin{pmatrix}1\\1\end{pmatrix} + c_2e^{t}\begin{pmatrix}1\\-1\end{pmatrix}$</li></ol>
+    <div class="predict"><b>Antes de calcular:</b> Basta multiplicar A por cada vector: tiene que dar el mismo vector por el número del exponente.</div>
+    <ol class="reveal">
+      <li class="hint">$\det(A - \lambda I) = (1 - \lambda)^2 - 4 = 0$.</li>
+      <li><span class="rl">Paso 1 · Valores propios</span><p class="do"><b>Qué hago:</b> $1 - \lambda = \pm 2 \Rightarrow \lambda = 3$ o $\lambda = -1$.</p></li><li><span class="rl">Paso 2 · Vectores</span><p class="do"><b>Qué hago:</b> $A(1, 1) = (3, 3)$ y $A(1, -1) = (-1, 1)$.</p><p><b>Por qué:</b> Se comprueba $A\mathbf v = \lambda\mathbf v$ directamente.</p></li>
+      <li class="final">Respuesta: <b>a)</b> $c_1e^{3t}(1, 1) + c_2e^{-t}(1, -1)$.</li>
+      <li class="check"><b>Las otras alternativas:</b> b) asigna cada vector al valor propio del otro. c) usa las columnas de A como vectores propios. d) cambia los signos de los valores propios.</li>
+    </ol>
+    <div class="ctrl"></div>
+  </div>
+</section>
+
+<section class="sec" id="u02-errores" data-block="errores" data-title="Trampas típicas">
+  <h2>Trampas típicas</h2>
+  <div class="trap"><b>Concentración en vez de tasa en mezclas.</b> La sal que entra por minuto es concentración por caudal. Poner solo la concentración (0,3 en vez de 0,6) es la alternativa trampa más común.</div><div class="trap"><b>Olvidar dividir por el volumen.</b> La concentración de salida es y/V. Si los caudales no son iguales, V cambia con el tiempo y la ecuación queda con $V_0 + (q_{in} - q_{out})t$ en el denominador.</div><div class="trap"><b>Signo en enfriamiento.</b> Si T es mayor que el ambiente, T' tiene que ser negativo. $T' = k(A - T)$ y $T' = -k(T - A)$ son la misma ecuación; $T' = k(T - A)$ con $k &gt; 0$ hace que se aleje.</div><div class="trap"><b>Coeficientes con x creen hacerla no lineal.</b> $\sin(x)\,y'$ o $e^xy$ son lineales. Lo que rompe la linealidad son productos o funciones de y.</div><div class="trap"><b>Contar mal la multiplicidad.</b> $x^k e^{rx}$ necesita la raíz r con multiplicidad $k + 1$, no k. Un polinomio de grado k necesita la raíz 0 con multiplicidad $k + 1$.</div><div class="trap"><b>Parte real con signo cambiado.</b> Con raíces $\alpha \pm \beta i$, el factor es $e^{\alpha x}$. Para $r^2 + 2r + 5$, $\alpha = -1$: la solución decae.</div>
+</section>
+
+<section class="sec" id="u02-practica" data-block="practica" data-title="Práctica cronometrada">
+  <h2>Práctica cronometrada</h2>
+  <p>10 preguntas en 50 minutos, el ritmo del módulo 1 (5 minutos por pregunta). Usa solo la Casio fx-82MS y el FE Handbook. Inicia el reloj, responde todo y recién después mira la corrección de cada una.</p>
+  <div class="simulacro" id="u02-crono" data-minutes="50" data-total="10">
+    <div class="sim-bar"><div><span class="eb-lbl">Tiempo</span> <span class="sim-time"></span></div>
+      <div class="eb-btns"><button type="button" class="sim-start primary">Iniciar</button><button type="button" class="sim-reset">Reiniciar</button></div></div>
+  </div>
+  <div class="quiz" id="u02-quiz-1">
+    <div class="q" data-correct="a">
+      <p class="qt">1. La ecuación $y''' + x\,y' = \cos x$ es:</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> de tercer orden y lineal</button><button type="button" data-o="b"><b>b)</b> de tercer orden y no lineal</button><button type="button" data-o="c"><b>c)</b> de primer orden y lineal</button><button type="button" data-o="d"><b>d)</b> de segundo orden y no lineal</button></div>
+      <p class="fb" data-o="a">Correcta: la derivada más alta es y''' y el coeficiente x no rompe la linealidad.</p><p class="fb" data-o="b">El término $x\,y'$ es lineal: x es coeficiente.</p><p class="fb" data-o="c">El orden lo da la derivada más alta.</p><p class="fb" data-o="d">No aparece y''; y no hay productos de y.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">2. Una población crece a una tasa proporcional a la población y a lo que le falta para llegar a la capacidad M. ¿Qué ecuación la describe?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> $P' = kP(M - P)$</button><button type="button" data-o="b"><b>b)</b> $P' = k(M - P)$</button><button type="button" data-o="c"><b>c)</b> $P' = kP$</button><button type="button" data-o="d"><b>d)</b> $P' = kP^2M$</button></div>
+      <p class="fb" data-o="a">Correcta: es el modelo logístico, equivalente a $kMP(1 - P/M)$.</p><p class="fb" data-o="b">Solo considera lo que falta, no la población.</p><p class="fb" data-o="c">Crecimiento exponencial sin capacidad.</p><p class="fb" data-o="d">No se estabiliza en M.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">3. ¿Cuál es la solución general de $y'' - 5y' + 6y = 0$?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> $C_1e^{2x} + C_2e^{3x}$</button><button type="button" data-o="b"><b>b)</b> $C_1e^{-2x} + C_2e^{-3x}$</button><button type="button" data-o="c"><b>c)</b> $(C_1 + C_2x)e^{5x}$</button><button type="button" data-o="d"><b>d)</b> $C_1\cos 6x + C_2\sin 6x$</button></div>
+      <p class="fb" data-o="a">Correcta: $r^2 - 5r + 6 = (r - 2)(r - 3)$.</p><p class="fb" data-o="b">Cambia el signo de las raíces.</p><p class="fb" data-o="c">Trata −5 como raíz doble.</p><p class="fb" data-o="d">Ignora el término $y'$ y toma 6 como frecuencia.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">4. ¿Cuál es la solución general de $y'' - 4y' + 4y = 0$?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> $(C_1 + C_2x)e^{2x}$</button><button type="button" data-o="b"><b>b)</b> $C_1e^{2x} + C_2e^{-2x}$</button><button type="button" data-o="c"><b>c)</b> $C_1e^{2x}$</button><button type="button" data-o="d"><b>d)</b> $e^{2x}(C_1\cos x + C_2\sin x)$</button></div>
+      <p class="fb" data-o="a">Correcta: raíz doble r = 2, así que la segunda solución es $xe^{2x}$.</p><p class="fb" data-o="b">Esas raíces son de $r^2 - 4 = 0$.</p><p class="fb" data-o="c">Falta la segunda solución independiente.</p><p class="fb" data-o="d">El discriminante es 0, no negativo.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">5. ¿Cuál es la solución general de $y'' + 9y = 0$?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> $C_1\cos 3x + C_2\sin 3x$</button><button type="button" data-o="b"><b>b)</b> $C_1e^{3x} + C_2e^{-3x}$</button><button type="button" data-o="c"><b>c)</b> $C_1\cos 9x + C_2\sin 9x$</button><button type="button" data-o="d"><b>d)</b> $(C_1 + C_2x)e^{3x}$</button></div>
+      <p class="fb" data-o="a">Correcta: $r = \pm 3i$.</p><p class="fb" data-o="b">Esa es la solución de $y'' - 9y = 0$.</p><p class="fb" data-o="c">La frecuencia es la raíz de 9.</p><p class="fb" data-o="d">No hay raíz real doble.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">6. ¿Cuál es la solución general de $y' + \dfrac{y}{x} = x^2$ para $x &gt; 0$?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> $y = \dfrac{x^3}{4} + \dfrac{C}{x}$</button><button type="button" data-o="b"><b>b)</b> $y = \dfrac{x^3}{3} + C$</button><button type="button" data-o="c"><b>c)</b> $y = \dfrac{x^3}{4} + Cx$</button><button type="button" data-o="d"><b>d)</b> $y = x^3 + \dfrac{C}{x}$</button></div>
+      <p class="fb" data-o="a">Correcta: $\mu = x$, $(xy)' = x^3$, $xy = x^4/4 + C$.</p><p class="fb" data-o="b">Integra $x^2$ e ignora el término $y/x$.</p><p class="fb" data-o="c">Multiplica la constante por x en vez de dividir.</p><p class="fb" data-o="d">Olvida dividir $x^4$ por 4 al integrar.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">7. Para $y' = y(3 - y)$, ¿cuál equilibrio es estable?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> y = 3</button><button type="button" data-o="b"><b>b)</b> y = 0</button><button type="button" data-o="c"><b>c)</b> Ambos</button><button type="button" data-o="d"><b>d)</b> Ninguno</button></div>
+      <p class="fb" data-o="a">Correcta: $f$ es positiva entre 0 y 3 y negativa sobre 3, así que las soluciones se acercan a 3.</p><p class="fb" data-o="b">Cerca de 0, una solución positiva crece y se aleja.</p><p class="fb" data-o="c">y = 0 es inestable.</p><p class="fb" data-o="d">y = 3 atrae a las soluciones cercanas.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">8. ¿Cuál es una solución particular de $y'' + y = e^{2x}$?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> $y_p = e^{2x}/5$</button><button type="button" data-o="b"><b>b)</b> $y_p = e^{2x}$</button><button type="button" data-o="c"><b>c)</b> $y_p = e^{2x}/4$</button><button type="button" data-o="d"><b>d)</b> $y_p = xe^{2x}$</button></div>
+      <p class="fb" data-o="a">Correcta: con $y_p = Ae^{2x}$, $4A + A = 1$.</p><p class="fb" data-o="b">Da $5e^{2x}$, no $e^{2x}$.</p><p class="fb" data-o="c">Olvida el término $y$.</p><p class="fb" data-o="d">Solo se multiplica por x si 2 es raíz característica, y no lo es.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">9. El sistema $\mathbf x' = A\mathbf x$ con $A = \begin{pmatrix}0 & 1\\ -4 & 0\end{pmatrix}$ tiene soluciones que:</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> oscilan sin crecer ni decaer</button><button type="button" data-o="b"><b>b)</b> decaen a cero</button><button type="button" data-o="c"><b>c)</b> crecen sin límite</button><button type="button" data-o="d"><b>d)</b> son constantes</button></div>
+      <p class="fb" data-o="a">Correcta: los valores propios son $\pm 2i$, con parte real 0.</p><p class="fb" data-o="b">Haría falta parte real negativa.</p><p class="fb" data-o="c">Haría falta parte real positiva.</p><p class="fb" data-o="d">Solo las soluciones de equilibrio (x = 0) son constantes.</p>
+    </div>
+    <div class="q" data-correct="a">
+      <p class="qt">10. ¿Cuál es la solución de $y' = y^2$ con $y(0) = 1$?</p>
+      <div class="opts"><button type="button" data-o="a"><b>a)</b> $y = \dfrac{1}{1 - x}$</button><button type="button" data-o="b"><b>b)</b> $y = e^{x}$</button><button type="button" data-o="c"><b>c)</b> $y = \dfrac{1}{1 + x}$</button><button type="button" data-o="d"><b>d)</b> $y = 1 + x^2$</button></div>
+      <p class="fb" data-o="a">Correcta: $-1/y = x + C$, con $C = -1$.</p><p class="fb" data-o="b">Resuelve $y' = y$.</p><p class="fb" data-o="c">Error de signo al integrar $y^{-2}$.</p><p class="fb" data-o="d">No cumple $y' = y^2$.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="u02-registro" data-block="registro" data-title="Registro de errores">
+  <h2>Registro de errores</h2>
+  <p>Cada pregunta que falles (aquí, en la guía oficial o en un simulacro) va a una tabla en tu cuaderno con estas columnas. Repásala el día antes del módulo 1.</p>
+  <div class="formulas"><table><thead><tr><th>Columna</th><th>Qué anotar</th><th>Ejemplo</th></tr></thead>
+  <tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Tabla de errores</th></tr>
+   <tr><td>Fuente</td><td>Dónde estaba la pregunta</td><td>Guía 1'2027 P6</td></tr>
+   <tr><td>Tema</td><td>Sección de esta unidad</td><td>Modelar con EDO</td></tr>
+   <tr><td>Causa</td><td>Concepto, cálculo, lectura del enunciado o tiempo</td><td>Concepto: usé la concentración de entrada como tasa de entrada</td></tr>
+   <tr><td>Regla</td><td>La frase que te evita repetirlo</td><td>Tasa de entrada = concentración × caudal; tasa de salida = (y/V) × caudal</td></tr></tbody></table></div>
+</section>
+
+<section class="sec" id="u02-formulas" data-block="formulas" data-title="Tarjeta de fórmulas">
+  <h2>Tarjeta de fórmulas</h2>
+  <div class="formulas"><table><thead><tr><th>Fórmula</th><th>Significado</th><th>Válida si</th></tr></thead>
+  <tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Modelos</th></tr><tr><td>$y' = c_{in}q_{in} - (y/V)q_{out}$</td><td>mezcla en estanque</td><td>mezcla homogénea</td></tr><tr><td>$T' = -k(T - A)$</td><td>enfriamiento de Newton</td><td>$k &gt; 0$</td></tr><tr><td>$P' = kP(1 - P/M)$</td><td>logístico</td><td>capacidad M</td></tr></tbody><tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Primer orden</th></tr><tr><td>$\int dy/h(y) = \int g(x)\,dx$</td><td>separable</td><td>$y' = g(x)h(y)$</td></tr><tr><td>$\mu = e^{\int p\,dx}$</td><td>factor integrante</td><td>$y' + p(x)y = q(x)$</td></tr><tr><td>$y = b/a + Ce^{-at}$</td><td>lineal con coeficientes constantes</td><td>$y' + ay = b$</td></tr></tbody><tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Coeficientes constantes</th></tr><tr><td>$C_1e^{r_1x} + C_2e^{r_2x}$</td><td>raíces reales distintas</td><td>$\Delta &gt; 0$</td></tr><tr><td>$(C_1 + C_2x)e^{rx}$</td><td>raíz doble</td><td>$\Delta = 0$</td></tr><tr><td>$e^{\alpha x}(C_1\cos\beta x + C_2\sin\beta x)$</td><td>raíces $\alpha\pm\beta i$</td><td>$\Delta &lt; 0$</td></tr><tr><td>$x^ke^{rx}$</td><td>necesita r con multiplicidad k + 1</td><td>orden ≥ k + 1</td></tr></tbody><tbody class="fam"><tr class="fam-head"><th colspan="3" scope="colgroup">Sistemas</th></tr><tr><td>$\sum c_ie^{\lambda_it}\mathbf v_i$</td><td>solución de $\mathbf x' = A\mathbf x$</td><td>valores propios distintos</td></tr><tr><td>$A\mathbf v = \lambda\mathbf v$</td><td>control de cada término</td><td>siempre</td></tr></tbody></table></div>
+</section>
+</section>
